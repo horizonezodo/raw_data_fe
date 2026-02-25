@@ -1,0 +1,33 @@
+<div class="captcha-field">
+  <label class="captcha-label" for="captcha-input">
+    Captcha
+  </label>
+  <div class="captcha-input-group">
+    <input id="captcha-input" class="captcha-input" type="text" [(ngModel)]="captchaValue" placeholder="Nhập mã captcha"
+      [disabled]="loading || validating" />
+    <div class="captcha-display">
+      @if (!loading && captchaImgUrl && !validating) {
+        <img class="captcha-image" [src]="captchaImgUrl" width="130" height="34" alt="captcha" />
+      } @else {
+        <div class="captcha-loading-container">
+          @if (loading) {
+            <output class="captcha-spinner captcha-spinner--primary">
+              <span class="visually-hidden">Loading...</span>
+            </output>
+            <span class="captcha-loading-text">Loading...</span>
+          }
+          @if (!loading && validating) {
+            <output class="captcha-spinner captcha-spinner--success">
+              <span class="visually-hidden">Validating...</span>
+            </output>
+            <span class="captcha-loading-text">Validating...</span>
+          }
+        </div>
+      }
+      <button type="button" class="captcha-refresh-btn" (click)="refreshCaptcha()" [disabled]="loading || validating"
+        aria-label="Refresh captcha">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

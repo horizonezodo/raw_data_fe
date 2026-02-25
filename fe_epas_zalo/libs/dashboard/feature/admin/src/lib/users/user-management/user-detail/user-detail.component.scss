@@ -1,0 +1,47 @@
+.dialog-actions{
+  justify-content: flex-start !important;
+  margin-top: 10px;
+}
+
+
+::ng-deep.mat-mdc-raised-button.mat-accent {
+  --mdc-protected-button-container-color: #f9f9f9;
+  --mdc-protected-button-label-text-color: #000000;
+}
+
+.sub-title{
+    font-size: 18px;
+    color: #3f51b5;
+    font-weight: 500;
+  }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.item input[type="text"],
+.item input[type="password"] {
+  flex: 1;
+  height: 32px;
+}
+
+.item input[type="button"] {
+  width: 8%;
+  flex: 0 0 auto;
+  padding: 0;
+}  
+
+.label{
+  width: 150px !important;
+}
+
+
+.disabled {
+    pointer-events: none;
+    background-color: #e9ecef; 
+  color: #8b8888;
+  border: 1px solid #cccccc; 
+ 
+  }

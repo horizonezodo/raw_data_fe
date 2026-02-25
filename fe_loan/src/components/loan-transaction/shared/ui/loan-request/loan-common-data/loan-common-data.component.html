@@ -1,0 +1,15 @@
+<mat-accordion>
+  <mat-expansion-panel [expanded]="true" class="card m-2">
+    <mat-expansion-panel-header>
+      <mat-panel-title>Thông tin khách hàng</mat-panel-title>
+    </mat-expansion-panel-header>
+    <app-customer-info></app-customer-info>
+    <app-co-payer-data></app-co-payer-data>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="card m-2">
+    <mat-expansion-panel-header>
+      <mat-panel-title>Thông tin đề nghị vay vốn</mat-panel-title>
+    </mat-expansion-panel-header>
+    <app-loan-request-data></app-loan-request-data>
+  </mat-expansion-panel>
+</mat-accordion>

@@ -1,0 +1,39 @@
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  height: auto;
+}
+.modal-body {
+  flex: 1;
+  border-radius: 8px;
+}
+
+.calendar-scroll {
+  flex: 1;
+  border: 1px solid #aaa;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-y: auto;
+  max-height: 58vh;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  width: 100%;
+  overflow-x: auto;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.modal-content {
+  flex: 1;
+  border-radius: 8px;
+}
+.form-row-equal .col-md-3 > lib-form-field {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center !important;
+}

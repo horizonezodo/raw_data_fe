@@ -1,0 +1,79 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subTitle" />
+</div>
+
+<form class="p-2 pb-0" [formGroup]="form">
+  <mat-accordion>
+    <mat-expansion-panel [expanded]="false">
+      <mat-expansion-panel-header>Tìm kiếm nâng cao</mat-expansion-panel-header>
+      <div class="mt-1">
+        <div class="row mb-1">
+          <div class="col-md-4">
+            <lib-form-field label="Thời gian từ" [labelWidth]="'128px'">
+              <input formControlName="fromDate" type="date" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Thời gian đến" [labelWidth]="'128px'" labelRight>
+              <input formControlName="toDate" type="date" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Trình duyệt" [labelWidth]="'128px'" labelRight>
+              <input formControlName="browserInfo" />
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row mb-1">
+          <div class="col-md-4">
+            <lib-form-field label="Tên user" [labelWidth]="'128px'">
+              <input type="text" formControlName="username" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Địa chỉ IP" [labelWidth]="'128px'" labelRight>
+              <input type="text" formControlName="clientIp" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4" *ngIf="selectedTab === 1">
+            <lib-form-field label="Đối tượng" [labelWidth]="'128px'" labelRight>
+              <input type="text" formControlName="tableName" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="search-action">
+          <lib-btn
+            colorTextHex="#ffffff"
+            icon="search"
+            bgColorHex="#007bff"
+            (clicked)="onSearchAdvance()"
+          >
+            Tìm kiếm
+          </lib-btn>
+          <lib-btn
+            colorTextHex="#ffffff"
+            icon="autorenew"
+            bgColorHex="#dc3545"
+            (clicked)="onRefresh()"
+          >
+            Làm mới
+          </lib-btn>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</form>
+<div class="body-content pt-2">
+  <lib-tab-flex [tabs]="tabs" [selectedTabId]="selectedTab" (tabChange)="handleTabChange($event)">
+    <div class="p-2 h-100">
+      @if (selectedTab === 0) {
+        <app-log #childLog [logSearchRequest]="logSeachReq"></app-log>
+      }
+
+      @if (selectedTab === 1) {
+        <app-change-log #childChangeLog [logSearchRequest]="logSeachReq"></app-change-log>
+      }
+    </div>
+  </lib-tab-flex>
+</div>

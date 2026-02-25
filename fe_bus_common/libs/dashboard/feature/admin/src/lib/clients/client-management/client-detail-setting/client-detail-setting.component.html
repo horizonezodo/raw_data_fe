@@ -1,0 +1,127 @@
+<form [formGroup]="formGroup">
+  <div mat-dialog-content class="grid wide">
+    <lib-card-flex [title]="'General settings'">
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="protocol" class="custom-label">Client type:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="protocol" formControlName="protocol">
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="clientId" class="custom-label required">Client ID:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="clientId" formControlName="clientId" >
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('clientId')"
+          [label]="'Client ID'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="name" class="custom-label">Name:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="name" formControlName="name" >
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="description" class="custom-label">Description:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="description" formControlName="description" >
+        </mat-form-field>
+      </div>
+    </div>
+    </lib-card-flex>
+    <div class="space-custom"></div>
+    <lib-card-flex [title]="'Capability config'">
+    <div class="grid-row">
+      <div class="grid-col g-l-3 g-md-3 g-sm-12">
+        <div class="custom-label">Client authentication:</div>
+      </div>
+      <div class="grid-col g-l-9 g-md-9 g-sm-12">
+        <mat-slide-toggle
+          [checked]="!formGroup.get('publicClient')?.value"
+          (change)="togglePublicClient($event.checked)">
+          {{publicClientLabel}}
+        </mat-slide-toggle>
+      </div>
+
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-3 g-md-3 g-sm-12">
+        <div class="custom-label">Authorization:</div>
+      </div>
+      <div class="grid-col g-l-9 g-md-9 g-sm-12">
+        <mat-slide-toggle formControlName="authorizationServicesEnabled"
+        [checked]="formGroup.get('authorizationServicesEnabled')?.value"
+        (change)="toggleAuthorization($event.checked)">
+          {{authorizationLabel}}
+        </mat-slide-toggle>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-3 g-md-3 g-sm-12">
+        <div class="custom-label">Authentication flow:</div>
+      </div>
+      <div class="grid-col g-l-4 g-md-4 g-sm-12">
+        <mat-checkbox formControlName="standardFlowEnabled">Standard flow
+        </mat-checkbox>
+      </div>
+      <div class="grid-col g-l-5 g-md-5 g-sm-12">
+        <mat-checkbox formControlName="directAccessGrantsEnabled">Direct access grants
+        </mat-checkbox>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-3 g-md-3 g-sm-12">
+      </div>
+      <div class="grid-col g-l-4 g-md-4 g-sm-12">
+        <mat-checkbox formControlName="implicitFlowEnabled">Implicit flow
+        </mat-checkbox>
+      </div>
+      <div class="grid-col g-l-5 g-md-5 g-sm-12">
+        <mat-checkbox formControlName="serviceAccountsEnabled">Service accounts roles
+        </mat-checkbox>
+      </div>
+    </div>
+    </lib-card-flex>
+  </div>
+</form>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Lưu thông tin'"
+    [tooltip]="'Lưu thông tin'"
+    [icon]="'save'"
+    [size]="'medium'"
+    [color]="'primary'"
+    (onClick)="saveData()"
+
+  ></button-flex>
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Làm mới'"
+    [tooltip]="'Làm mới'"
+    [icon]="'refresh'"
+    [size]="'medium'"
+    [color]="'accent'"
+    (onClick)="onRefresh()"
+  ></button-flex>
+
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Quay lại'"
+    [tooltip]="'Quay lại'"
+    [icon]="'keyboard_return'"
+    [size]="'medium'"
+    [color]="'accent'"
+    (onClick)="onBack()"
+  ></button-flex>
+</div>
+

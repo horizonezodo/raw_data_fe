@@ -1,0 +1,36 @@
+<lib-card-flex [title]="'Danh sách users'">
+  <!-- <table-flex
+    [data]=userData
+    [columns]= columns
+    [options]="options"
+    (addClick)= "onAdd()"
+    [isLoading]= isLoading>
+    
+  </table-flex> -->
+  <div class="card m-4 p-4">
+    <div class="table-responsive">
+  
+  <table-be-flex [data]=userData 
+    [columns]=columns 
+    [options]="options" 
+    [isLoading]=isLoading
+    (searchItems)="onSearchAll($event)" 
+    (addClick)="onAdd()" 
+    (downloadExcel)="downloadExcel($event) ">
+  </table-be-flex>
+  
+  <mat-paginator
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizes"
+      showFirstLastButtons
+      (page)="onPageChange($event)"
+  >
+  </mat-paginator>
+      </div>
+  </div>
+</lib-card-flex>
+
+
+

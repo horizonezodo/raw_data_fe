@@ -1,0 +1,134 @@
+<lib-title-flex [title]="title" [subtitle]="subTitle" />
+<div class="card p-2 card-table">
+  <div class="table-be-flex">
+    <div class="mat-accordion-header">
+      <mat-accordion multi>
+        <mat-expansion-panel class="custom-panel">
+          <mat-expansion-panel-header>
+            <div>
+              <mat-panel-title>Tìm kiếm nâng cao</mat-panel-title>
+            </div>
+          </mat-expansion-panel-header>
+          <form [formGroup]="form" class="advanced-search-form">
+            <div class="grid wide">
+              <div class="row ms-n5">
+                <div class="col-md-4">
+                  <div class="item">
+                    <label class="label text-start">Id quy trình:</label>
+                    <input
+                      class="form-control form-control-sm"
+                      formControlName="id"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="item">
+                    <label class="label text-start">Mã phương án:</label>
+                    <input
+                      class="form-control form-control-sm"
+                      formControlName="businessKey"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="item">
+                    <label class="label text-end ps-2">Trạng thái:</label>
+                    <select
+                      class="form-select form-select-sm"
+                      formControlName="state"
+                    >
+                      <option value="">-- Chọn trạng thái --</option>
+                      <option *ngFor="let state of states" [value]="state.code">
+                        {{ state.name }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="row ms-n5">
+                <div class="col-md-4">
+                  <div class="item">
+                    <label class="label text-start">Từ ngày tạo:</label>
+                    <input
+                      type="date"
+                      class="form-control form-control-sm"
+                      formControlName="startTimeFrom"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="item">
+                    <label class="label text-start">Đến ngày tạo:</label>
+                    <input
+                      type="date"
+                      class="form-control form-control-sm"
+                      formControlName="startTimeTo"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="row ms-n5">
+                <div class="col-md-4">
+                  <div class="item">
+                    <label class="label text-start">Từ ngày cập nhật:</label>
+                    <input
+                      type="date"
+                      class="form-control form-control-sm"
+                      formControlName="endTimeFrom"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="item">
+                    <label class="label text-start">Đến ngày cập nhật:</label>
+                    <input
+                      type="date"
+                      class="form-control form-control-sm"
+                      formControlName="endTimeTo"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div class="search-action">
+            <btn
+              colorTextHex="#ffffff"
+              icon="search"
+              bgColorHex="#007bff"
+              (onClick)="onSearchAdvance()"
+            >
+              Tìm kiếm
+            </btn>
+            <btn
+              colorTextHex="#ffffff"
+              icon="autorenew"
+              bgColorHex="#dc3545"
+              (onClick)="onRefresh()"
+            >
+              Làm mới
+            </btn>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
+</div>
+
+<div class="border-top p-2 pb-0 card-table">
+  <div class="table-be-flex">
+    <lib-tb-be-custom
+      [tbConfig]="tbConfig"
+      [dataTable]="historicProcessIns"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [customHeightTable]="'table-search'"
+      (searchChanged)="onSearchChanged($event)"
+      (rowDoubleClick)="openModal($event)"
+    />
+  </div>
+</div>

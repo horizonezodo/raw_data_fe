@@ -1,0 +1,63 @@
+<div class="report-form-container">
+  <div class="report-form-title">
+    {{ title }}
+  </div>
+
+  <div class="form-content">
+    <div *ngIf="isEdit || isView" class="tabs">
+      <div class="tab-header">
+        <div
+          class="tab"
+          [class.active]="selectedTab === 0"
+          (click)="changeTab(0)"
+        >
+          Thông tin chung
+        </div>
+        <div
+          class="tab"
+          [class.active]="selectedTab === 1"
+          (click)="!isCM036001 && changeTab(1)"
+          [class.disabled]="isCM036001"
+        >
+          Tham số đầu vào
+        </div>
+        <div
+          class="tab"
+          [class.active]="selectedTab === 2"
+          (click)="!isCM036001 && changeTab(2)"
+          [class.disabled]="isCM036001"
+        >
+          Điều kiện ràng buộc tham số
+        </div>
+      </div>
+      <div class="tab-content">
+        <lib-report-info
+          *ngIf="selectedTab === 0"
+          [isView]="isView"
+          [isEdit]="isEdit"
+          [reportCode]="reportCode"
+          (event)="handleReportTypeChange($event)"
+        />
+        <lib-input-parameters
+          *ngIf="selectedTab === 1"
+          [isView]="isView"
+          [isEdit]="isEdit"
+          [reportCode]="reportCode"
+          [triggerSubmit]="triggerSubmit"
+        />
+        <lib-parameter-constraints
+          *ngIf="selectedTab === 2"
+          [isView]="isView"
+          [isEdit]="isEdit"
+          [reportCode]="reportCode"
+          [triggerSubmit]="triggerSubmit"
+        />
+      </div>
+    </div>
+    <div *ngIf="!isEdit && !isView" class="tabs">
+      <div class="tab-content">
+        <lib-report-info [isView]="isView" [isEdit]="isEdit" />
+      </div>
+    </div>
+  </div>
+</div>

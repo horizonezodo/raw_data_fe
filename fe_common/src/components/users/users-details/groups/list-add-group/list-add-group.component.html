@@ -1,0 +1,19 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body p-2">
+    <lib-tb-fe
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      (selectedChange)="onSelectedChange($event)"
+    />
+  </div>
+  <div class="modal-footer">
+    <lib-btn customType="save" (clicked)="onAdd()">Lưu</lib-btn>
+    <lib-btn customType="back" (clicked)="closeModal()"> Quay lại </lib-btn>
+  </div>
+</div>

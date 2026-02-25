@@ -1,0 +1,169 @@
+
+.move-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+.padding-left-10{
+    padding-left: 10px;
+}
+
+.padding-right-10{
+    padding-right: 10px;
+}
+
+.isDisable{
+    color: #6c757d;
+}
+
+ .service-form-title{
+      font-size: 16px;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 10px 12px;
+      color: #3f51b5;
+    }
+
+    
+.customer-type {
+
+  display: inline-block;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+
+}
+
+.grid-row {
+  padding-left: 12px;
+}
+
+.space-custom {
+  margin-top: 20px;
+}
+
+@media (min-width: 1024px) {
+  .form-label {
+    //font-family: Roboto, Arial, sans-serif;
+    white-space: nowrap;
+    margin-right: 8px;
+    margin-bottom: 10px;
+    width: 140px;
+  }
+  .label-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  // .form-control-sm {
+  //   width: 46%;
+  // }
+  // .form-select-sm {
+  //   width: 62%;
+  // }
+
+  .form-control-sm{
+    border: 1px solid #ccc;
+  }
+
+  .info-personal {
+    width: 65%;
+  }
+
+  .form-field {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .grid-col {
+    padding-left: 50px;
+  }
+
+}
+
+
+::ng-deep.mat-icon {
+  margin-left: 4px !important;
+}
+
+::ng-deep.mdc-button {
+  height: 30px !important;
+}
+
+.required {
+  &:after {
+    content: '(*)';
+    position: relative;
+    font-size: inherit;
+    color: red;
+    padding-left: 0.25rem;
+  }
+}
+
+
+
+.search-action {
+  margin-right: 20px;
+}
+
+.g-l-6 .g-md-6 {
+  width: 50%;
+}
+
+.form-label {
+
+  font-size: 1.05rem;
+  font-weight: 500;
+  width: 150px !important;
+
+}
+
+@media (max-width: 768px) {
+  ::ng-deep .custom-modal {
+    width: 90vw !important;
+    height: 100vh !important;
+    max-width: 95vw !important;
+    max-height: 100vh !important;
+    position: fixed !important;
+    margin: 0 ;
+  }
+
+}
+
+
+//.advanced-search-form {
+//  padding: 1rem !important;
+//}
+
+.p-4 {
+  padding: 1rem !important;
+
+}
+
+@media (min-width: 1024px) {
+  .grid-col {
+    padding-left: 0;
+  }
+}
+.cus-text {
+  font-size: 16px;
+}
+
+
+.search-action {
+   margin-right: 0;
+}
+
+.table-responsive{
+  max-height: 370px;
+}
+
+::ng-deep .user-table-search{
+  height: calc(100vh - 470px);
+}

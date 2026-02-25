@@ -1,0 +1,14 @@
+<div class="card-flex">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="userData"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalItems"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+  />
+  <div mat-dialog-actions class="d-flex gap-2 justify-content-end p-3 border-top">
+    <lib-btn customType="back" (clicked)="onBack()">Quay lại</lib-btn>
+  </div>
+</div>

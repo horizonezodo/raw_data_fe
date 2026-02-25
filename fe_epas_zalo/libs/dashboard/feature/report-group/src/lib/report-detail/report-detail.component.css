@@ -1,0 +1,38 @@
+.custom-button {
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  margin-right: 8px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-button {
+  background-color: #17a2b8;
+}
+
+.warning-button {
+  background-color: #ffc107;
+  color: black; /* Để chữ đen dễ đọc trên nền vàng */
+}
+
+.custom-button mat-icon {
+  font-size: 18px;
+}
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.custom-input-width {
+  width: calc(100% - 20px); /* Giảm chiều dài để thụt vào 10px mỗi bên */
+  margin-left: 10px;
+  margin-right: 10px;
+}

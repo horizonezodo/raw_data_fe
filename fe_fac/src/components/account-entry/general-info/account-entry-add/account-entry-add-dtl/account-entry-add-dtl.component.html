@@ -1,0 +1,12 @@
+<div class="card m-2 p-2">
+  <input-table-config
+    [columns]="columns"
+    [config]="config"
+    [actions]="actions"
+    [data]="rows"
+    (dataChange)="onTableChange($event)"
+    [isView]="onView(action)"
+    [pageSize]="100"
+  />
+</div>
+

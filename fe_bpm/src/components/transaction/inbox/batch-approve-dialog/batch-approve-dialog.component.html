@@ -1,0 +1,74 @@
+<div class="modal-container">
+  <div class="modal-header">Duyệt theo lô</div>
+
+  <!-- Progress bar -->
+  <div class="batch-progress">
+    <div class="batch-summary">
+      <div class="summary-chip summary-total">
+        <mat-icon fontIcon="list"></mat-icon>
+        <span>Tổng: {{ totalCount }}</span>
+      </div>
+      <div class="summary-chip summary-success">
+        <mat-icon fontIcon="check_circle"></mat-icon>
+        <span>Thành công: {{ successCount }}</span>
+      </div>
+      <div class="summary-chip summary-fail">
+        <mat-icon fontIcon="cancel"></mat-icon>
+        <span>Thất bại: {{ failCount }}</span>
+      </div>
+      <div class="summary-chip summary-pending">
+        <mat-icon fontIcon="hourglass_empty"></mat-icon>
+        <span>Đang chờ: {{ pendingCount + processingCount }}</span>
+      </div>
+    </div>
+    <div class="progress-info">
+      <span class="progress-label">Tiến trình</span>
+      <span class="progress-value"
+        >{{ completedCount }}/{{ totalCount }} ({{ progressPercent }}%)</span
+      >
+    </div>
+    <mat-progress-bar
+      [mode]="isProcessing ? 'buffer' : 'determinate'"
+      [value]="progressPercent"
+      [bufferValue]="progressPercent + (processingCount / totalCount) * 100"
+    ></mat-progress-bar>
+  </div>
+
+  <!-- Task list -->
+  <div class="batch-list">
+    @for (item of items; track item.task.taskId) {
+      <div class="batch-item" [class]="'batch-item-' + item.status.toLowerCase()">
+        <div class="item-left">
+          <div class="item-icon-wrapper" [class]="'icon-' + item.status.toLowerCase()">
+            <mat-icon
+              [fontIcon]="getStatusIcon(item.status)"
+              [class.spin]="item.status === 'PROCESSING'"
+            ></mat-icon>
+          </div>
+          <div class="item-info">
+            <div class="item-code">#{{ item.task.processInstanceCode }}</div>
+            <div class="item-name">{{ item.task.taskDefineName }}</div>
+            @if (item.errorMessage) {
+              <div class="item-error">{{ item.errorMessage }}</div>
+            }
+          </div>
+        </div>
+        <div class="item-right">
+          <span class="status-chip" [class]="'status-' + item.status.toLowerCase()">
+            {{ getStatusLabel(item.status) }}
+          </span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Footer -->
+  <div class="modal-footer">
+    @if (!isProcessing && completedCount === 0) {
+      <lib-btn customType="complete" (clicked)="onConfirm()"> Phê duyệt </lib-btn>
+    }
+    <lib-btn customType="back" [disabled]="isProcessing" (clicked)="close()">
+      {{ allDone ? 'Đóng' : completedCount === 0 ? 'Quay lại' : 'Đang xử lý...' }}
+    </lib-btn>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle">
+  <div title-button>
+    <div class="lib-title-button">
+      <lib-btn customType="add" (clicked)="onAdd()"> Thêm mới </lib-btn>
+    </div>
+  </div>
+</lib-title-flex>
+<div class="p-2 h-100">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="tabelData"
+    [columns]="columns"
+    [actions]="actions"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [customHeightTable]="'calc(100vh - 240px)'"
+    (downloadExcel)="downloadExcel($event)"
+    (searchChanged)="onSearchChanged($event)"
+    (rowDoubleClick)="onView($event)"
+  />
+</div>

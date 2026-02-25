@@ -1,0 +1,41 @@
+<form [formGroup]="formGroup">
+  <div mat-dialog-content class="grid wide">
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="protocol" class="custom-label">Client type:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="protocol" formControlName="protocol">
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="clientId" class="custom-label required">Client ID:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="clientId" formControlName="clientId" >
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('clientId')"
+          [label]="'Client ID'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="name" class="custom-label">Name:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="name" formControlName="name" >
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="description" class="custom-label">Description:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="description" formControlName="description" >
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+</form>
+

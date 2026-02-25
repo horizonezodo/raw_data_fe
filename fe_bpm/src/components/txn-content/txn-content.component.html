@@ -1,0 +1,44 @@
+<lib-layout-sidebar-dynamic className="h-100">
+  <div sidebar-header>
+    {{ titleTree }}
+  </div>
+
+  <div sidebar-body class="p-2">
+    @for (m of allModules; track m.moduleCode) {
+      <div class="mb-1">
+        <mat-checkbox
+          [checked]="moduleCodes.includes(m.moduleCode)"
+          (change)="toggleModule(m.moduleCode, $event.checked)"
+        >
+          {{ m.moduleName }}
+        </mat-checkbox>
+      </div>
+    }
+  </div>
+
+  <div content-body class="h-100 d-flex flex-column">
+    <lib-title-flex [title]="title" [subtitle]="subtitle">
+      <div title-button>
+        <lib-btn customType="add" (keydown.enter)="onAdd()" (click)="onAdd()">
+          Thêm mới
+        </lib-btn>
+      </div>
+    </lib-title-flex>
+
+    <div class="p-2 h-100">
+      <lib-tb-fe
+        [tbConfig]="tbConfig"
+        [dataTable]="dataTable"
+        [columns]="columns"
+        [actions]="actions"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        (downloadExcel)="onExportExcel()"
+        [pageIndex]="currentPage"
+        [pageSize]="pageSize"
+        (rowDoubleClick)="onRowDoubleClick($event)"
+      >
+      </lib-tb-fe>
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

@@ -1,0 +1,72 @@
+.sub-title {
+  margin-left: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #0013bb;
+  font-family: Roboto, sans-serif;
+}
+
+.da-main {
+  height: calc(100vh - 120px);
+  flex: 1;
+  background-color: white;
+
+  .da-sections {
+    display: flex;
+    gap: 1rem;
+    background-color: white;
+    padding: 0.5rem;
+    height: calc(100vh - 180px);
+    overflow-y: auto !important;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .left-section {
+      flex: 50%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .general-activities {
+        border: 0.5px solid #ccc;
+      }
+
+      .task-overdue {
+        border: 0.5px solid #ccc;
+      }
+    }
+
+    .right-section {
+      flex: 50%;
+      display: flex;
+      flex-direction: column;
+
+      .task-charts {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        height: 100%;
+
+        .task-combined {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+
+          .task-assignment {
+            border: 0.5px solid #ccc;
+          }
+
+          .task-state-chart {
+            border: 0.5px solid #ccc;
+          }
+        }
+
+        .task-percentage-chart {
+          border: 0.5px solid #ccc;
+        }
+      }
+    }
+  }
+}

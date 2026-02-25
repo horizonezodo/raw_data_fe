@@ -1,0 +1,14 @@
+<div class="title-flex">
+  <div class="title-content">
+    <span class="title">{{title}}</span>
+    <ng-container *ngIf="subtitle.length">
+      <span class="title-divider"></span>
+      <span class="subtitle" >{{subtitle}}</span>
+    </ng-container>
+  </div>
+
+  <div class="lib-title-button">
+    <ng-content select="[title-button]"></ng-content>
+  </div>
+
+</div>

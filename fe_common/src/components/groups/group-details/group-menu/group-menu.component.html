@@ -1,0 +1,17 @@
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Danh sách menu</span>
+  </div>
+  <div class="p-2 hv-60 overflow-auto">
+    <ul class="ul-tree">
+      <li *ngFor="let node of menuTreeData">
+        <lib-menu-tree-node
+          [isRoot]="true"
+          [node]="node"
+          [checkedMap]="checkedMap"
+          (checkChange)="onSelectionChange()"
+        />
+      </li>
+    </ul>
+  </div>
+</div>

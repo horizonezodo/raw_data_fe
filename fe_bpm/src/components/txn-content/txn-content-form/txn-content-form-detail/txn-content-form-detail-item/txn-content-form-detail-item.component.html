@@ -1,0 +1,81 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+
+  <div class="modal-body p-2">
+    <form [formGroup]="form" class="card p-2">
+      <div class="row">
+        <lib-form-field [labelWidth]="'135px'" class="col-md-4" label="Mã thành phần"
+                        [control]="getControl('contentDtlCode')" required
+                        [errorMap]="{
+                            required: 'Mã thành phần là bắt buộc.',
+                            contentDtlCodeDuplicated: 'Mã thành phần đã tồn tại.'
+                        }">
+          <input type="text" formControlName="contentDtlCode" />
+        </lib-form-field>
+
+        <lib-form-field
+          class="col-md-4"
+          label="Kiểu dữ liệu"
+          [control]="getControl('contentValueTypeCode')"
+          required
+          labelRight
+          [errorMap]="{
+            required: 'Kiểu dữ liệu là bắt buộc.',
+          }"
+        >
+          <select formControlName="contentValueTypeCode">
+            @for (v of valueTypes; track v.commonCode) {
+              <option [value]="v.commonCode">
+                {{ v.commonName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+      <div class="row">
+        <lib-form-field [labelWidth]="'135px'" class="col-md-4" label="Định dạng hiển thị"
+                        [control]="getControl('formatMask')" required
+                        [errorMap]="{
+            required: 'Định dạng hiển thị là bắt buộc.',
+          }"
+        >
+          <select formControlName="formatMask">
+            @for (f of formatMasks; track f.commonCode) {
+              <option [value]="f.commonCode">
+                {{ f.commonName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+
+        <lib-form-field class="col-md-4" label="Thứ tự" [control]="getControl('sortNumber')" required labelRight
+                        [errorMap]="{
+            required: 'Thứ tự là bắt buộc.',
+          }"
+        >
+          <input type="number" formControlName="sortNumber" />
+        </lib-form-field>
+
+        <lib-form-field class="col-md-4" label="Độ dài" [control]="getControl('length')" labelRight>
+          <input type="number" formControlName="length" />
+        </lib-form-field>
+      </div>
+      <div class="row">
+        <lib-form-field [labelWidth]="'135px'" label="Giá trị" [control]="getControl('contentValue')" required
+                        [errorMap]="{
+            required: 'Giá trị là bắt buộc.',
+          }"
+        >
+          <textarea type="text" formControlName="contentValue"></textarea>
+        </lib-form-field>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (keydown.enter)="onSubmit()" (click)="onSubmit()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (keydown.enter)="close()" (click)="close()">Quay lại</lib-btn>
+  </div>
+</div>

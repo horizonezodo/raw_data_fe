@@ -1,0 +1,35 @@
+<div class="service-form-container">
+  <div class="service-form-title">
+    {{title}}
+  </div>
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-content">
+      <div class="tabs">
+        <div class="tab-header">
+          <div class="tab" [class.active]="selectedTab === 0" (click)="selectTab(0)">Thông tin chung</div>
+          <div class="tab" [class.active]="selectedTab === 1" (click)="selectTab(1)">Mapping gói dịch vụ</div>
+          <div class="tab" [class.active]="selectedTab === 2" (click)="selectTab(2)">Mapping giao dịch</div>
+          <div class="tab" [class.active]="selectedTab === 3" [class.disabled]="isAdd" (click)="!isAdd && selectTab(3)">
+            Mapping mẫu biểu
+          </div>
+        </div>
+        <div class="tab-content">
+          <lib-service-info *ngIf="selectedTab === 0" [formData]="formServiceInfo" [commonData]="commonData"
+            [isView]="isView" />
+          <lib-service-package-mapping *ngIf="selectedTab === 1" [formData]="formServicePackageMapping"
+            [isView]="isView" />
+          <lib-transaction-mapping *ngIf="selectedTab === 2" [formData]="formTransactionMapping" [isView]="isView" />
+          <lib-template-mapping *ngIf="selectedTab === 3" [formData]="formTemplateMapping" [isView]="isView" />
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="form-footer">
+    <btn *ngIf="!isView" class="w-80px" icon="save" color="success" (onClick)="onSubmit()">
+      Lưu
+    </btn>
+    <btn class="w-80px" icon="cancel" color="secondary" (onClick)="closeModal(false)">
+      Đóng
+    </btn>
+  </div>
+</div>

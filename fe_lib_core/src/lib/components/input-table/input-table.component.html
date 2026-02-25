@@ -1,0 +1,189 @@
+<div class="tbbe-input-table">
+  <!-- Search -->
+  @if (config.showHeader) {
+  <div class="tbbe-header">
+    @if (config.search) {
+    <div class="tbbe-search">
+      <input
+        type="text"
+        placeholder="Tìm kiếm..."
+        [(ngModel)]="searchText"
+        (input)="onSearchChange()"
+      />
+      <mat-icon class="search-icon">search</mat-icon>
+    </div>
+    }
+  </div>
+  }
+
+  <!-- Table wrapper -->
+  <div class="tbbe-table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          @if (config.stt) {
+          <th class="col-stt">TT</th>
+          } @for (col of columns; track col.key) {
+          <th [style.width]="col.width || ''">
+            {{ col.label }}
+          </th>
+          } @if (actions.length > 0) {
+          <th class="tbbe-actions-th">Hành động</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of pagedItems; let i = $index; track i) {
+        <tr [formGroup]="item">
+          @if (config.stt) {
+          <td class="col-stt">{{ pageIndex * pageSize + i + 1 }}</td>
+          } @for (col of columns; track col.key) {
+          <td>
+            <div
+              class="input-wrapper"
+              [class.error]="hasError(item, col)"
+              [attr.title]="getErrorMessage(item, col)"
+            >
+              @switch (col.type) { @case ('checkbox') {
+              <input
+                type="checkbox"
+                [formControlName]="col.key"
+                [disabled]="item.get(col.key)?.disabled || !col.editable || isView"
+                (change)="markRowAsTouched(i)"
+              />
+              } @case ('date') {
+              <input
+                type="date"
+                [formControlName]="col.key"
+                [disabled]="item.get(col.key)?.disabled || !col.editable || isView"
+                (input)="markRowAsTouched(i)"
+              />
+              } @case ('number') {
+              <input
+                type="text"
+                inputmode="numeric"
+                [formControlName]="col.key"
+                [disabled]="item.get(col.key)?.disabled || !col.editable || isView"
+                (input)="markRowAsTouched(i)"
+              />
+              } @case ('select') {
+              <select
+                class="tbbe-select"
+                [formControlName]="col.key"
+                [disabled]="item.get(col.key)?.disabled || !col.editable || isView"
+                (change)="markRowAsTouched(i)"
+              >
+                <option value="">-- Chọn --</option>
+
+                @for (opt of col.options ?? []; track opt.value) {
+                <option [value]="opt.value">
+                  {{ opt.label }}
+                </option>
+                }
+              </select>
+              }@case ('time') {
+              <input
+                type="time"
+                [formControlName]="col.key"
+                [disabled]="item.get(col.key)?.disabled || !col.editable || isView"
+                (input)="markRowAsTouched(i)"
+              />
+              } @default {
+              <input
+                type="text"
+                [formControlName]="col.key"
+                [disabled]="item.get(col.key)?.disabled || !col.editable || isView"
+                (input)="markRowAsTouched(i)"
+              />
+              } }
+            </div>
+          </td>
+          } @if (actions.length > 0) {
+          <td class="tbbe-actions-td">
+            <div class="tbbe-action-group">
+              @for (action of actions; track action.type) {
+              <button
+                class="tbbe-btn-action"
+                [class.btn-add]="action.type === 'add'"
+                [class.btn-delete]="action.type === 'delete'"
+                [disabled]="isView && action.type !== 'view'"
+                (click)="onActionClick(action, i)"
+              >
+                <mat-icon>{{ action.icon }}</mat-icon>
+              </button>
+              }
+            </div>
+          </td>
+          }
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  @if(config.paginator){
+  <div class="tbbe-pagination">
+    <div class="total-record">Tổng cộng: {{ filteredData.length }} bản ghi</div>
+
+    <div class="pagination-controls">
+      <span class="label">Items per page:</span>
+
+      <select
+        [value]="pageSize"
+        (change)="goToPage(0, +$any($event.target).value)"
+      >
+        @for (size of pageSizeOptions; track size) {
+        <option [value]="size">{{ size }}</option>
+        }
+      </select>
+
+      <button class="btn-all" (click)="onViewAll()">All</button>
+
+      <span class="range">
+        {{ filteredData.length ? pageIndex * pageSize + 1 : 0 }}
+        -
+        {{
+          filteredData.length
+            ? Math.min((pageIndex + 1) * pageSize, filteredData.length)
+            : 0
+        }}
+        of {{ filteredData.length }}
+      </span>
+
+      <button
+        class="icon-btn"
+        (click)="goToPage(0)"
+        [disabled]="pageIndex === 0"
+      >
+        <mat-icon>first_page</mat-icon>
+      </button>
+
+      <button
+        class="icon-btn"
+        (click)="prevPage()"
+        [disabled]="pageIndex === 0"
+      >
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+
+      <button
+        class="icon-btn"
+        (click)="nextPage()"
+        [disabled]="pageIndex >= totalPages - 1"
+      >
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+
+      <button
+        class="icon-btn"
+        (click)="goToPage(totalPages - 1)"
+        [disabled]="pageIndex >= totalPages - 1"
+      >
+        <mat-icon>last_page</mat-icon>
+      </button>
+    </div>
+  </div>
+  }
+</div>

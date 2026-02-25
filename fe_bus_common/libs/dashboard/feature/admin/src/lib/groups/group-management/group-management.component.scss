@@ -1,0 +1,20 @@
+.mat-tab-group {
+  margin-bottom: 48px;
+}
+::ng-deep .mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header .mat-mdc-tab {
+  flex-grow: 0 !important;
+}
+
+:host::ng-deep {
+  fieldset {
+    border-width: 1px ;
+    border-color: red;
+    legend {
+      color: #141ed2;
+      font-family: Roboto, "Helvetica Neue", sans-serif !important;
+      font-weight: 400;
+      font-size: small;
+    }
+  }
+}
+

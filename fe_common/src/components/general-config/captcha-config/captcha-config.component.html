@@ -1,0 +1,44 @@
+<form class="card" [formGroup]="formCaptcha" (ngSubmit)="onSave()">
+  <div class="card-body">
+    <div class="row mb-2">
+      <div class="col-md-12">
+        <lib-form-field label="Độ dài chuỗi" [control]="getControl('length')" [labelWidth]="'220px'">
+          <input type="number" formControlName="length" min="4" max="10" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-md-12">
+        <lib-form-field label="Kiểu dữ liệu" [control]="getControl('dataType')" [labelWidth]="'220px'">
+          <select formControlName="dataType">
+            <option *ngFor="let option of dataTypeOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-md-12">
+        <lib-form-field label="Loại chữ" [control]="getControl('caseSensitive')" [labelWidth]="'220px'">
+          <select formControlName="caseSensitive">
+            <option *ngFor="let option of caseSensitiveOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-md-12">
+        <lib-form-field label="Áp dụng Captcha" [control]="getControl('isApply')" [labelWidth]="'220px'">
+          <select formControlName="isApply">
+            <option *ngFor="let option of isApplyOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,31 @@
+<table-flex
+  [data]="groupData"
+  [columns]="columns"
+  [options]="options"
+  [addText]="'Thêm '"
+  [deleteAllText]="'Xóa'"
+  (addClick)="joinGroup()"
+  (deleteAll)="leaveGroup($event)"
+  [isLoading]="isLoading"
+>
+</table-flex>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Lưu'"
+    [tooltip]="'Lưu'"
+    [icon]="'save'"
+    [size]="'medium'"
+    [color]="'primary'"
+    (onClick)="onBack()"
+  ></button-flex>
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Quay lại'"
+    [tooltip]="'Quay lại'"
+    [icon]="'keyboard_return'"
+    [size]="'medium'"
+    [color]="'accent'"
+    (onClick)="onBack()"
+  ></button-flex>
+</div>

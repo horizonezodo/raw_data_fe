@@ -1,0 +1,36 @@
+ <lib-title-flex [title]="title" [subtitle]="subTitle">
+  <div title-button>
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Thêm mới'"
+      [tooltip]="'Thêm mới'"
+      [icon]="'add'"
+      [size]="'medium'"
+      [color]="'primary'"
+      (onClick)="openModal()"
+    /></div
+></lib-title-flex>
+
+<div class="card m-4 p-4">
+  <lib-table-be
+    [data]="dataTable"
+    [columns]="columns"
+    [options]="options"
+    [isLoading]="isLoading"
+    (searchItems)="onSearchAll($event)"
+    (downloadExcel)="downloadExcel($event)"
+  >
+  </lib-table-be>
+  <div class="table-divider"></div>
+  <mat-paginator
+    [length]="totalItems"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizes"
+    showFirstLastButtons
+    (page)="onPageChange($event)"
+  >
+  </mat-paginator>
+
+</div>
+

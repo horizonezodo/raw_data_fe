@@ -1,0 +1,59 @@
+<form [formGroup]="formGroup">
+  <h3 mat-dialog-title class="dialog-title">Thêm mới thông tin người dùng</h3>
+
+  <div mat-dialog-content class="grid wide">
+    <div class="grid-row">
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+          <label class="label  w-auto" for="username">User ID(*):</label>
+        <input type="text" class="form-control form-control-sm" id="username" formControlName="username">
+        <input type="button" style="width: 8%;" class="form-control form-control-sm" value="...">
+        </div>
+        <errors-flex [control]="getControl('username')" [label]="'Tên người dùng'">
+        </errors-flex>
+      </div>
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+          <label class="label  w-auto" for="password" >Password(*):</label>
+        <input type="password" class="form-control form-control-sm" id="password" formControlName="password">
+        </div>
+      </div>
+       <errors-flex [control]="getControl('password')" [label]="'Mật khẩu'">
+        </errors-flex>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+          <label class="label  w-auto" for="lastname" >Tên người dùng(*):</label>
+        <input type="text" class="form-control form-control-sm" id="lastname" formControlName="lastname">
+        </div>
+        <errors-flex [control]="getControl('lastname')" [label]="'Tên người dùng'">
+        </errors-flex>
+      </div>
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+          <label class="label  w-auto" for="email" >Email:</label>
+        <input type="text" class="form-control form-control-sm" id="email" formControlName="email">
+        </div>
+        <errors-flex [control]="getControl('email')" [label]="'Email'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+        <label  class="label  w-auto" for="enabled" >Trạng thái:</label>
+        <input type="text" class="form-control form-control-sm" id="enabled" formControlName="enabled">
+        </div>
+        <errors-flex [control]="getControl('enabled')" [label]="'Trạng thái'">
+        </errors-flex>
+      </div>
+    </div>
+  </div>
+</form>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex [type]="'mat-raised'" [text]="'Cancel'" [tooltip]="'Cancel'" [icon]="'close'" [size]="'medium'"
+    (onClick)="closeModal()"></button-flex>
+  <button-flex [type]="'mat-raised'" [text]="'Thêm mới'" [tooltip]="'Thêm mới'" [icon]="'save'" [size]="'medium'"
+    [color]="'primary'" (onClick)="saveData(formGroup.value)" [disabled]=formGroup.invalid></button-flex>
+</div>

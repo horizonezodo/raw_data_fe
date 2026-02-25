@@ -1,0 +1,415 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="form" class="m-2 p-2 card">
+      <div
+        class="row mb-2"
+        style="
+          font-size: 1rem;
+          font-weight: 600;
+          border-bottom: 1px solid #dcdcdc;
+          padding-bottom: 6px;
+        "
+      >
+        Thông tin chung
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Mã tài khoản"
+            for="accCoaCode"
+            labelWidth="147px"
+            [control]="getControl('accCoaCode')"
+            required
+            [errorMap]="{
+              required: 'Mã tài khoản là bắt buộc.',
+            }"
+          >
+            <input type="text" id="accCoaCode" formControlName="accCoaCode" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Phiên bản kế toán đồ"
+            for="coaVersionCode"
+            labelWidth="150px"
+            labelRight
+            disabled
+            [control]="getControl('coaVersionCode')"
+            required
+            [errorMap]="{
+              required: 'Phiên bản kế toán đồ là bắt buộc.',
+            }"
+          >
+            <select id="coaVersionCode" formControlName="coaVersionCode">
+              @for (x of listVersion; track $index) {
+                <option [value]="x.coaVersionCode">
+                  {{ x.coaVersionName }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Phạm vi kế toán đồ"
+            for="coaScope"
+            labelWidth="150px"
+            labelRight
+            [control]="getControl('coaScope')"
+            required
+          >
+            <select id="coaScope" formControlName="coaScope">
+              @for (x of listVersion; track $index) {
+                <option [value]="x.coaScope">
+                  {{ x.coaScope }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12">
+          <lib-form-field
+            label="Tên tài khoản"
+            for="accCoaName"
+            labelWidth="147px"
+            [control]="getControl('accCoaName')"
+            required
+            [errorMap]="{
+              required: 'Tên tài khoản là bắt buộc.',
+            }"
+          >
+            <input type="text" id="accCoaName" formControlName="accCoaName" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Loại tài khoản"
+            for="accType"
+            labelWidth="147px"
+            required
+            [errorMap]="{
+              required: 'Loại tài khoản là bắt buộc.',
+            }"
+            [control]="getControl('accType')"
+          >
+            <select id="accType" formControlName="accType">
+              @for (x of listAccType; track x.commonCode) {
+                <option [value]="x.commonCode">
+                  {{ x.commonName }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Tính chất"
+            for="accNature"
+            labelWidth="150px"
+            required
+            labelRight
+            [errorMap]="{
+              required: 'Tính chất là bắt buộc.',
+            }"
+            [control]="getControl('accNature')"
+          >
+            <select id="accNature" formControlName="accNature">
+              @for (x of listNature; track $index) {
+                <option [value]="x.commonValue">
+                  {{ x.commonName }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Phạm vi"
+            for="accScope"
+            labelWidth="150px"
+            labelRight
+            [errorMap]="{
+              required: 'Phạm vi là bắt buộc.',
+            }"
+            [control]="getControl('accScope')"
+            required
+          >
+            <select id="accScope" formControlName="accScope">
+              @for (x of listScope; track $index) {
+                <option [value]="x.commonValue">
+                  {{ x.commonName }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Ngày hiệu lực"
+            for="effectiveDate"
+            labelWidth="147px"
+            [control]="getControl('effectiveDate')"
+          >
+            <input type="date" id="effectiveDate" formControlName="effectiveDate" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Ngày hết hiệu lực"
+            for="expiryDate"
+            labelWidth="150px"
+            labelRight
+            [control]="getControl('expiryDate')"
+            [errorMap]="{
+              dateRangeInvalid: 'Ngày hết hiệu lực phải lớn hơn ngày hiệu lực',
+            }"
+          >
+            <input type="date" id="expiryDate" formControlName="expiryDate" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Trạng thái"
+            for="accStatus"
+            labelWidth="150px"
+            labelRight
+            [errorMap]="{
+              required: 'Trạng thái là bắt buộc.',
+            }"
+            [control]="getControl('accStatus')"
+            required
+          >
+            <select id="accStatus" formControlName="accStatus">
+              <option [ngValue]="'1'">Hoạt động</option>
+              <option [ngValue]="'2'">Tạm ngừng</option>
+              <option [ngValue]="'0'">Dừng hoạt động</option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div
+        class="row mb-2"
+        style="
+          font-size: 1rem;
+          font-weight: 600;
+          border-bottom: 1px solid #dcdcdc;
+          padding-bottom: 6px;
+        "
+      >
+        Thông tin chi tiết
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Phân loại phạm vi"
+            for="isInternal"
+            labelWidth="147px"
+            [errorMap]="{
+              required: 'Phân loại phạm vi là bắt buộc.',
+            }"
+            [control]="getControl('isInternal')"
+            required
+          >
+            <select id="isInternal" formControlName="isInternal" (change)="onInternalChange()">
+              @for (x of listInternal; track $index) {
+                <option [ngValue]="x.commonValue">{{ x.commonName }}</option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Cấp cuối"
+            for="isLeaf"
+            labelWidth="150px"
+            labelRight
+            [errorMap]="{
+              required: 'Cấp cuối là bắt buộc.',
+            }"
+            [control]="getControl('isLeaf')"
+            required
+          >
+            <select id="isLeaf" formControlName="isLeaf">
+              <option [ngValue]="1">Có</option>
+              <option [ngValue]="0">Không</option>
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Hạch toán"
+            for="isAllowPosting"
+            labelWidth="150px"
+            labelRight
+            [errorMap]="{
+              required: 'Hạch toán là bắt buộc.',
+            }"
+            [control]="getControl('isAllowPosting')"
+            required
+          >
+            <select id="isAllowPosting" formControlName="isAllowPosting">
+              <option [ngValue]="1">Có</option>
+              <option [ngValue]="0">Không</option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Cấp tiêu chuẩn"
+            for="accLevel"
+            labelWidth="147px"
+            required
+            disabled
+            [errorMap]="{
+              required: 'Cấp tiêu chuẩn là bắt buộc.',
+            }"
+            [control]="getControl('accLevel')"
+          >
+            <input
+              type="number"
+              style="text-align: right"
+              id="accLevel"
+              formControlName="accLevel"
+            />
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Cấp tiểu khoản"
+            for="accSubLevel"
+            labelWidth="150px"
+            labelRight
+            required
+            [control]="getControl('accSubLevel')"
+            [errorMap]="{
+              required: 'Cấp tiểu khoản là bắt buộc.',
+            }"
+          >
+            <input
+              type="number"
+              style="text-align: right"
+              id="accSubLevel"
+              formControlName="accSubLevel"
+            />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Tài khoản cấp cha"
+            for="parentCode"
+            labelWidth="147px"
+            [control]="getControl('parentCode')"
+          >
+            <div class="d-flex gap-1">
+              <input
+                type="text"
+                id="parentCode"
+                formControlName="parentCode"
+                (keyup)="changeInput($event.target.value, 'PARENT')"
+                [class.is-invalid]="coaAcc?.length === 0 && isTyping"
+              />
+
+              <lib-btn
+                onKeyDown=""
+                [disabled]="isView"
+                [style.pointer-events]="isView ? 'none' : 'auto'"
+                colorTextHex="#ffffff"
+                bgColorHex="#17a2b8"
+                size="sm"
+                (click)="openModel('PARENT')"
+              >
+                ...
+              </lib-btn>
+            </div>
+            @if (coaAcc?.length === 0 && isTyping) {
+              <div class="invalid-feedback d-block">Tài khoản cấp cha không tồn tại.</div>
+            }
+          </lib-form-field>
+        </div>
+        <div class="col-md-8 d-flex align-items-center">
+          <span class="ms-2 text-secondary">{{ parentName }}</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Mapping TK tiêu chuẩn"
+            for="accCoaMap"
+            labelWidth="147px"
+            [control]="getControl('accCoaMap')"
+          >
+            <div class="d-flex gap-1">
+              <input
+                type="text"
+                id="accCoaMap"
+                formControlName="accCoaMap"
+                (keyup)="changeInput($event.target.value, 'STANDARD')"
+                [class.is-invalid]="coaAccMap?.length === 0 && isTyping"
+              />
+              <lib-btn
+                onKeyDown=""
+                [disabled]="accCoaActive || isView"
+                [style.pointer-events]="accCoaActive || isView ? 'none' : 'auto'"
+                colorTextHex="#ffffff"
+                bgColorHex="#17a2b8"
+                size="sm"
+                (click)="openModel('STANDARD')"
+              >
+                ...
+              </lib-btn>
+            </div>
+            @if (coaAccMap?.length === 0 && isTyping) {
+              <div class="invalid-feedback d-block">Cấp cha TK tiêu chuẩn không tồn tại.</div>
+            }
+          </lib-form-field>
+        </div>
+        <div class="col-md-8 d-flex align-items-center">
+          <span class="ms-2 text-secondary">{{ parentNameStand }}</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12">
+          <lib-form-field
+            label="Mô tả"
+            labelWidth="147px"
+            for="description"
+            [control]="getControl('description')"
+          >
+            <textarea id="description" formControlName="description" rows="3"></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn onKeyDown="" customType="save" (click)="save()"> Lưu </lib-btn>
+    }
+    <div>
+      <lib-btn onKeyDown="" customType="back" (click)="closeModal()"> Quay lại </lib-btn>
+    </div>
+  </div>
+</div>

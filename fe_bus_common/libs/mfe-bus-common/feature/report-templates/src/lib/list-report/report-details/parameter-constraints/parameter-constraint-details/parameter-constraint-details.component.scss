@@ -1,0 +1,86 @@
+.pc-form-container {
+  .pc-form-title {
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 12px;
+  }
+
+  .form-container {
+    // overflow-y: scroll;
+    // max-height: 70vh;
+
+    .form-content {
+      margin: 12px;
+
+      .col-form-label-sm {
+        // letter-spacing: -0.3px;
+      }
+    }
+  }
+
+  .card {
+    background: white;
+    margin: 12px;
+
+    .card-header {
+      height: 45.8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .card-title {
+        margin: auto 0;
+        font-size: 13px;
+        font-weight: bold;
+        color: #3f51b5;
+      }
+    }
+  }
+
+  .form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 10px;
+    border-top: 1px solid #e0e0e0;
+  }
+}
+
+/* Chữ khi có giá trị */
+::ng-deep .ng-select.ng-select-disabled .ng-select-container .ng-value-label {
+  color: var(--bs-gray-500) !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  font-family: inherit !important;
+   padding-left: 0 !important; 
+}
+
+/* Áp dụng cho cả enable và disable */
+::ng-deep .ng-select .ng-select-container .ng-value-label {
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  font-family: inherit !important;
+  padding-left: 0 !important;
+}
+
+::ng-deep .ng-select.ng-select-disabled .ng-select-container .ng-value-label {
+  color: var(--bs-gray-500) !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  font-family: inherit !important;
+   padding-left: 0 !important; 
+}
+
+/* Placeholder */
+::ng-deep .ng-select.ng-select-disabled .ng-select-container .ng-placeholder {
+  color: var(--bs-gray-500) !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  font-family: inherit !important;
+   padding-left: 0 !important; 
+}

@@ -1,0 +1,30 @@
+<h3 mat-dialog-title class="dialog-title">Chọn quyền truy cập</h3>
+<div mat-dialog-content class="grid wide">
+  <table-flex
+    [data]=roleData
+    [columns]=columns
+    [options]="options"
+    [isLoading]=isLoading>
+  </table-flex>
+</div>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Thêm'"
+    [tooltip]="'Thêm'"
+    [icon]="'checked'"
+    [size]="'medium'"
+    [color]="'primary'"
+    (onClick)="assign()"
+  ></button-flex>
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Quay lại'"
+    [tooltip]="'Quay lại'"
+    [icon]="'close'"
+    [size]="'medium'"
+    (onClick)="closeModal()"
+  ></button-flex>
+  
+</div>
+

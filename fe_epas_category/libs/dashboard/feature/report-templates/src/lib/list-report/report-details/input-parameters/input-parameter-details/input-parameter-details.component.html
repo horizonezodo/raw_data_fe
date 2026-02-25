@@ -1,0 +1,206 @@
+<div class="ip-form-container">
+  <div class="ip-form-title">
+    {{ title }}
+  </div>
+  <form
+    [formGroup]="inputParameterForm"
+    (ngSubmit)="onSubmit()"
+    class="form-container"
+  >
+    <div class="form-content">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Mã tham số (*):</label>
+            <div class="col-md-8">
+              <ng-select
+                [items]="listParameterCode"
+                bindLabel="commonDisplay"
+                bindValue="commonCode"
+                [searchable]="true"
+                [clearable]="true"
+                formControlName="parameterCode"
+                (change)="onParameterCodeChange($event)"
+              />
+              <div
+                *ngIf="
+                  inputParameterForm.get('parameterCode')?.invalid &&
+                  inputParameterForm.get('parameterCode')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small>Mã tham số là bắt buộc.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              formControlName="isDisplay"
+              [disabled]="isView"
+            />
+            <label class="ms-2 col-form-label-sm"
+              >Hiển thị lên form báo cáo</label
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Tên tham số:</label>
+        <div class="col-md-10">
+          <input
+            type="text"
+            class="form-control form-control-sm"
+            formControlName="parameterName"
+          />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Loại tham số (*):</label>
+            <div class="col-md-8">
+              <select
+                class="form-select form-select-sm"
+                formControlName="parameterType"
+              >
+                <option value="1">Đầu vào</option>
+                <option value="2">Cấu hình</option>
+              </select>
+              <div
+                *ngIf="
+                  inputParameterForm.get('parameterType')?.invalid &&
+                  inputParameterForm.get('parameterType')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small>Loại tham số là bắt buộc.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm text-md-end"
+              >Loại điều khiển (*):</label
+            >
+            <div class="col-md-8">
+              <select
+                class="form-select form-select-sm"
+                formControlName="controlType"
+              >
+                <option
+                  *ngFor="let item of listControlType"
+                  [value]="item.commonValue"
+                >
+                  {{ item.commonValue }}
+                </option>
+              </select>
+              <div
+                *ngIf="
+                  inputParameterForm.get('controlType')?.invalid &&
+                  inputParameterForm.get('controlType')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small>Loại điều khiển là bắt buộc.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm"
+              >Khung hiển thị (*):</label
+            >
+            <div class="col-md-8">
+              <select
+                class="form-select form-select-sm"
+                formControlName="displayFrame"
+              >
+                <option
+                  *ngFor="let item of listDisplayFrame"
+                  [value]="item.commonCode"
+                >
+                  {{ item.commonName }}
+                </option>
+              </select>
+              <div
+                *ngIf="
+                  inputParameterForm.get('displayFrame')?.invalid &&
+                  inputParameterForm.get('displayFrame')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small>Khung hiển thị là bắt buộc.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm text-md-end"
+              >Thứ tự sắp xếp:</label
+            >
+            <div class="col-md-8">
+              <input
+                type="number"
+                class="form-control form-control-sm"
+                formControlName="sortNumber"
+                min="1"
+                step="1"
+              />
+              <div
+                *ngIf="
+                  inputParameterForm.get('sortNumber')?.hasError('pattern') &&
+                  inputParameterForm.get('sortNumber')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small>Số thứ tự chỉ được chứa ký tự số.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="col-md-2 col-form-label-sm">Nguồn dữ liệu:</label>
+        <div class="col-md-10">
+          <input
+            type="text"
+            class="form-control form-control-sm"
+            formControlName="resourceSql"
+          />
+          <div
+            *ngIf="
+              inputParameterForm.get('resourceSql')?.invalid &&
+              inputParameterForm.get('resourceSql')?.touched
+            "
+            class="text-danger mt-1"
+          >
+            <small
+              *ngIf="inputParameterForm.get('resourceSql')?.errors?.['maxlength']"
+              >Đường dẫn báo cáo không được vượt quá 4000 ký tự.</small
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="form-footer">
+    <btn *ngIf="!isView" customType="save" (onClick)="onSubmit()"> Lưu </btn>
+    <btn customType="back" (onClick)="closeModal(false)"> Quay lại </btn>
+  </div>
+</div>

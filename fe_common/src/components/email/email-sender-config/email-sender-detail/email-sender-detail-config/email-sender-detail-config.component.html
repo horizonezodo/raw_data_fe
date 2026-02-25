@@ -1,0 +1,123 @@
+<form [formGroup]="formGroup" class="card">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field label="Mã Email" [control]="getControl('mailCode')" [labelWidth]="'140px'">
+          <input type="text" formControlName="mailCode" />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Mã chi nhánh"
+          [control]="getControl('orgCode')"
+          [labelWidth]="'140px'"
+          labelRight
+          required
+        >
+          <select formControlName="orgCode">
+            <option *ngFor="let option of listBranch" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Địa chỉ email"
+          [control]="getControl('mailFrom')"
+          [labelWidth]="'140px'"
+          required
+        >
+          <input type="text" formControlName="mailFrom" />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Tên người gửi"
+          [control]="getControl('mailFromName')"
+          [labelWidth]="'140px'"
+          labelRight
+        >
+          <input type="text" formControlName="mailFromName" />
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Mật khẩu"
+          [control]="getControl('mailPassword')"
+          [labelWidth]="'140px'"
+          required
+        >
+          <input type="text" formControlName="mailPassword" />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Xác định mã hóa"
+          [control]="getControl('isEncrypted')"
+          [labelWidth]="'140px'"
+          labelRight
+        >
+          <select formControlName="isEncrypted">
+            <option [ngValue]="true">Có</option>
+            <option [ngValue]="false">Không</option>
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field label="Host" [control]="getControl('host')" [labelWidth]="'140px'">
+          <input type="text" formControlName="host" />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Port"
+          [control]="getControl('port')"
+          [labelWidth]="'140px'"
+          labelRight
+        >
+          <input type="number" formControlName="port" />
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Giao thức gửi"
+          [control]="getControl('mailProtocol')"
+          [labelWidth]="'140px'"
+        >
+          <input type="text" formControlName="mailProtocol" />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Sử dụng SSL"
+          [control]="getControl('isUseSsl')"
+          [labelWidth]="'140px'"
+          labelRight
+        >
+          <select formControlName="isUseSsl">
+            <option [ngValue]="true">Có</option>
+            <option [ngValue]="false">Không</option>
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

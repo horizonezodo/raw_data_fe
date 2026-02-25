@@ -1,0 +1,92 @@
+<div class="tf-form-container">
+    <div class="tf-form-title">
+      {{ title }}
+    </div>
+
+    <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+        <div class="form-content">
+            <div class="row">
+                <!-- cột trái -->
+                <div class="col-md-6">
+                    <div class="row mb-3">
+                        <label class="col-md-4 col-form-label-sm">Mã giá trị (*): </label>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control form-control-sm" formControlName="paramBaseCode"
+                            [ngClass]="{'is-invalid': formGroup.get('paramBaseCode')?.invalid && formGroup.get('paramBaseCode')?.touched}" />
+                            <div *ngIf="formGroup.get('paramBaseCode')?.invalid && formGroup.get('paramBaseCode')?.touched"
+                                class="text-danger mt-1">
+                                <small *ngIf="formGroup.get('paramBaseCode')?.errors?.['required']">Mã giá trị là bắt buộc.</small>
+                                <small *ngIf="formGroup.get('paramBaseCode')?.errors?.['paramCodeDuplicated']">Mã giá trị đã tồn tại</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <!-- cột phải -->
+                <div class="col-md-6">
+                    <div class="row mb-3">
+                        <label class="col-md-4 col-form-label-sm">Tên giá trị (*):</label>
+                        <div class="col-md-8">
+                        <input type="text" class="form-control form-control-sm" formControlName="paramBaseName"
+                            [value]="formGroup.get('paramBaseName')?.value"
+                            [ngClass]="{'is-invalid': formGroup.get('paramBaseName')?.invalid && formGroup.get('paramBaseName')?.touched}" />
+                        <div *ngIf="formGroup.get('paramBaseName')?.invalid && formGroup.get('paramBaseName')?.touched"
+                            class="text-danger mt-1">
+                            <small *ngIf="formGroup.get('paramBaseName')?.errors?.['required']">Tên giá trị là bắt buộc.</small>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!-- cột trái -->
+                <div class="col-md-6">
+                    <div class="row mb-3">
+                        <label class="col-md-4 col-form-label-sm">Chi nhánh: </label>
+                        <div class="col-md-8">
+                            <select id="" formControlName="orgCode" class="form-select form-select-sm">
+                                <option *ngFor="let org of organizations" [value]="org.orgCode">
+                                    {{ org.orgName }}
+                                  </option>
+                            </select>
+                            <div *ngIf="formGroup.get('orgCode')?.invalid && formGroup.get('orgCode')?.touched"
+                                class="text-danger mt-1">
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <!-- cột phải -->
+                <div class="col-md-6">
+                    <div class="row mb-3">
+                        <label class="col-md-4 col-form-label-sm">Loại giá trị tham số (*):</label>
+                        <div class="col-md-8">
+                        <input type="text" class="form-control form-control-sm" formControlName="paramBaseType"
+                            [value]="formGroup.get('paramBaseType')?.value"
+                            [ngClass]="{'is-invalid': formGroup.get('paramBaseType')?.invalid && formGroup.get('paramBaseType')?.touched}" />
+                        <div *ngIf="formGroup.get('paramBaseType')?.invalid && formGroup.get('paramBaseType')?.touched"
+                            class="text-danger mt-1">
+                            <small *ngIf="formGroup.get('paramBaseType')?.errors?.['required']">Loại giá trị tham số là bắt buộc.</small>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label class="col-md-2 col-form-label-sm">Mô tả:</label>
+                <div class="col-md-10">
+                    <textarea class="form-control form-control-sm" rows="3" formControlName="description"></textarea>
+                  </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="form-footer">
+        <btn *ngIf="!isView" class="w-80px" icon="save" color="success" (onClick)="onSubmit()">
+          Lưu
+        </btn>
+        <btn class="w-100px" icon="cancel" color="warning" (onClick)="closeModal(false)">
+          Quay lại
+        </btn>
+      </div>
+</div>

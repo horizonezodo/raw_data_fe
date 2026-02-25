@@ -1,0 +1,26 @@
+<div class="form-field">
+  <label
+    class="label"
+    [class.label-end]="labelRight"
+    [attr.for]="for"
+    [style.width]="labelWidth"
+  >
+    <span class="label-text">
+      {{ label }}@if (required) {
+      <span class="ms-1">(<span class="required-star">*</span>)</span>
+      }:
+    </span>
+
+    <span class="label-extra">
+      <ng-content select="[label-extra]"></ng-content>
+    </span>
+  </label>
+
+  <div class="control">
+    <ng-content></ng-content>
+
+    @if (showError) {
+    <div class="error-message">{{ errorMessage }}</div>
+    }
+  </div>
+</div>

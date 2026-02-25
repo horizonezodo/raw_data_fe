@@ -1,0 +1,23 @@
+<div class="header-content">
+  <lib-title-flex [title]="title()">
+  </lib-title-flex>
+</div>
+<div class="body-content p-2">
+  <lib-tb-fe
+    [tbConfig]="tbConfig"
+    [dataTable]="data()"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalElements()"
+    [pageIndex]="pageNumber()"
+    [pageSize]="pageSize()"
+    (rowDoubleClick)="onRowClick($event)"
+
+  />
+</div>
+
+<div class="modal-footer p-2">
+  <lib-btn customType="back" (clicked)="closeModal(false)">
+    Quay lại
+  </lib-btn>
+</div>

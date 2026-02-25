@@ -1,0 +1,37 @@
+<div class="node-container d-flex justify-content-between align-items-center">
+  <mat-checkbox
+    class="node-checkbox"
+    [checked]="isChecked(node)"
+    [indeterminate]="isIndeterminate(node)"
+    (change)="onNodeCheck($event.checked)"
+  >
+    <span class="node-name" [class.bold]="isRoot">{{ node.name }}</span>
+  </mat-checkbox>
+
+  @if (node.children?.length) {
+  <button
+    type="button"
+    class="node-toggle-icon"
+    aria-label="Toggle Expand/Collapse"
+    (click)="toggleExpand()"
+  >
+    <span class="sr-only">Toggle Expand/Collapse</span>
+    <mat-icon>{{ node.expanded ? "expand_more" : "chevron_right" }}</mat-icon>
+  </button>
+  }
+</div>
+
+@if (node.expanded && node.children?.length) {
+<ul class="ul-tree-children">
+  @for (child of node.children; track child.uniqueKey) {
+  <li class="li-tree-children">
+    <lib-menu-tree-node
+      [node]="child"
+      [parentKey]="node.uniqueKey || ''"
+      [checkedMap]="checkedMap"
+      (checkChange)="checkChange.emit()"
+    ></lib-menu-tree-node>
+  </li>
+  }
+</ul>
+}

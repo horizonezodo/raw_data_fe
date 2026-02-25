@@ -1,0 +1,18 @@
+<form class="modal-container" (submit)="onLogin()">
+  <div class="modal-header">Lựa chọn chi nhánh giao dịch</div>
+  <div class="modal-body card m-2 p-2">
+    <lib-tb-be
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [preSelectedField]="preSelectedField"
+      (selectedChange)="clickSelect($event)"
+      [customHeightTable]="'300px'"
+    />
+  </div>
+  <div class="modal-footer">
+    <lib-btn customType="complete" (clicked)="onLogin()">Đăng nhập</lib-btn>
+    <lib-btn customType="back" (clicked)="closeModal()">Quay lại</lib-btn>
+  </div>
+</form>

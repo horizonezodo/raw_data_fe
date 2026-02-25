@@ -1,0 +1,33 @@
+<aside class="sidebar" [class.sidebar-collapsed]="(isOpen$ | async) === false">
+  <div class="sidebar-header">
+    @if (isOpen$ | async) {
+      <div
+        class="logo"
+        role="button"
+        tabindex="0"
+        (click)="navigateHome()"
+        (keydown.enter)="navigateHome()"
+        (keydown.space)="navigateHome()"
+      >
+      <img
+          src="/images/ngv-logo.png"
+          alt="Logo ngv"
+          class="logo-ngv"
+          width="80"
+          height="40"
+          loading="lazy"
+        />
+        <div class="slogan app-sidebar-logo-default">corporation</div>
+      </div>
+      <button class="sidebar-toggle" (click)="toggleSidebar()">
+        <mat-icon class="icon">menu</mat-icon>
+      </button>
+    }
+    @if ((isOpen$ | async) === false) {
+      <button class="sidebar-toggle active" (click)="toggleSidebar()">
+        <mat-icon class="icon">menu</mat-icon>
+      </button>
+    }
+  </div>
+  <app-sidebar-menu></app-sidebar-menu>
+</aside>

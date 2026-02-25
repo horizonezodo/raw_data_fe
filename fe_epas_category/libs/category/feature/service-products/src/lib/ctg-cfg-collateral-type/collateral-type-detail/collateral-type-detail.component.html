@@ -1,0 +1,274 @@
+<div class="modal-container">
+  <div class="modal-container-title">
+    {{ title }}
+  </div>
+  <form
+    [formGroup]="formGroup"
+    class="form-body"
+    style="overflow-y: auto; max-height: 70vh"
+  >
+    <div class="card-body m-3 border border-secondary p-3 rounded">
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mã loại tài sản (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+               
+                formControlName="collateralTypeCode"
+                class="form-control form-control-sm"
+                [ngClass]="{
+                  'is-invalid':
+                    formGroup.get('collateralTypeCode')?.invalid &&
+                    formGroup.get('collateralTypeCode')?.touched
+                }"
+              />
+              <div
+                *ngIf="
+    formGroup.get('collateralTypeCode')?.errors?.['required'] &&
+    formGroup.get('collateralTypeCode')?.touched
+  "
+                class="error-message"
+              >
+                Mã loại tài sản là bắt buộc.
+              </div>
+
+              <div
+                *ngIf="
+    !formGroup.get('collateralTypeCode')?.errors?.['required'] &&
+    formGroup.get('collateralTypeCode')?.errors?.['isExist'] &&
+    formGroup.get('collateralTypeCode')?.touched
+  "
+                class="error-message"
+              >
+                Mã loại tài sản đã tồn tại.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label start">Nhóm tài sản bảo đảm:</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="collateralGroupCode"
+              >
+                <option
+                  *ngFor="let item of collateralGroup"
+                  [value]="item.commonCode"
+                >
+                  {{ item.commonName }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Tên loại tài sản (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="collateralTypeName"
+                class="form-control form-control-sm"
+              />
+              <div
+                class="error-message"
+                *ngIf="
+                  formGroup.get('collateralTypeName')?.invalid &&
+                  formGroup.get('collateralTypeName')?.touched
+                "
+              >
+                Tên loại tài sản là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mã chi nhánh (*):</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="orgCode"
+              >
+                <option
+                  *ngFor="let branch of organizations"
+                  [value]="branch.orgCode"
+                >
+                  {{ branch.orgName }}
+                </option>
+              </select>
+              <div
+                class="error-message"
+                *ngIf="
+                  formGroup.get('orgCode')?.invalid &&
+                  formGroup.get('orgCode')?.touched
+                "
+              >
+                Mã chi nhánh là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Tỷ lệ khấu trừ (%):</label>
+            <div class="control-container">
+              <input
+                libNumberFormatDirective
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="deductionRatio"
+                class="form-control form-control-sm text-end"
+              />
+              <div
+                class="error-message"
+                *ngIf="
+                    formGroup.get('deductionRatio')?.touched &&
+                    formGroup.get('deductionRatio')?.errors?.['max']
+                  "
+              >
+                Tỷ lệ khấu trừ không được lớn hơn 999,9999
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label start">Tỷ lệ bảo đảm (%):</label>
+            <div class="control-container">
+              <input
+                libNumberFormatDirective
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="guaranteeRatio"
+                class="form-control form-control-sm text-end"
+              />
+              <div
+                class="error-message"
+                *ngIf="
+                    formGroup.get('guaranteeRatio')?.touched &&
+                    formGroup.get('guaranteeRatio')?.errors?.['max']
+                  "
+              >
+                Tỷ lệ bảo đảm không được lớn hơn 999,9999
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Hệ số rủi ro:</label>
+            <div class="control-container">
+              <input
+                libNumberFormatDirective
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="riskCoefficient"
+                class="form-control form-control-sm text-end"
+              />
+              <div
+                class="error-message"
+                *ngIf="
+                    formGroup.get('riskCoefficient')?.touched &&
+                    formGroup.get('riskCoefficient')?.errors?.['max']
+                  "
+              >
+                Hệ số rủi ro không được lớn hơn 999.999
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label start">Trạng thái (*):</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="isActive"
+              >
+                <option [ngValue]="true">Hiệu lực</option>
+                <option [ngValue]="false">Hết hiệu lực</option>
+              </select>
+              <div
+                class="error-message"
+                *ngIf="
+                  formGroup.get('isActive')?.invalid &&
+                  formGroup.get('isActive')?.touched
+                "
+              >
+                Trạng thái là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Hạch toán:</label>
+            <div class="control-container">
+              <div class="d-flex gap-5">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  [ngClass]="{ disabled: isView }"
+                  formControlName="isAccountingValue"
+                  id="isAccountingValue"
+                />
+                <label for="isAccountingValue">Hạch toán giá trị</label>
+
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  [ngClass]="{ disabled: isView }"
+                  formControlName="isAccountingQuantity"
+                  id="isAccountingQuantity"
+                />
+                <label for="isAccountingQuantity">Hạch toán số lượng</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mô tả:</label>
+            <div class="control-container">
+              <textarea
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                class="form-control form-control-sm"
+                formControlName="description"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="form-footer d-flex gap-1">
+  <btn *ngIf="!isView" customType="save" (onClick)="onSubmit()"> Lưu</btn>
+  <btn customType="back" (onClick)="closeModal(false)"> Quay lại</btn>
+</div>

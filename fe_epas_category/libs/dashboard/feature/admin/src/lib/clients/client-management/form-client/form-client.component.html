@@ -1,0 +1,32 @@
+<lib-card-flex title="Thêm mới Client">
+  <mat-tab-group animationDuration="0ms">
+    <mat-tab label="General settings">
+      <lib-general-setting></lib-general-setting>
+    </mat-tab>
+    <mat-tab label="Capability config">
+      <lib-capability-config></lib-capability-config>
+    </mat-tab>
+  </mat-tab-group>
+
+  <div mat-dialog-actions class="dialog-actions action">
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Lưu thông tin'"
+      [tooltip]="'Lưu thông tin'"
+      [icon]="'save'"
+      [size]="'medium'"
+      [color]="'primary'"
+      (onClick)="saveData()"
+
+    ></button-flex>
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Đóng'"
+      [tooltip]="'close'"
+      [icon]="'cancel'"
+      [size]="'medium'"
+      [color]="'accent'"
+      (onClick)="closeModal()"
+    ></button-flex>
+  </div>
+</lib-card-flex>

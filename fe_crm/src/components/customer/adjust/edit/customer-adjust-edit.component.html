@@ -1,0 +1,39 @@
+<lib-bpm-tabs
+  [title]="pageTitle"
+  [bpmData]="bpmData"
+  [businessTabs]="businessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="bpmClientService.downloadFile"
+  [mode]="isViewOnly ? 'view' : 'edit'"
+  [bpmActionConfig]="bpmActionConfig"
+  [showAudit]="true"
+  (taskFilesChange)="taskProcessFiles = $event"
+  (deletedFileIdsChange)="deletedFileIds = $event"
+  (tabChange)="handleTabChange($event)"
+>
+  <!-- Custom action using content projection -->
+
+  <lib-btn modal-footer-custom customType="add" icon="print" (clicked)="onPrint()">
+    Đơn đăng ký khách hàng
+  </lib-btn>
+
+  <ng-template #businessTab0>
+    <app-general-info
+      [formGroup]="mainFormGroup"
+      [customerType]="customerType"
+      [action]="isViewOnly ? 'approve' : 'edit'"
+      [type]="'adjust'"
+      [commonData]="commonData"
+      [taskProcessFiles]="taskProcessFiles"
+      (taskProcessFilesChange)="taskProcessFiles = $event"
+    />
+  </ng-template>
+
+  <ng-template #businessTab1>
+    <app-cust-reln
+      [customerRelations]="customerRelations"
+      [action]="isViewOnly ? 'approve' : 'edit'"
+      (customerRelationsChange)="onCustomerRelationsChange($event)"
+    />
+  </ng-template>
+</lib-bpm-tabs>

@@ -1,0 +1,197 @@
+<div [formGroup]="formGroup">
+  <div class="d-flex">
+    <div class="col-md-8">
+      <div class="row">
+        <div class="col-md-6 mb-1">
+          <lib-form-field
+            [labelWidth]="'140px'"
+            [label]="'Giới tính'"
+            [control]="getControl('genderCode')"
+          >
+            <select formControlName="genderCode">
+              @for (item of genderList; track item.commonCode) {
+                <option [value]="item.commonCode">{{ item.commonName }}</option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="col-md-6 mb-1">
+          <lib-form-field
+            [labelWidth]="'140px'"
+            [label]="'Ngày sinh'"
+            [control]="getControl('dateOfBirth')"
+            [errorMap]="{ required: 'Ngày sinh là bắt buộc.' }"
+            required
+            labelRight
+          >
+            <input type="date" formControlName="dateOfBirth" />
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-1">
+          <lib-form-field
+            [labelWidth]="'140px'"
+            [label]="'Dân tộc'"
+            [control]="getControl('ethnicityCode')"
+          >
+            <select formControlName="ethnicityCode">
+              @for (item of ethnicityList; track item.commonCode) {
+                <option [value]="item.commonCode">{{ item.commonName }}</option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="col-md-6 mb-1">
+          <lib-form-field
+            [labelWidth]="'140px'"
+            [label]="'Tình trạng hôn nhân'"
+            [control]="getControl('maritalStatus')"
+          >
+            <select formControlName="maritalStatus">
+              @for (item of maritalStatusList; track item.commonCode) {
+                <option [value]="item.commonCode">{{ item.commonName }}</option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="row">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Nơi sinh'"
+          [control]="getControl('placeOfBirth')"
+          labelRight
+        >
+          <lib-textarea formControlName="placeOfBirth" [rows]="3" />
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Nghề nghiệp'"
+        [control]="getControl('professionTypeCode')"
+      >
+        <select formControlName="professionTypeCode">
+          @for (item of professionTypeList; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Trình độ học vấn'"
+        [control]="getControl('eduLevelCode')"
+        labelRight
+      >
+        <select formControlName="eduLevelCode">
+          @for (item of eduLevelList; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Trình độ văn hóa'"
+        [control]="getControl('eduBackgroundCode')"
+        labelRight
+      >
+        <select formControlName="eduBackgroundCode">
+          @for (item of eduBackgroundList; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Loại định danh'"
+        [control]="getControl('identificationType')"
+        [errorMap]="{ required: 'Loại định danh là bắt buộc.' }"
+        required
+      >
+        <select formControlName="identificationType">
+          @for (item of identificationTypeList; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Số định danh'"
+        [control]="getControl('identificationId')"
+        [errorMap]="{ required: 'Số định danh là bắt buộc.' }"
+        required
+        labelRight
+      >
+        <input
+          type="number"
+          formControlName="identificationId"
+          pattern="[0-9]*"
+          (keypress)="($event.charCode >= 48 && $event.charCode <= 57)"
+        />
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Số định danh cũ'"
+        [control]="getControl('identificationIdOld')"
+        labelRight
+      >
+        <input type="text" formControlName="identificationIdOld" />
+      </lib-form-field>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Ngày cấp'"
+        [control]="getControl('issueDate')"
+        [errorMap]="{ required: 'Ngày cấp là bắt buộc.' }"
+        required
+      >
+        <input type="date" formControlName="issueDate" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Ngày hết hiệu lực'"
+        [control]="getControl('expiryDate')"
+        [errorMap]="{ required: 'Ngày hết hiệu lực là bắt buộc.' }"
+        labelRight
+        required
+      >
+        <input type="date" formControlName="expiryDate" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Nơi cấp'"
+        [control]="getControl('issuePlace')"
+        [errorMap]="{ required: 'Nơi cấp là bắt buộc.' }"
+        labelRight
+        required
+      >
+        <input type="text" placeholder="Bộ Công an" formControlName="issuePlace" />
+      </lib-form-field>
+    </div>
+  </div>
+</div>

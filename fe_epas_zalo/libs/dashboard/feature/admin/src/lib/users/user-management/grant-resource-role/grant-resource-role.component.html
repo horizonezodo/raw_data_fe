@@ -1,0 +1,30 @@
+<div class="grid wide">
+    <div class="grid-row">
+        <div class="grid-col g-md-5 g-sm-5 m-0 p-0">
+            <lib-resource-type (rowClick)="onRowClick($event)"></lib-resource-type>
+        </div>
+        <div class="grid-col g-md-7 g-sm-7 m-0 p-0">
+            <lib-resource-list [resourceType]="resourceType" (lstResource) = "onChangeResources($event)"></lib-resource-list>
+        </div>
+    </div>
+</div>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Lưu'"
+    [tooltip]="'Lưu'"
+    [icon]="'save'"
+    [size]="'medium'"
+    [color]="'primary'"
+    (onClick)="save()"
+  ></button-flex>
+
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Quay lại'"
+    [tooltip]="'Quay lại'"
+    [icon]="'arrow_back'"
+    [size]="'medium'"
+    [color]="'accent'"
+  ></button-flex>
+</div>

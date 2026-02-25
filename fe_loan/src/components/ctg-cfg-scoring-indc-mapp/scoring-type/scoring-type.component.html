@@ -1,0 +1,16 @@
+<lib-title-flex [title]="title"> </lib-title-flex>
+<div class="p-2 pb-0 card-table">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="data"
+    [columns]="columns"
+    [actions]="actions"
+    [isLoading]="isLoading"
+    [length]="totalItems"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    [customHeightTable]="'calc(100vh - 270px)'"
+    (searchChanged)="onSearchChanged($event)"
+    (rowClick)="clickRow($event)"
+  />
+</div>

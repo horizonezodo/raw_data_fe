@@ -1,0 +1,52 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ headerTitle }}
+  </div>
+  <div class="modal-body">
+    <lib-tab-flex
+      [tabs]="tabs"
+      [selectedTabId]="selectedTab"
+      (tabChange)="handleTabChange($event)"
+    >
+      <div class="p-2">
+        @if (selectedTab === 0) {
+        <app-group-info
+          [detailFormGroup]="GroupDetailForm"
+          [isView]="isView"
+        />
+        } @if (selectedTab === 1 && groupId) {
+        <app-members
+          [id]="groupId"
+          [isView]="isView"
+          [userFromArray]="userFormArray"
+        />
+        } @if (selectedTab === 2 && groupId) {
+        <app-role-mapping-to-group
+          [id]="groupId"
+          [isView]="isView"
+          [roleFormArray]="roleFormArray"
+        />
+        } @if (selectedTab === 3 && groupId) {
+        <app-group-menu
+          [groupName]="groupName"
+          [MenuForm]="MenuForm"
+          [data]="comCfgMenuDTO"
+        />
+        } @if (selectedTab === 4 && groupId) {
+        <app-group-grant-resource-role
+          [id]="groupId"
+          [resourceArray]="resourceArray"
+        />
+        }
+      </div>
+    </lib-tab-flex>
+  </div>
+  <div class="modal-footer">
+    @if (isAdd || isEdit) {
+    <lib-btn customType="save" (clicked)="saveData()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal(false)">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

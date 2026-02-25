@@ -1,0 +1,17 @@
+.box-wrapper {
+  background-color: #fff;
+  // padding: 12px;
+  outline: 1px solid #e0e0e0;
+}
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* component danh sách chiếm phần còn lại */
+app-list-edit-construct {
+  flex: 1 1 auto;
+  min-height: 0; /* rất quan trọng để scroll hoạt động đúng */
+  overflow: auto; /* chỉ scroll khi nội dung dài hơn */
+}

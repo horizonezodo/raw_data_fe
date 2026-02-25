@@ -1,0 +1,91 @@
+<div class="card">
+  <div class="card-header">
+    <div
+      class="d-flex justify-content-between align-items-center card-header-top"
+    >
+      <div *ngIf="config.title" class="card-title">{{ config.title }}</div>
+      <div class="d-flex gap-2 flex-wrap">
+        <btn
+          *ngFor="let action of actions; trackBy: trackByAction"
+          [icon]="action.icon || ''"
+          [color]="action.color || ''"
+          [bgColorHex]="action.bgColorHex || ''"
+          [colorTextHex]="action.colorTextHex || ''"
+          [customType]="action.customType || ''"
+          [width]="action.width + 'px'"
+          (click)="action.action(getSelectedItems())"
+          [disabled]="(action.btnSelect ?? false) && selection.size === 0"
+        >
+          {{ action.label }}
+        </btn>
+      </div>
+    </div>
+    <div class="input-group mt-2" *ngIf="config.showSearch">
+      <input
+        type="text"
+        class="form-control form-control-sm"
+        placeholder="Tìm kiếm..."
+        [(ngModel)]="searchText"
+      />
+    </div>
+  </div>
+
+  <div class="table-responsive example-container">
+    <table class="table table-bordered table-hover table-striped">
+      <thead class="table-thead">
+        <tr>
+          <th class="checkbox-column text-center">
+            <input
+              type="checkbox"
+              (change)="masterToggle()"
+              [checked]="isAllSelected()"
+              [indeterminate]="selection.size > 0 && !isAllSelected()"
+            />
+          </th>
+          <th *ngIf="config.showIndex" class="index-column text-center">STT</th>
+          <th
+            *ngFor="let col of columns; trackBy: trackByColumn"
+            (click)="col.sortable ? sortTable(col.key) : null"
+            class="cursor-pointer"
+            [ngClass]="{ 'sorted-column': currentSortColumn === col.key }"
+          >
+            {{ col.label }}
+            <i
+              *ngIf="col.sortable"
+              class="ms-2 fas"
+              [class]="getSortIcon(col.key)"
+            ></i>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let row of filteredData; let i = index; trackBy: trackByRow"
+        >
+          <td class="checkbox-column text-center">
+            <input
+              type="checkbox"
+              (click)="$event.stopPropagation()"
+              (change)="toggleSelection(row)"
+              [checked]="isRowSelected(row)"
+            />
+          </td>
+          <td *ngIf="config.showIndex" class="index-column text-center">
+            {{ i + 1 }}
+          </td>
+          <td *ngFor="let col of columns; trackBy: trackByColumn">
+            {{ row[col.key] ?? '-' }}
+          </td>
+        </tr>
+        <tr *ngIf="filteredData.length === 0">
+          <td
+            class="text-center"
+            [attr.colspan]="columns.length + (config.showIndex ? 2 : 1)"
+          >
+            Không có dữ liệu
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

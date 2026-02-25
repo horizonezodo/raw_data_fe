@@ -1,0 +1,287 @@
+<form [formGroup]="formBasicInfo" class="d-flex">
+  <div class="col-md-12">
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Mã sản phẩm'"
+          [control]="getControl('lnmProductCode')"
+          [errorMap]="{ required: 'Mã sản phẩm là bắt buộc' }"
+          required
+        >
+          <input type="text" formControlName="lnmProductCode" />
+        </lib-form-field>
+      </div>
+      <div class="col-md-8 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Đơn vị'"
+          [control]="getControl('orgCode')"
+          [errorMap]="{ required: 'Đơn vị là bắt buộc' }"
+          required
+          labelRight
+        >
+          <select formControlName="orgCode" (blur)="onBlur('orgCode', 'Đơn vị')">
+            @for (org of listOrg; track org.orgCode) {
+              <option value="{{ org.orgCode }}">{{ org.orgName }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Tên sản phẩm'"
+          [control]="getControl('lnmProductName')"
+          [errorMap]="{ required: 'Tên sản phẩm là bắt buộc' }"
+          required
+        >
+          <input
+            type="text"
+            formControlName="lnmProductName"
+            (blur)="onBlur('lnmProductName', 'Tên sản phẩm')"
+          />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Loại vay'"
+          [control]="getControl('loanTermTypeCode')"
+          [errorMap]="{ required: 'Loại vay là bắt buộc' }"
+          required
+        >
+          <select
+            formControlName="loanTermTypeCode"
+            (blur)="onBlur('loanTermTypeCode', 'Loại vay')"
+          >
+            <option value="">-- Chọn --</option>
+            @for (loanTermTypeCode of listLoanTermTypeCode; track loanTermTypeCode.commonCode) {
+              <option value="{{ loanTermTypeCode.commonCode }}">
+                {{ loanTermTypeCode.commonName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Loại tiền tệ'"
+          [control]="getControl('currencyCode')"
+          labelRight
+          [errorMap]="{ required: 'Loại tiền tệ là bắt buộc' }"
+          required
+        >
+          <select formControlName="currencyCode" (blur)="onBlur('currencyCode', 'Loại tiền tệ')">
+            @for (currency of listCurrency; track currency.currencyCode) {
+              <option value="{{ currency.currencyCode }}">{{ currency.currencyCode }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Thời gian vay từ'"
+          [control]="getControl('loanTermFrom')"
+          labelRight
+          [errorMap]="{ required: 'Thời gian vay từ là bắt buộc' }"
+          required
+        >
+          <div class="d-flex gap-2 align-items-center">
+            <input type="number" formControlName="loanTermFrom" class="w-50" />
+            <span>Đến</span>
+            <input type="number" formControlName="loanTermTo" class="w-50" />
+          </div>
+          <div
+            class="text-danger mt-1"
+            *ngIf="
+              formBasicInfo.hasError('loanTermInvalid') &&
+              (getControl('loanTermFrom').touched || getControl('loanTermTo').touched)
+            "
+          >
+            Thời gian đến phải lớn hơn hoặc bằng thời gian từ
+          </div>
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Loại sản phẩm vay'"
+          [control]="getControl('lnmProductTypeCode')"
+          [errorMap]="{ required: 'Loại sản phẩm vay là bắt buộc' }"
+          required
+        >
+          <select
+            formControlName="lnmProductTypeCode"
+            (blur)="onBlur('lnmProductTypeCode', 'Loại sản phẩm vay')"
+          >
+            <option value="">-- Chọn --</option>
+            @for (lnmProductTypeCode of listLnmProductTypeCode;
+              track lnmProductTypeCode.commonCode) {
+              <option value="{{ lnmProductTypeCode.commonCode }}">
+                {{ lnmProductTypeCode.commonName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Mã lãi suất'"
+          [control]="getControl('interestRateCode')"
+          [errorMap]="{ required: 'Mã lãi suất là bắt buộc' }"
+          required
+        >
+          <div class="d-flex gap-1 align-items-center">
+            <input
+              type="text"
+              formControlName="interestRateCode"
+              class="flex-grow-1"
+              readonly
+              (blur)="onBlur('interestRateCode', 'Mã lãi suất')"
+            />
+            @if (!isView) {
+              <button
+                type="button"
+                class="popup-browse-btn"
+                title="Chọn mã lãi suất"
+                (click)="openSelectInterestRate()"
+                [disabled]="isView"
+              >
+                <mat-icon>more_horiz</mat-icon>
+              </button>
+            }
+          </div>
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1 d-flex align-items-center">
+        <span class="ms-2">{{ formBasicInfo.get('interestRateName')?.value }}</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Mã phân loại'"
+          [control]="getControl('accClassCode')"
+          [errorMap]="{ required: 'Mã phân loại là bắt buộc' }"
+          required
+        >
+          <div class="d-flex gap-1 align-items-center">
+            <input
+              type="text"
+              formControlName="accClassCode"
+              class="flex-grow-1"
+              readonly
+              (blur)="onBlur('accClassCode', 'Mã phân loại')"
+            />
+            @if (!isView) {
+              <button
+                type="button"
+                class="popup-browse-btn"
+                title="Chọn mã phân loại"
+                (click)="openSelectClassification()"
+                [disabled]="isView"
+              >
+                <mat-icon>more_horiz</mat-icon>
+              </button>
+            }
+          </div>
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb1 d-flex align-items-center">
+        <span class="ms-2">{{ formBasicInfo.get('accClassName')?.value }}</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Mã cấu trúc TK'"
+          [control]="getControl('accStructureCode')"
+          [errorMap]="{ required: 'Mã cấu trúc TK là bắt buộc' }"
+          required
+        >
+          <div class="d-flex gap-1 align-items-center">
+            <input
+              type="text"
+              formControlName="accStructureCode"
+              class="flex-grow-1"
+              readonly
+              (blur)="onBlur('accStructureCode', 'Mã cấu trúc TK')"
+            />
+            @if (!isView) {
+              <button
+                type="button"
+                class="popup-browse-btn"
+                title="Chọn mã cấu trúc TK"
+                (click)="openSelectAccountStructure()"
+                [disabled]="isView"
+              >
+                <mat-icon>more_horiz</mat-icon>
+              </button>
+            }
+          </div>
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb1 d-flex align-items-center">
+        <span class="ms-2">{{ formBasicInfo.get('accStructureName')?.value }}</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Ngày hiệu lực'"
+          [control]="getControl('effectiveDate')"
+        >
+          <input
+            type="date"
+            formControlName="effectiveDate"
+            (blur)="onBlur('effectiveDate', 'Ngày hiệu lực')"
+          />
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Ngày hết hiệu lực'"
+          [control]="getControl('expiryDate')"
+          labelRight
+        >
+          <input
+            type="date"
+            formControlName="expiryDate"
+            (blur)="onBlur('expiryDate', 'Ngày hết hiệu lực'); validateExpiryDate()"
+          />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Mô tả'"
+          [control]="getControl('description')"
+        >
+          <textarea
+            formControlName="description"
+            rows="3"
+            (blur)="onBlur('description', 'Mô tả')"
+          ></textarea>
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

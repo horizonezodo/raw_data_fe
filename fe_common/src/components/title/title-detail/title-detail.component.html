@@ -1,0 +1,93 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+    <div class="card m-2 p-2">
+      <form [formGroup]="formTitle" [ngClass]="{disabled: isView}" class="p-2">
+        <div class="row mb-2">
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Mã chức danh " for="titleCode" [control]="getControl('titleCode')" required>
+              <input type="text" id="titleCode" formControlName="titleCode" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Tên chức danh " for="titleName" [control]="getControl('titleName')" required>
+              <input  type="text" id="titleName" formControlName="titleName" />
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <lib-form-field label="Mã đơn vị " for="orgCode" [control]="getControl('orgCode')" required>
+            <select  id="orgCode" formControlName="orgCode">
+              @for (x of lstOrganization; track x.orgCode) {
+                <option [value]="x.orgCode">
+                  {{ x.orgCode }} - {{ x.orgName }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="row">
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Mã chức vụ " for="positionCode" [control]="getControl('positionCode')" required>
+              <select  id="positionCode" formControlName="positionCode">
+                @for (x of lstPosition; track x.positionCode) {
+                  <option [value]="x.positionCode">
+                    {{ x.positionCode }} - {{ x.positionName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Trình độ " for="educaionLevel" [control]="getControl('educaionLevel')">
+              <select  id="educaionLevel" formControlName="educaionLevel">
+                @for (x of lstCommon; track x.commonCode) {
+                  <option [value]="x.commonCode">
+                    {{ x.commonCode }} - {{ x.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Vai trò trong tổ chức " for="investorRole" [control]="getControl('investorRole')">
+              <select  id="investorRole" formControlName="investorRole">
+                @for (x of lstCommon2; track x.commonCode) {
+                  <option [value]="x.commonCode">
+                    {{ x.commonCode }} - {{ x.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Trạng thái " for="isDelete" [control]="getControl('isDelete')" required>
+              <select  id="isDelete" formControlName="isDelete">
+                <option value="1">Hiệu lực</option>
+                <option value="0">Hết hiệu lực</option>
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <lib-form-field label="Chức năng nhiệm vụ " for="functionTask" [control]="getControl('functionTask')">
+            <input  type="text" id="functionTask" formControlName="functionTask" />
+          </lib-form-field>
+        </div>
+        <div class="row">
+          <lib-form-field label="Mô tả " for="description" [control]="getControl('description')">
+            <lib-textarea [rows]="4" formControlName="description"></lib-textarea>
+          </lib-form-field>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (click)="onSubmit()" [tabIndex]="0" (keydown.enter)="onSubmit()" (keydown.space)="onSubmit()"> Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (click)="closeModal(false)" [tabIndex]="0" (keydown.enter)="closeModal(false)" (keydown.space)="closeModal(false)"> Quay lại</lib-btn>
+  </div>
+</div>

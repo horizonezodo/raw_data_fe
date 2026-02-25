@@ -1,0 +1,194 @@
+<lib-layout-sidebar-dynamic>
+  <!-- ======= SIDEBAR HEADER ======= -->
+  <div sidebar-header class="left-panel">
+    <form [formGroup]="orgFormGroup">
+      <select
+        class="form-select form-select-sm form-profile"
+        formControlName="orgCode"
+        (change)="onChangeTreeBranch($event)"
+      >
+        <option value="">Tất cả chi nhánh</option>
+        <option *ngFor="let branch of listBranch" [value]="branch.resourceCode">
+          {{ branch.resourceName }}
+        </option>
+      </select>
+    </form>
+  </div>
+
+  <!-- ======= SIDEBAR BODY (TREE) ======= -->
+  <div sidebar-body class="left-panel" *ngIf="listAreas.length > 0">
+    <div
+      class="tree-container"
+      style="margin-top: 8px; max-height: calc(100vh - 200px); overflow-y: auto"
+    >
+      <!-- Checkbox "Tất cả khu vực" + toggle expand -->
+      <div class="tree-item d-flex items-center justify-content-between">
+        <mat-checkbox
+          color="primary"
+          (click)="$event.stopPropagation()"
+          (change)="onChangeAll($event.checked)"
+          [checked]="isRowSelectedAll()"
+          (keydown.enter)="$event.stopPropagation()"
+          (keydown.space)="$event.stopPropagation()"
+        >
+          <b>Khu vực</b>
+        </mat-checkbox>
+
+        <mat-icon
+          class="tree-toggle-icon"
+          (click)="toggleAreasExpand()"
+          tabindex="0"
+          (keydown.enter)="toggleAreasExpand()"
+          (keydown.space)="toggleAreasExpand()"
+        >
+          {{ areasExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
+      </div>
+
+      <!-- Danh sách khu vực (cấp con) -->
+      <div *ngIf="areasExpanded" class="tree-children" style="margin-left: 16px">
+        <ng-container *ngFor="let area of listAreas">
+          <mat-checkbox
+            color="accent"
+            (click)="$event.stopPropagation()"
+            (change)="updateAreaChecked(area, $event.checked)"
+            (keydown.enter)="$event.stopPropagation()"
+            (keydown.space)="$event.stopPropagation()"
+            [checked]="isRowSelected(area)"
+            *ngIf="
+              orgFormGroup.get('orgCode')?.value === area.orgCode ||
+              orgFormGroup.get('orgCode')?.value === ''
+            "
+          >
+            {{ area.resourceName }}
+          </mat-checkbox>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= CONTENT BODY (TABLE) ======= -->
+  <div content-body class="right-panel header-content">
+    <!-- TABLE -->
+    <div class="border-top p-2 pb-0 card-table body-content">
+      <div class="mat-accordion-header">
+        <mat-accordion multi>
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <div>
+                <mat-panel-title>Tìm kiếm nâng cao</mat-panel-title>
+              </div>
+            </mat-expansion-panel-header>
+            <form [formGroup]="formGroup" class="advanced-search-form">
+              <div class="grid wide">
+                <div class="row">
+                  <div class="col-md-6">
+                    <lib-form-field
+                      label="Mã đăng ký vay vốn"
+                      for="loanRequestCode"
+                      [control]="getControl('loanRequestCode')"
+                    >
+                      <input type="text" id="loanRequestCode" formControlName="loanRequestCode" />
+                    </lib-form-field>
+                  </div>
+                  <div class="col-md-6">
+                    <lib-form-field
+                      label="Mã khách hàng"
+                      for="customerCode"
+                      [control]="getControl('customerCode')"
+                    >
+                      <input type="text" id="customerCode" formControlName="customerCode" />
+                    </lib-form-field>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <lib-form-field
+                      label="Chi nhánh"
+                      for="orgCode"
+                      [control]="getControl('orgCode')"
+                      required
+                    >
+                      <select class="form-select form-select-sm" formControlName="orgCode">
+                        <option value="">--- Chọn chi nhánh ---</option>
+                        <option *ngFor="let branch of listBranch" [value]="branch.resourceCode">
+                          {{ branch.resourceName }}
+                        </option>
+                      </select>
+                    </lib-form-field>
+                  </div>
+                  <div class="col-md-6">
+                    <lib-form-field
+                      label="Khu vực"
+                      for="areaCode"
+                      [control]="getControl('areaCode')"
+                      required
+                    >
+                      <select class="form-select form-select-sm" formControlName="areaCode">
+                        <option value="">--- Chọn khu vực ---</option>
+                        <option *ngFor="let area of listAreasRight" [value]="area.resourceCode">
+                          {{ area.resourceName }}
+                        </option>
+                      </select>
+                    </lib-form-field>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <lib-form-field
+                      label="Từ ngày"
+                      for="fromDate"
+                      [control]="getControl('fromDate')"
+                    >
+                      <input type="date" id="fromDate" formControlName="fromDate" />
+                    </lib-form-field>
+                  </div>
+                  <div class="col-md-6">
+                    <lib-form-field label="Đến ngày" for="toDate" [control]="getControl('toDate')">
+                      <input type="date" id="toDate" formControlName="toDate" />
+                    </lib-form-field>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <div class="search-action">
+              <lib-btn
+                colorTextHex="#ffffff"
+                bgColorHex="#007bff"
+                icon="search"
+                (clicked)="onSearch()"
+              >
+                Tìm kiếm
+              </lib-btn>
+              <lib-btn
+                colorTextHex="#ffffff"
+                bgColorHex="#dc3545"
+                icon="autorenew"
+                (clicked)="onRefresh()"
+              >
+                Làm mới
+              </lib-btn>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+      <div style="height: 81vh">
+        <lib-tb-be
+          [tbConfig]="tbConfig"
+          [dataTable]="loan"
+          [columns]="columns"
+          [isLoading]="isLoading"
+          [length]="totalItems"
+          [pageIndex]="currentPage"
+          [customHeightTable]="'table-search'"
+          [pageSize]="pageSize"
+          (searchChanged)="onSearchChanged($event)"
+          (downloadExcel)="downloadExcel($event)"
+        />
+      </div>
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

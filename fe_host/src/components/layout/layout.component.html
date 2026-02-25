@@ -1,0 +1,16 @@
+@if (showLayout$ | async) {
+  <div class="home-layout" [class.sidebar-open]="isSidebarOpen$ | async">
+    <app-sidebar></app-sidebar>
+    <app-header></app-header>
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+    <app-footer></app-footer>
+    <app-loading></app-loading>
+  </div>
+} @else {
+  <div class="no-layout">
+    <router-outlet></router-outlet>
+    <app-loading></app-loading>
+  </div>
+}

@@ -1,0 +1,15 @@
+<fieldset fxFlex="100">
+  <legend>Thông tin Group</legend>
+  <mat-tab-group animationDuration="0ms">
+    <mat-tab label="Members">
+      <lib-members [id]="id"></lib-members>
+    </mat-tab>
+    <mat-tab label="Role mapping">
+      <lib-role-mapping-to-group [id]="id"></lib-role-mapping-to-group>
+    </mat-tab>
+    <mat-tab label="Grant-Menu">
+      <lib-group-menu [groupName]="groupName"></lib-group-menu>
+    </mat-tab>
+  </mat-tab-group>
+
+</fieldset>

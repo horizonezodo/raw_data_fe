@@ -1,0 +1,96 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"> </lib-title-flex>
+<div class="mat-accordion-header px-4">
+  <mat-accordion multi>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Điều kiện tìm kiếm</mat-panel-title>
+      </mat-expansion-panel-header>
+      <form [formGroup]="formSearch">
+        <div class="row mb-3">
+          <label class="col-md-2 col-form-label-sm">Tên đơn vị:</label>
+          <div class="col-md-6">
+            <ng-select
+              bindLabel="tenDvi"
+              bindValue="maDvi"
+              formControlName="maDvi"
+              [items]="listDvi"
+              placeholder="Chọn đơn vị"
+              [searchable]="true"
+              [clearable]="false"
+            ></ng-select>
+          </div>
+        </div>
+        <!-- <div class="row">
+          <label class="col-md-2 col-form-label-sm"
+            >Trạng thái hoạt động:</label
+          >
+          <div class="col-md-3">
+            <select
+              class="form-select form-select-sm"
+              formControlName="tthaiNvu"
+            >
+              <option *ngFor="let hd of listTThaiHDong" [value]="hd.value">
+                {{ hd.name }}
+              </option>
+            </select>
+          </div>
+        </div> -->
+        <div class="row">
+          <label class="col-md-2 col-form-label-sm">App ID:</label>
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              formControlName="appId"
+            />
+          </div>
+        </div>
+      </form>
+
+      <div class="search-action">
+        <button-flex
+          [type]="'mat-raised'"
+          [text]="'Tìm kiếm'"
+          [tooltip]="'Tìm kiếm'"
+          [icon]="'search'"
+          [size]="'medium'"
+          [color]="'primary'"
+          (onClick)="onSearch()"
+        ></button-flex>
+        <button-flex
+          [type]="'mat-raised'"
+          [text]="'Làm mới'"
+          [tooltip]="'Làm mới'"
+          [icon]="'refresh'"
+          [size]="'medium'"
+          [color]="'accent'"
+          (onClick)="onRefresh()"
+        ></button-flex>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>
+<table-be-flex
+  [data]="data"
+  [columns]="columns"
+  [options]="options"
+  [isLoading]="isLoading"
+  [totalItems]="length"
+  [pageSize]="pageSize"
+  [pageIndex]="pageIndex"
+  [pageSizeOptions]="pageSizeOptions"
+  (addClick)="openModal()"
+  (searchItems)="onSearchAll($event)"
+  (downloadExcel)="downloadExcel($event)"
+  (pageChange)="handlePageEvent($event)"
+>
+</table-be-flex>
+<!--
+<mat-paginator
+  (page)="handlePageEvent($event)"
+  [length]="length"
+  [pageSize]="pageSize"
+  [pageIndex]="pageIndex"
+  [pageSizeOptions]="pageSizeOptions"
+>
+</mat-paginator> -->

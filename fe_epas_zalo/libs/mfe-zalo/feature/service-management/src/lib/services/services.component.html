@@ -1,0 +1,52 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"></lib-title-flex>
+
+<div class="mat-accordion-header m-4">
+  <mat-accordion>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <div class="search-title">
+          <mat-panel-title>Điều kiện tìm kiếm</mat-panel-title>
+        </div>
+      </mat-expansion-panel-header>
+
+      <form [formGroup]="formSearch">
+        <div class="grid wide grid-row">
+          <div class="grid-col g-l-6 g-md-6 g-sm-12">
+            <div class="d-flex align-items-center mb-4">
+              <label class="form-label m-0">Loại dịch vụ:</label>
+              <select class="form-select form-select-sm" formControlName="loaiDvu">
+                <option *ngFor="let item of listLoaiDvu" [value]="item.value">
+                  {{ item.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-col g-l-6 g-md-6 g-sm-12">
+            <div class="d-flex align-items-center">
+              <label class="form-label m-0">Trạng thái:</label>
+              <select class="form-select form-select-sm" formControlName="trangThaiDvu">
+                <option *ngFor="let item of listTThai" [value]="item.value">
+                  {{ item.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="search-action">
+        <button-flex [type]="'mat-raised'" [text]="'Tìm kiếm'" [tooltip]="'Tìm kiếm'" [icon]="'search'"
+          [size]="'medium'" [color]="'primary'" (onClick)="onSearch()"></button-flex>
+        <button-flex [type]="'mat-raised'" [text]="'Làm mới'" [tooltip]="'Làm mới'" [icon]="'refresh'" [size]="'medium'"
+          [color]="'accent'" (onClick)="onRefresh()"></button-flex>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>
+
+<div class="card mx-4">
+  <table-flex [data]="data" [columns]="columns" [options]="options" [isLoading]="isLoading" (addClick)="onAddClick()"
+  (downloadExcel)="downloadExcel($event)" (pageChange)="onPageChange($event)" (deleteAll)="onDeleteAll($event)"
+  [subPaginatorTexts]="subPaginatorTexts">
+</table-flex>
+</div>

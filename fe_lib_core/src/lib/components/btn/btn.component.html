@@ -1,0 +1,23 @@
+<button
+  type="button"
+  class="btn"
+  [ngClass]="buttonClasses"
+  [attr.disabled]="isDisabled ? '' : null"
+  [matTooltip]="tooltip"
+  placement="bottom"
+  triggers="mouseenter:mouseleave"
+  (click)="onClick($event)"
+  [style.width]="width"
+  [ngStyle]="customStyles"
+>
+  @if (loading) {
+  <mat-icon class="spin-icon" [ngClass]="iconClasses"> autorenew </mat-icon>
+  } @else { @if (resolvedIcon) {
+  <mat-icon [ngClass]="iconClasses">
+    {{ resolvedIcon }}
+  </mat-icon>
+  } }
+  <span class="content">
+    <ng-content></ng-content>
+  </span>
+</button>

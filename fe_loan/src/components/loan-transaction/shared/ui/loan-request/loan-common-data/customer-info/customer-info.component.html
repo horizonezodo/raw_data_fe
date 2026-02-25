@@ -1,0 +1,216 @@
+<form [formGroup]="customerForm">
+  <!-- THÔNG TIN CHUNG -->
+  <div class="row fw-bold mb-2 border-bottom pb-1">Thông tin chung</div>
+
+  <!-- CCCD -->
+  <div class="row">
+    <div class="col-md-4">
+      <lib-form-field label="Số CCCD" [control]="getControl('identityNo')" [labelWidth]="'140px'">
+        <div class="d-flex gap-1">
+          <input type="text" formControlName="identityNo" />
+          <lib-btn onKeyDown="" colorTextHex="#17a2b8" bgColorHex="#ffffff" icon="cached">
+          </lib-btn>
+        </div>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field
+        label="Ngày cấp"
+        labelRight
+        [control]="getControl('identityIssueDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="identityIssueDate" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field
+        label="Nơi cấp"
+        labelRight
+        [control]="getControl('identityIssuePlace')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="identityIssuePlace" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <!-- Thông tin cá nhân -->
+  <div class="row">
+    <div class="col-md-4">
+      <lib-form-field
+        label="Tên khách hàng"
+        [control]="getControl('customerName')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="customerName" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field label="Giới tính" [control]="getControl('gender')" [labelWidth]="'140px'">
+        <select formControlName="gender">
+          <option value="">-- Chọn --</option>
+          @for (item of listGender; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field label="Ngày sinh" [control]="getControl('dob')" [labelWidth]="'140px'">
+        <input type="date" formControlName="dob" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <!-- Hội viên -->
+  <div class="row">
+    <div class="col-md-4">
+      <lib-form-field label="Số hội viên" [control]="getControl('memberNo')" [labelWidth]="'140px'">
+        <input type="text" formControlName="memberNo" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field
+        label="Ngày cấp"
+        [control]="getControl('memberIssueDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="memberIssueDate" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field
+        label="Nơi cấp"
+        [control]="getControl('memberIssuePlace')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="memberIssuePlace" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <!-- Liên hệ -->
+  <div class="row">
+    <div class="col-md-4">
+      <lib-form-field label="Số điện thoại" [control]="getControl('phone')" [labelWidth]="'140px'">
+        <input type="text" formControlName="phone" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field label="Dân tộc" [control]="getControl('ethnic')" [labelWidth]="'140px'">
+        <select formControlName="ethnic">
+          <option value="">-- Chọn --</option>
+          @for (item of listEthnic; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field
+        label="Tình trạng hôn nhân"
+        [control]="getControl('maritalStatus')"
+        [labelWidth]="'140px'"
+      >
+        <select formControlName="maritalStatus">
+          <option value="">-- Chọn --</option>
+          @for (item of listMaritalStatus; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+  </div>
+
+  <!-- Địa chỉ -->
+  <div class="row">
+    <div class="col-md-4">
+      <lib-form-field label="Tỉnh/TP" [control]="getControl('province')" [labelWidth]="'140px'">
+        <select formControlName="province">
+          <option value="">-- Chọn --</option>
+          @for (item of listProvince; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field label="Xã/Phường" [control]="getControl('ward')" [labelWidth]="'140px'">
+        <select formControlName="ward">
+          <option value="">-- Chọn --</option>
+          @for (item of listWard; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field label="Khu vực" [control]="getControl('area')" [labelWidth]="'140px'">
+        <input type="text" formControlName="area" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <lib-form-field
+        label="Địa chỉ thường trú"
+        [control]="getControl('permanentAddress')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="permanentAddress" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <lib-form-field
+        label="Địa chỉ hiện tại"
+        [control]="getControl('currentAddress')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="currentAddress" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <!-- Ngân hàng -->
+  <div class="row">
+    <div class="col-md-4">
+      <lib-form-field
+        label="Số tài khoản"
+        [control]="getControl('bankAccount')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="bankAccount" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-8">
+      <lib-form-field
+        label="Tại ngân hàng"
+        [control]="getControl('bankCode')"
+        [labelWidth]="'140px'"
+      >
+        <select formControlName="bankCode">
+          <option value="">-- Chọn --</option>
+          @for (item of listBank; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,42 @@
+<div class="modal-container">
+
+  <div class=" d-flex justify-content-between mb-2 border-bottom">
+    <div class="pt-1 fw-bold">{{ title }}</div>
+
+    @if (!readonly) {
+      <div class="d-flex gap-2">
+        <lib-btn class="pb-2 m-0"
+          customType="complete"
+          icon="auto_fix_high"
+          (clicked)="onCreateContent()"
+        >
+          Tạo nội dung
+        </lib-btn>
+        <lib-btn class="pb-2 m-0"
+          customType="add"
+          (clicked)="onAdd()"
+          (keydown.enter)="onAdd()"
+        >
+          Thêm thành phần
+        </lib-btn>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="modal-body">
+
+  <lib-tb-fe
+    [tbConfig]="tbConfig"
+    [columns]="columns"
+    [length]="data.length"
+    [dataTable]="data"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [actions]="tableActions"
+    [isLoading]="isLoading"
+    (downloadExcel)="onExportExcel()"
+    (searchChanged)="onSearchChanged($event)"
+    (rowDoubleClick)="onRowDblClick($event)"
+  ></lib-tb-fe>
+</div>

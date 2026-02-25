@@ -1,0 +1,53 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+    <div class="card m-2 p-2">
+      <form [formGroup]="formTitle" [ngClass]="{disabled: isView}" class="p-2">
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <lib-form-field label="Mã chức danh " for="titleCode" [control]="getControl('titleCode')" [labelWidth]="'115px'" required>
+              <input type="text" id="titleCode" formControlName="titleCode" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Chi nhánh " for="orgCode" [control]="getControl('orgCode')" required>
+              <select id="orgCode" formControlName="orgCode">
+                <!-- Added default "Tất cả" option -->
+                <option value="">Tất cả</option>
+                @for (x of lstOrganization; track x.orgCode) {
+                  <option [value]="x.orgCode">
+                    {{ x.orgName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Trạng thái " for="isActive" [control]="getControl('isActive')" [labelWidth]="'115px'" required>
+              <select  id="isActive" formControlName="isActive">
+                <option value="1">Hiệu lực</option>
+                <option value="0">Hết hiệu lực</option>
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+            <lib-form-field label="Tên chức danh " for="titleName" [control]="getControl('titleName')" [labelWidth]="'115px'" required>
+              <input  type="text" id="titleName" formControlName="titleName" />
+            </lib-form-field>
+          </div>
+        <div class="row">
+          <lib-form-field label="Mô tả " for="description" [control]="getControl('description')" [labelWidth]="'115px'">
+            <lib-textarea [rows]="4" formControlName="description"></lib-textarea>
+          </lib-form-field>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (click)="onSubmit()" (keydown.enter)="$event.preventDefault(); onSubmit()"> Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (click)="closeModal(false)" (keydown.enter)="$event.preventDefault(); closeModal(false)"> Quay lại</lib-btn>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+.border-box {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #fff;
+}
+/* căn giữa checkbox trong td */
+.checkbox-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* căn giữa tất cả td, th trong table */
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+/* fix margin mặc định của mat-checkbox */
+::ng-deep .mat-mdc-checkbox {
+  margin: 0;
+}
+
+.form-header {
+  padding-left: 16px;
+  padding-top: 4px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.table-custom {
+  width: 100%;
+  table-layout: fixed; /* QUAN TRỌNG: ép các cột cùng layout */
+}
+
+.table-custom td {
+  font-weight: 400 !important; /* 400 = normal */
+  font-size: 14px; /* nếu muốn nhỏ hơn */
+}
+
+.row-odd td {
+  background-color: #f5f5f5;
+}
+
+.row-even td {
+  background-color: #ffffff;
+}
+.tbbe-search {
+  position: relative;
+  width: 50%; /* input chiếm 50% */
+}
+
+.tbbe-search input {
+  width: 100%;
+  padding-right: 28px; /* chừa chỗ cho icon */
+  height: 32px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.tbbe-search mat-icon {
+  position: absolute;
+  right: 5px; /* cách lề phải 4-5px */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: #888;
+  pointer-events: none; /* click xuyên qua icon */
+}
+tbody td {
+  color: #555 !important;
+  font-weight: 400;
+}

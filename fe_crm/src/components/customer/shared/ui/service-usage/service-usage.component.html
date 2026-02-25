@@ -1,0 +1,11 @@
+<mat-accordion [multi]="true">
+  <mat-expansion-panel [expanded]="true">
+    <mat-expansion-panel-header>Thông tin tiền vay</mat-expansion-panel-header>
+    <app-loan-info [loanInfo]="loanInfo" />
+    />
+  </mat-expansion-panel>
+  <mat-expansion-panel class="mt-2" [expanded]="true">
+    <mat-expansion-panel-header>Thông tin tiền gửi</mat-expansion-panel-header>
+    <app-deposit-info [despositInfo]="despositInfo" />
+  </mat-expansion-panel>
+</mat-accordion>

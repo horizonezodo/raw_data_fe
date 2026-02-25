@@ -1,0 +1,329 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+    <!-- Thông tin chung -->
+    <div class="card p-2 m-2">
+      <div>Thông tin chung</div>
+      <form [formGroup]="formDepProduct" [ngClass]="{ disabled: isView }" class="p-2">
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <lib-form-field
+              label="Mã sản phẩm"
+              for="ibmDepProductCode"
+              [control]="getControl('ibmDepProductCode')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <input type="text" id="ibmDepProductCode" formControlName="ibmDepProductCode" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4">
+            <lib-form-field
+              label="Chi nhánh / đơn vị"
+              for="orgCode"
+              [control]="getControl('orgCode')"
+              [labelWidth]="'160px'"
+            >
+              <select id="orgCode" formControlName="orgCode">
+                <option value="%">Tất cả</option>
+                @for (b of lstOrganization; track b.orgCode) {
+                  <option [value]="b.orgCode">{{ b.orgName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 d-flex align-items-center">
+            <mat-checkbox formControlName="applyAllOrgCode">
+              Áp dụng tất cả chi nhánh
+            </mat-checkbox>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <lib-form-field
+            label="Tên sản phẩm"
+            for="ibmDepProductName"
+            [control]="getControl('ibmDepProductName')"
+            [labelWidth]="'160px'"
+            required
+          >
+            <input type="text" id="ibmDepProductName" formControlName="ibmDepProductName" />
+          </lib-form-field>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <lib-form-field
+              label="Loại tiền gửi"
+              for="ibmDepProductTypeCode"
+              [control]="getControl('ibmDepProductTypeCode')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <select id="ibmDepProductTypeCode" formControlName="ibmDepProductTypeCode">
+                @for (t of ibmDepProductTypeCodeList; track t.commonCode) {
+                  <option [value]="t.commonCode">{{ t.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field
+              label="Hình thức thu lãi"
+              for="interestPaymentMethod"
+              [control]="getControl('interestPaymentMethod')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <select id="interestPaymentMethod" formControlName="interestPaymentMethod">
+                @for (p of interestPaymentMethodList; track p.commonCode) {
+                  <option [value]="p.commonCode">{{ p.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field
+              label="Loại tiền tệ"
+              for="currencyCodeCode"
+              [control]="getControl('currencyCode')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <select id="currencyCode" formControlName="currencyCode">
+                @for (c of currencyCodeList; track c.currencyCode) {
+                  <option [value]="c.currencyCode">{{ c.currencyCode }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <lib-form-field
+              label="Kỳ hạn tiền gửi"
+              for="termValue"
+              [control]="getControl('termValue')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <div class="d-flex gap-2">
+                <input
+                  type="number"
+                  id="termValue"
+                  formControlName="termValue"
+                  min="1"
+                  class="flex-grow-1"
+                />
+                <select id="termUnit" formControlName="termUnit" class="flex-grow-1">
+                  @for (u of termUnitList; track u.commonCode) {
+                    <option [value]="u.commonCode">{{ u.commonName }}</option>
+                  }
+                </select>
+              </div>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field
+              label="Ngày hiệu lực"
+              for="effectiveDate"
+              [control]="getControl('effectiveDate')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <input type="date" id="effectiveDate" formControlName="effectiveDate" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field
+              label="Ngày hết hiệu lực"
+              for="expiryDate"
+              [control]="getControl('expiryDate')"
+              [labelWidth]="'160px'"
+            >
+              <input type="date" id="expiryDate" formControlName="expiryDate" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <lib-form-field
+              label="Mã lãi suất"
+              for="interestRateCode"
+              [control]="getControl('interestRateCode')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <div class="d-flex align-items-center gap-2">
+                <input
+                  type="text"
+                  id="interestRateCode"
+                  formControlName="interestRateCode"
+                  class="flex-grow-1"
+                  readonly
+                />
+                <lib-btn
+                  (onKeyDown)="onPickInterestRate()"
+                  [disabled]="isView"
+                  [style.pointer-events]="isView ? 'none' : 'auto'"
+                  colorTextHex="#ffffff"
+                  bgColorHex="#17a2b8"
+                  size="sm"
+                  (click)="onPickInterestRate()"
+                >
+                  ...
+                </lib-btn>
+              </div>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 align-content-center">
+            {{ selectedInterestRateName || '' }}
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <lib-form-field
+              label="Mã phân loại"
+              for="accClassCode"
+              [control]="getControl('accClassCode')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <div class="d-flex align-items-center gap-2">
+                <input
+                  type="text"
+                  id="accClassCode"
+                  formControlName="accClassCode"
+                  class="flex-grow-1"
+                  readonly
+                />
+                <lib-btn
+                  (onKeyDown)="onPickAccClass()"
+                  [disabled]="isView"
+                  [style.pointer-events]="isView ? 'none' : 'auto'"
+                  colorTextHex="#ffffff"
+                  bgColorHex="#17a2b8"
+                  size="sm"
+                  (click)="onPickAccClass()"
+                >
+                  ...
+                </lib-btn>
+              </div>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 align-content-center">
+            {{ selectedAccClassName || '' }}
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <lib-form-field
+              label="Mã cấu trúc TK"
+              for="accStructureCode"
+              [control]="getControl('accStructureCode')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <div class="d-flex align-items-center gap-2">
+                <input
+                  type="text"
+                  id="accStructureCode"
+                  formControlName="accStructureCode"
+                  class="flex-grow-1"
+                  readonly
+                />
+                <lib-btn
+                  (onKeyDown)="onPickAccStructure()"
+                  [disabled]="isView"
+                  [style.pointer-events]="isView ? 'none' : 'auto'"
+                  colorTextHex="#ffffff"
+                  bgColorHex="#17a2b8"
+                  size="sm"
+                  (click)="onPickAccStructure()"
+                >
+                  ...
+                </lib-btn>
+              </div>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 align-content-center">
+            {{ selectedAccStructureName || '' }}
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <lib-form-field
+              label="Mã lãi suất trước hạn"
+              for="earlyInterestCode"
+              [control]="getControl('earlyInterestCode')"
+              [labelWidth]="'160px'"
+              required
+            >
+              <div class="d-flex align-items-center gap-2">
+                <input
+                  type="text"
+                  id="earlyInterestCode"
+                  formControlName="earlyInterestCode"
+                  class="flex-grow-1"
+                  readonly
+                />
+                <lib-btn
+                  (onKeyDown)="onPickEarlyInterestRate()"
+                  [disabled]="isView"
+                  [style.pointer-events]="isView ? 'none' : 'auto'"
+                  colorTextHex="#ffffff"
+                  bgColorHex="#17a2b8"
+                  size="sm"
+                  (click)="onPickEarlyInterestRate()"
+                >
+                  ...
+                </lib-btn>
+              </div>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 align-content-center">
+            {{ selectedEarlyInterestRateName || '' }}
+          </div>
+        </div>
+        <div class="row">
+          <lib-form-field
+            label="Mô tả"
+            for="description"
+            [control]="getControl('description')"
+            [labelWidth]="'160px'"
+          >
+            <lib-textarea [rows]="3" type="text" id="description" formControlName="description" />
+          </lib-form-field>
+        </div>
+      </form>
+    </div>
+
+    <!-- Thông tin chi tiết -->
+    <div class="card p-2 m-2">
+      <app-dep-product-dtl-info
+        [(cfgDepProductDtls)]="cfgDepProductDtls"
+        [isView]="isView"
+      ></app-dep-product-dtl-info>
+    </div>
+    <div class="modal-footer">
+      @if (!isView) {
+        <lib-btn
+          customType="save"
+          (click)="onSubmit()"
+          (keydown.enter)="$event.preventDefault(); onSubmit()"
+        >
+          Lưu</lib-btn
+        >
+      }
+      <lib-btn
+        customType="back"
+        (click)="closeModal(false)"
+        (keydown.enter)="$event.preventDefault(); onSubmit()"
+      >
+        Quay lại</lib-btn
+      >
+    </div>
+  </div>
+</div>

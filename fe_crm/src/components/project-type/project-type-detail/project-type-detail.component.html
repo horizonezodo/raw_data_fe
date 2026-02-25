@@ -1,0 +1,87 @@
+<div class="modal-container">
+  <form [formGroup]="form" class="modal-body">
+    <div class="card p-2 m-2">
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field [labelWidth]="'150px'" label="Mã loại dự án " required>
+            <input
+              type="text"
+              formControlName="projectTypeCode"
+              [ngClass]="{
+                'is-invalid':
+                  form.get('projectTypeCode')?.invalid && form.get('projectTypeCode')?.touched,
+              }"
+            />
+            <div
+              *ngIf="
+                form.get('projectTypeCode')?.errors?.['required'] &&
+                form.get('projectTypeCode')?.touched
+              "
+              class="invalid-feedback"
+            >
+              Mã loại dự án là bắt buộc.
+            </div>
+            <div
+              *ngIf="
+                !form.get('projectTypeCode')?.errors?.['required'] &&
+                form.get('projectTypeCode')?.errors?.['isExist'] &&
+                form.get('projectTypeCode')?.touched
+              "
+              class="invalid-feedback"
+            >
+              Mã loại dự án đã tồn tại.
+            </div>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field [labelWidth]="'150px'" label="Chi nhánh" required labelRight>
+            <select
+              formControlName="orgCode"
+              [ngClass]="{
+                'is-invalid': form.get('orgCode')?.invalid && form.get('orgCode')?.touched,
+              }"
+            >
+              <option *ngFor="let branch of listBranch" [value]="branch.value">
+                {{ branch.name }}
+              </option>
+            </select>
+            <div
+              *ngIf="form.get('orgCode')?.errors?.['required'] && form.get('orgCode')?.touched"
+              class="invalid-feedback"
+            >
+              Chi nhánh là bắt buộc.
+            </div>
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row align-items-center">
+        <lib-form-field [labelWidth]="'150px'" label="Tên loại dự án" required>
+          <input
+            formControlName="projectTypeName"
+            rows="3"
+            [ngClass]="{
+              'is-invalid':
+                form.get('projectTypeName')?.invalid && form.get('projectTypeName')?.touched,
+            }"
+          />
+          <div
+            *ngIf="
+              form.get('projectTypeName')?.errors?.['required'] &&
+              form.get('projectTypeName')?.touched
+            "
+            class="invalid-feedback"
+          >
+            Tên loại dự án là bắt buộc.
+          </div>
+        </lib-form-field>
+      </div>
+
+      <div class="row align-items-center">
+        <lib-form-field [labelWidth]="'150px'" label="Mô tả " for="description">
+          <textarea id="description" formControlName="description" rows="3"></textarea>
+        </lib-form-field>
+      </div>
+    </div>
+  </form>
+</div>

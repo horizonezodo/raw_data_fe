@@ -1,0 +1,19 @@
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Danh sách quyền truy cập</span>
+  </div>
+  <div class="p-2 hv-60">
+    <lib-tb-be
+      [tbConfig]="tbConfig"
+      [dataTable]="roleData"
+      [columns]="columns"
+      [headerButtons]="headerButtons"
+      [isLoading]="isLoading"
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [pageSize]="pageSize"
+      (searchChanged)="onSearchChanged($event)"
+      (selectedChange)="onSelectedChange($event)"
+    />
+  </div>
+</div>

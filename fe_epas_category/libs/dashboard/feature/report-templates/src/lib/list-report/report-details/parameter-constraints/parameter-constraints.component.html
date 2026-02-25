@@ -1,0 +1,25 @@
+<div class="form-body">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Danh sách ràng buộc tham số</span>
+    </div>
+    <div class="table-container px-4">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="dataTable"
+        [columns]="columns"
+        [actions]="actions"
+        [isLoading]="isLoading"
+        [length]="totalElements"
+        [pageIndex]="pageIndex"
+        [pageSize]="pageSize"
+        (onClickAdd)="onAdd()"
+        (searchChanged)="onSearchChanged($event)"
+      />
+    </div>
+  </div>
+</div>
+
+<div class="form-footer">
+  <btn customType="back" (onClick)="closeModal(false)">Quay lại</btn>
+</div>

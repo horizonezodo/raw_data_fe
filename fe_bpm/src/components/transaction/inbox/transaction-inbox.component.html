@@ -1,0 +1,187 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"></lib-title-flex>
+<div class="body-content card m-2">
+  <div class="border-bottom p-2">
+    <div class="fw-semibold small ms-1 mb-2">Thông tin tìm kiếm</div>
+    <form [formGroup]="filterForm">
+      <div class="row">
+        <div class="col-md-3">
+          <lib-form-field label="Từ ngày" [labelWidth]="'80px'" labelRight>
+            <input type="date" formControlName="fromDate" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-3">
+          <lib-form-field label="Đến ngày" [labelWidth]="'80px'" labelRight>
+            <input type="date" formControlName="toDate" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-3">
+          <lib-form-field label="Loại hoạch toán" [labelWidth]="'120px'" labelRight>
+            <select formControlName="isAccounting">
+              <option [ngValue]="''">Tất cả</option>
+              <option [ngValue]="1">Có</option>
+              <option [ngValue]="0">Không</option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <lib-layout-sidebar-dynamic class="d-flex flex-column">
+    <div sidebar-header>
+      <select class="form-select form-select-sm select-header" [formControl]="orgCodeControl">
+        <option [value]="''">Tất cả đơn vị</option>
+        @for (org of orgs; track org.orgCode) {
+          <option [value]="org.orgCode">{{ org.orgName }}</option>
+        }
+      </select>
+    </div>
+    <div sidebar-body class="sidebar-body">
+      <lib-menu-tree-select
+        [treeData]="treeData"
+        [initializeAllChecked]="true"
+        (selectionChange)="onTreeSelectionChange($event)"
+      />
+    </div>
+    <div content-body class="d-flex flex-column flex-grow-1 min-h-0 content-body">
+      <lib-title-flex title="Danh sách tác vụ">
+        <div title-button>
+          <lib-btn
+            [icon]="'checklist'"
+            [disabled]="selectedTasks.length === 0"
+            (clicked)="onBatchApprove()"
+            >Duyệt theo lô</lib-btn
+          >
+        </div>
+      </lib-title-flex>
+      <div class="flex-grow-1 d-flex flex-column gap-1 p-2">
+        <lib-txn-table
+          [config]="txnTableConfig"
+          [columns]="txnTableColumns"
+          [data]="tasks"
+          [totalRecords]="length"
+          [headerButtons]="headerButtons"
+          [cellTemplates]="cellTemplates"
+          [actionsTemplate]="actions"
+          (pageChange)="onPageChange($event)"
+          (searchChange)="onSearchChange($event)"
+          (exportExcel)="onExportExcel()"
+          (selectionChange)="onSelectionChange($event)"
+        >
+          <!-- Custom cell templates -->
+          <ng-template #info let-row>
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+              <span class="chip chip-code">#{{ row.processInstanceCode }}</span>
+              <span class="text-muted small">{{ row.createDate | date: 'dd/MM/yyyy' }}</span>
+            </div>
+            <div
+              class="fw-semibold task-title"
+              (click)="onRowClick(row)"
+              (keydown.enter)="onRowClick(row)"
+              tabindex="0"
+            >
+              {{ row.taskDefineName }}
+            </div>
+
+            <div class="small text-muted">{{ row.txnContent }}</div>
+          </ng-template>
+
+          <ng-template #slaStatusLabel let-row>
+            <span class="chip sla-chip chip-duration" [ngClass]="getStatusClass(row.slaStatus)">
+              <mat-icon fontIcon="alarm" />
+              {{ getStatusLabel(row.slaStatus) }}
+            </span>
+          </ng-template>
+
+          <ng-template #time let-row>
+            <div
+              class="d-flex justify-content-between align-items-center small text-muted fw-semibold"
+            >
+              <span>Bắt đầu</span>
+              <span>Thời hạn</span>
+            </div>
+            <div class="timeline-bar my-1">
+              <div class="progress progress-sla">
+                <div
+                  class="progress-bar progress-bar-striped"
+                  role="progressbar"
+                  [ngClass]="slaStatusMap[row.slaStatus].classProcess"
+                  [style.width]="
+                    row.progressPercent !== undefined ? row.progressPercent + '%' : null
+                  "
+                  [matTooltip]="row.progressPercent + '%'"
+                ></div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center small text-muted">
+              <div class="text-center process-time">
+                <div>{{ row.createDate | date: 'HH:mm' }}</div>
+                <div>{{ row.createDate | date: 'dd/MM/yyyy' }}</div>
+              </div>
+              <div class="chip chip-duration chip-pill">
+                <mat-icon size="small" fontIcon="alarm"></mat-icon>{{ row.slaMaxDuration }}
+              </div>
+              <div class="text-center process-time">
+                <div>{{ row.slaTaskDeadline | date: 'HH:mm' }}</div>
+                <div>{{ row.slaTaskDeadline | date: 'dd/MM/yyyy' }}</div>
+              </div>
+            </div>
+          </ng-template>
+
+          <ng-template #staff let-row>
+            <div class="d-flex justify-content-center align-items-center staff-transfer">
+              <div class="staff-item">
+                <div class="small text-muted mb-1">Trước</div>
+                <div class="chip" [matTooltip]="row.prevActionBy">
+                  {{ row.prevActionBy }}
+                </div>
+              </div>
+              <div class="flex-shrink-0 mx-2">
+                <mat-icon fontIcon="arrow_forward"></mat-icon>
+              </div>
+              <div class="staff-item">
+                <div class="small text-muted mb-1">Hiện tại</div>
+                <div class="chip" [matTooltip]="row.acceptedBy">
+                  {{ row.acceptedBy }}
+                </div>
+              </div>
+            </div>
+          </ng-template>
+
+          <ng-template #actions let-row>
+            @if (row.listFormAction?.length) {
+              <div class="action-menu">
+                <button type="button" class="icon-more-btn" [matMenuTriggerFor]="menu">
+                  <mat-icon fontIcon="more_horiz"></mat-icon>
+                </button>
+                <mat-menu #menu="matMenu" xPosition="before" class="custom-action-menu">
+                  <div
+                    class="p-2 d-flex flex-column gap-1"
+                    (click)="$event.stopPropagation()"
+                    (keydown)="$event.stopPropagation()"
+                  >
+                    @for (button of getActionButtons(row); track button.action) {
+                      <lib-btn
+                        width="100%"
+                        [icon]="button.icon"
+                        [colorTextHex]="button.colorTextHex"
+                        [bgColorHex]="button.bgColorHex"
+                        (clicked)="button.clicked(row)"
+                        >{{ button.label }}</lib-btn
+                      >
+                    }
+                  </div>
+                </mat-menu>
+              </div>
+            }
+          </ng-template>
+
+          <ng-template #orgName let-row>
+            <div class="text-muted small">
+              {{ row.orgName }}
+            </div>
+          </ng-template>
+        </lib-txn-table>
+      </div>
+    </div>
+  </lib-layout-sidebar-dynamic>
+</div>

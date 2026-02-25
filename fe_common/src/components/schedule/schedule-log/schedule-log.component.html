@@ -1,0 +1,16 @@
+<div class="header-content">
+  <lib-title-flex [title]="title"></lib-title-flex>
+</div>
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="scheduleLogs"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [pageSizeOptions]="pageSizes"
+    [length]="totalElements"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    (searchChanged)="onSearchChanged($event)"
+  />
+</div>

@@ -1,0 +1,156 @@
+{
+  "name": "mfe-zalo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/mfe-zalo/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:webpack-browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/mfe-zalo",
+        "index": "apps/mfe-zalo/src/index.html",
+        "main": "apps/mfe-zalo/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/mfe-zalo/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": ["apps/mfe-zalo/src/favicon.ico",
+          "apps/mfe-zalo/src/assets",
+          {
+            "input": "libs/shared/assets/src/assets",
+            "glob": "**/*",
+            "output": "assets"
+          }],
+        "styles": ["apps/mfe-zalo/src/styles.scss",
+          "libs/shared/assets/src/assets/styles/style.scss",
+          "node_modules/ngx-toastr/toastr.css"],
+        "scripts": [],
+        "customWebpackConfig": {
+          "path": "apps/mfe-zalo/webpack.config.ts"
+        }
+      },
+      "configurations": {
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        },
+        "epas-dev": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "3mb",
+              "maximumError": "5mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "20kb",
+              "maximumError": "40kb"
+            }
+          ],
+          "fileReplacements": [
+            {
+              "replace": "libs/mfe-zalo/environemt/src/lib/environment.ts",
+              "with": "libs/mfe-zalo/environemt/src/lib/environment.epas-dev.ts"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/mfe-zalo/webpack.prod.config.ts"
+          }
+        },
+        "naas-uat": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "3mb",
+              "maximumError": "5mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "20kb",
+              "maximumError": "40kb"
+            }
+          ],
+          "fileReplacements": [
+            {
+              "replace": "libs/mfe-zalo/environemt/src/lib/environment.ts",
+              "with": "libs/mfe-zalo/environemt/src/lib/environment.naas-uat.ts"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/mfe-zalo/webpack.prod.config.ts"
+          }
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "serve": {
+      "executor": "@nx/angular:dev-server",
+      "options": {
+        "port": 4304,
+        "publicHost": "http://localhost:4304"
+      },
+      "configurations": {
+        "development": {
+          "browserTarget": "mfe-zalo:build:development"
+        },
+        "epas-dev": {
+          "browserTarget": "mfe-zalo:build:epas-dev"
+        },
+        "naas-uat": {
+          "browserTarget": "mfe-zalo:build:naas-uat"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "browserTarget": "mfe-zalo:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/mfe-zalo/jest.config.ts"
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "mfe-zalo:build",
+        "port": 4304,
+        "watch": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "mfe-zalo:build:development"
+        },
+        "epas-dev": {
+          "buildTarget": "mfe-zalo:build:epas-dev"
+        },
+        "naas-uat": {
+          "buildTarget": "mfe-zalo:build:naas-uat"
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+

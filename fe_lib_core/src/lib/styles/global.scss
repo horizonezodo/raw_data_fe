@@ -1,0 +1,51 @@
+/* You can add global styles to this file, and also import other style files */
+@use "./variables.scss" as *;
+@use "./mixins.scss" as *;
+@use "./bootstrap.scss" as *;
+@use "./fonts.scss" as *;
+@use "./custom.scss" as *;
+@use "./ngx-toastr.scss" as *;
+@use "./material.scss" as *;
+@use "./theme.scss" as *;
+
+/* Custom css scroll*/
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px $color-scrollbar-track;
+  border-radius: 10px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: $color-scrollbar-thumb;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: $primary;
+}
+
+*,
+:after,
+:before {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif !important;
+}
+
+:root {
+  --bs-card-title-spacer-y: 0;
+}

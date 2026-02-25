@@ -1,0 +1,12 @@
+<fieldset fxFlex="100">
+  <legend>Thông tin Role</legend>
+  <mat-tab-group animationDuration="0ms">
+    <mat-tab label="Details">
+      <app-client-role-detail [clientId] ="id" [roleName]="name"></app-client-role-detail>
+    </mat-tab>
+    <mat-tab label="Users in Role">
+      <app-list-user-in-client-role [clientId] ="id" [roleName]="name"></app-list-user-in-client-role>
+    </mat-tab>
+  </mat-tab-group>
+</fieldset>
+

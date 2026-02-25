@@ -1,0 +1,29 @@
+<h3 mat-dialog-title class="dialog-title">Chọn danh sách nhóm người dùng</h3>
+<div mat-dialog-content class="grid wide">
+  <table-flex
+    [data]=groupData
+    [columns]= columns
+    [options]="options"
+    [isLoading]= isLoading>
+  </table-flex>
+</div>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Chọn'"
+    [tooltip]="'Chọn'"
+    [icon]="'save'"
+    [size]="'medium'"
+    [color]="'primary'"
+    (onClick)="Join()"
+  ></button-flex>
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Quay lại'"
+    [tooltip]="'Quay lại'"
+    [icon]="'close'"
+    [size]="'medium'"
+    (onClick)="closeModal()"
+  ></button-flex>
+</div>
+

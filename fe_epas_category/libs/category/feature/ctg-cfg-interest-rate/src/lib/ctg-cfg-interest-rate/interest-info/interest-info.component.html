@@ -1,0 +1,22 @@
+<div class="border-top p-2 pb-0 card-table">
+  <div class="table-be-flex">
+    <custom-lib-tb-be
+      [tbConfig]="tbConfig"
+      [dataTable]="ctgCfgInterestRateDtl"
+      [columns]="columns"
+      [actions]="!isView ? actions :[] "
+      [isLoading]="isLoading"
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+       (searchChanged)="onSearchChanged($event)"
+      (dataSubmit)="onDataSubmit($event)"
+      [isEdit]="isEdit"
+      [isView]="isView"
+      [isByBalance]="isByBalance"
+      [interestCode]="interestCode"
+      [isAddRow]="isAddRow"
+     
+    />
+  </div>
+</div>

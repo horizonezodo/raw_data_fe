@@ -1,0 +1,82 @@
+<div *ngIf="!disabled" style="margin: 0 5px 0 2px" [ngSwitch]="type">
+  <!-- Basic -->
+  <ng-container *ngSwitchCase="'basic'">
+    <button
+      type="button"
+      class="btn-wrap"
+      
+      [matTooltip]="tooltip"
+      mat-button
+      (click)="ngOnClick($event)"
+    >
+      <mat-icon class="btn-basic-icon" *ngIf="icon">{{ icon }}</mat-icon>
+      {{ text }}
+    </button>
+  </ng-container>
+
+  <!-- Mat-raised -->
+  <ng-container *ngSwitchCase="'mat-raised'">
+    <button
+      type="button"
+      class="btn-wrap"
+      [ngClass]="[size, customColor ? 'custom-color-button' : '']"
+      [matTooltip]="tooltip"
+      [color]="color"
+      mat-raised-button
+      (click)="ngOnClick($event)"
+    >
+      <mat-icon class="btn-basic-icon" *ngIf="icon">{{ icon }}</mat-icon>
+      {{ text }}
+    </button>
+  </ng-container>
+
+  <!-- Mat-stroked -->
+  <ng-container *ngSwitchCase="'mat-stroked'">
+    <button
+      class="btn-wrap"
+      [ngClass]="size"
+      [matTooltip]="tooltip"
+      [color]="color"
+      type="button"
+      mat-stroked-button
+      (click)="ngOnClick($event)"
+    >
+      <mat-icon class="btn-basic-icon" *ngIf="icon">{{ icon }}</mat-icon>
+      {{ text }}
+    </button>
+  </ng-container>
+
+  <!-- Mat-flat-button -->
+  <ng-container *ngSwitchCase="'mat-flat'">
+    <button
+      type="button"
+      class="btn-wrap"
+      [ngClass]="size"
+      [matTooltip]="tooltip"
+      [color]="color"
+      type="button"
+      mat-flat-button
+      (click)="ngOnClick($event)"
+    >
+      <mat-icon *ngIf="icon">{{ icon }}</mat-icon>
+      {{ text }}
+    </button>
+  </ng-container>
+
+  <!-- Mat-fab -->
+  <ng-container *ngSwitchCase="'mat-fab'">
+    <button
+      type="button"
+      class="btn-wrap"
+      [ngClass]="size"
+      [matTooltip]="tooltip"
+      [color]="color"
+      type="button"
+      mat-fab
+      (click)="ngOnClick($event)"
+    >
+      <mat-icon *ngIf="icon">{{ icon }}</mat-icon>
+      {{ text }}
+    </button>
+  </ng-container>
+</div>

@@ -1,0 +1,119 @@
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+
+  @media (max-width: 991px) {
+    /* Căn giữa form theo cả trục ngang và dọc khi ẩn ảnh bên trái */
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (min-width: 992px) {
+    flex-direction: row;
+  }
+}
+
+.auth-image-section {
+  display: none;
+  flex: 1;
+  width: 50%;
+  background-size: cover;
+  background-position: center;
+
+  @media (min-width: 992px) {
+    display: flex;
+    flex-direction: row;
+    flex: 1 1 auto;
+  }
+
+  .image-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: #f8f9fa;
+
+    img {
+      margin: 0 auto;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
+  }
+}
+
+.auth-form-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  margin: auto 40px;
+  min-height: 100vh;
+  justify-content: space-between;
+
+  @media (max-width: 991px) {
+    padding: 32px 24px;
+  }
+
+  @media (min-width: 992px) {
+    min-height: auto;
+    height: 100vh;
+  }
+
+  .auth-header {
+    text-align: center;
+    margin-top: 10vh;
+
+    .logo {
+      height: 30px;
+      width: auto;
+
+      @media (min-width: 1920px) {
+        height: 40px;
+        width: 120px;
+      }
+    }
+
+    .system-title {
+      margin-top: 20px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #004a94;
+      line-height: 1.4;
+
+      @media (min-width: 1920px) {
+        font-size: 1.5rem;
+      }
+    }
+  }
+
+  .auth-footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 24px;
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 20px;
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+
+      .icon {
+        font-size: 16px !important;
+        width: 16px !important;
+        height: 16px !important;
+        margin-right: 4px;
+        color: #009ef7;
+      }
+
+      strong {
+        color: #111827;
+      }
+    }
+  }
+}

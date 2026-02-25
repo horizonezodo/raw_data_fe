@@ -1,0 +1,258 @@
+<div content-body class="modal-container">
+  <lib-title-flex [title]="title" />
+  <div class="p-2 modal-body">
+    <mat-accordion multi>
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <div>
+            <mat-panel-title>Thông tin chung</mat-panel-title>
+          </div>
+        </mat-expansion-panel-header>
+        <form [formGroup]="form">
+          <div class="row">
+            <div class="col-md-4">
+              <lib-form-field label="Mã lãi suất" required labelWidth="120px">
+                <input
+                  formControlName="interestCode"
+                  [ngClass]="{
+                    'is-invalid':
+                      form.get('interestCode')?.invalid && form.get('interestCode')?.touched,
+                  }"
+                />
+                <div
+                  *ngIf="
+                    form.get('interestCode')?.errors?.['required'] &&
+                    form.get('interestCode')?.touched
+                  "
+                  class="text-danger"
+                >
+                  Mã lãi suất là bắt buộc.
+                </div>
+                <div
+                  *ngIf="
+                    !form.get('interestCode')?.errors?.['required'] &&
+                    form.get('interestCode')?.errors?.['isExist'] &&
+                    form.get('interestCode')?.touched
+                  "
+                  class="text-danger"
+                >
+                  Mã lãi suất đã tồn tại.
+                </div>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-8">
+              <lib-form-field label="Chi nhánh" required labelWidth="120px" labelRight>
+                <select
+                  formControlName="orgCode"
+                  [ngClass]="{
+                    'is-invalid': form.get('orgCode')?.invalid && form.get('orgCode')?.touched,
+                  }"
+                >
+                  <option *ngFor="let option of organizations" [value]="option.orgCode">
+                    {{ option.orgName }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="form.get('orgCode')?.errors?.['required'] && form.get('orgCode')?.touched"
+                  class="text-danger"
+                >
+                  Chi nhánh là bắt buộc.
+                </div>
+              </lib-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field label="Tên lãi suất" required labelWidth="120px">
+                <input
+                  formControlName="interestName"
+                  [ngClass]="{
+                    'is-invalid':
+                      form.get('interestName')?.invalid && form.get('interestName')?.touched,
+                  }"
+                />
+                <div
+                  *ngIf="
+                    form.get('interestName')?.errors?.['required'] &&
+                    form.get('interestName')?.touched
+                  "
+                  class="text-danger"
+                >
+                  Tên lãi suất là bắt buộc.
+                </div>
+              </lib-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <lib-form-field label="Phân hệ" required labelWidth="120px">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="moduleCode"
+                  [ngClass]="{
+                    'is-invalid':
+                      form.get('moduleCode')?.invalid && form.get('moduleCode')?.touched,
+                  }"
+                >
+                  <option *ngFor="let option of busModules" [value]="option.moduleCode">
+                    {{ option.moduleName }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="
+                    form.get('moduleCode')?.errors?.['required'] && form.get('moduleCode')?.touched
+                  "
+                  class="text-danger"
+                >
+                  Phân hệ là bắt buộc.
+                </div>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4">
+              <lib-form-field
+                label="Loại lãi suất"
+                [required]
+                labelWidth="120px"
+                labelRight
+                required
+              >
+                <select
+                  formControlName="interestType"
+                  [ngClass]="{
+                    'is-invalid':
+                      form.get('interestType')?.invalid && form.get('interestType')?.touched,
+                  }"
+                >
+                  <option *ngFor="let option of commons" [value]="option.commonCode">
+                    {{ option.commonName }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="
+                    form.get('interestType')?.errors?.['required'] &&
+                    form.get('interestType')?.touched
+                  "
+                  class="text-danger"
+                >
+                  Loại lãi suất là bắt buộc.
+                </div>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4">
+              <lib-form-field label="Trạng thái" required labelWidth="120px" labelRight>
+                <select
+                  formControlName="isActive"
+                  [ngClass]="{
+                    'is-invalid': form.get('isActive')?.invalid && form.get('isActive')?.touched,
+                  }"
+                >
+                  <option *ngFor="let option of states" [value]="option.code">
+                    {{ option.name }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="
+                    form.get('isActive')?.errors?.['required'] && form.get('isActive')?.touched
+                  "
+                  class="text-danger"
+                >
+                  Trạng thái là bắt buộc.
+                </div>
+              </lib-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <lib-form-field label="Loại tiền tệ" required labelWidth="120px">
+                <select
+                  formControlName="currencyCode"
+                  [ngClass]="{
+                    'is-invalid':
+                      form.get('currencyCode')?.invalid && form.get('currencyCode')?.touched,
+                  }"
+                >
+                  <option *ngFor="let option of currencyTypes" [value]="option.currencyCode">
+                    {{ option.currencyCode }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="
+                    form.get('currencyCode')?.errors?.['required'] &&
+                    form.get('currencyCode')?.touched
+                  "
+                  class="text-danger"
+                >
+                  Loại tiền tệ là bắt buộc.
+                </div>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-5">
+              <div class="row align-items-center">
+                <div class="col-md-3"></div>
+                <div class="col-1">
+                  <mat-checkbox
+                    type="checkbox"
+                    class="checkbox-150"
+                    formControlName="isByBalance"
+                    (change)="onByBalanceChange()"
+                  />
+                </div>
+                <label for="isByBalance" class="col-md-6"> Áp dụng theo số dư </label>
+              </div>
+            </div>
+          </div>
+        </form>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <div class="mt-2">
+      <mat-accordion>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Thông tin lãi suất</mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="mt-1"></div>
+          <lib-interest-info
+            #interestRateDetail
+            [interestCode]="interestCode"
+            [isEdit]="isEdit"
+            [isView]="isView"
+            [isAdd]="isAdd"
+            [isByBalance]="isByBalance"
+          ></lib-interest-info>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </div>
+  <div class="modal-footer d-flex gap-2">
+    @if (!isView) {
+      <lib-btn
+        class="w-80px"
+        customType="save"
+        [disabled]="isSubmitting"
+        (clicked)="onSubmit()"
+        (keydown.enter)="onSubmit()"
+        (keydown.space)="onSubmit()"
+      >
+        Lưu
+      </lib-btn>
+    }
+
+    <lib-btn
+      class="w-100px"
+      customType="back"
+      (clicked)="closeModal(false)"
+      (keydown.enter)="closeModal(false)"
+      (keydown.space)="closeModal(false)"
+    >
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

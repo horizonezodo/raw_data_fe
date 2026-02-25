@@ -1,0 +1,23 @@
+<div class="modal-container">
+  <div class="header-content">
+    <lib-title-flex [title]="title" [subtitle]="subTitle">
+      <lib-btn title-button customType="add" (click)="onAdd()" (keydown.enter)="$event.preventDefault(); onAdd()">Thêm mới</lib-btn>
+    </lib-title-flex>
+  </div>
+
+  <div class="body-content p-2">
+    <lib-tb-fe
+      #table
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [pageSize]="pageSize"
+      [actions]="actions"
+      (rowDoubleClick)="onView($event)"
+      (downloadExcel)="downloadExcel($event)"
+    ></lib-tb-fe>
+  </div>
+</div>

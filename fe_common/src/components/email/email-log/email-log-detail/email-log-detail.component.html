@@ -1,0 +1,150 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <div class="modal-body">
+    <div class="card-body p-2">
+      <form [formGroup]="formGroup" class="card">
+        <div class="row">
+          <div class="col-md-6 mb-2">
+            <lib-form-field
+              label="Mã phương án"
+              [control]="getControl('processInstanceCode')"
+              [labelWidth]="'140px'"
+            >
+              <input type="text" formControlName="processInstanceCode" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6 mb-2">
+            <lib-form-field
+              label="Mã code mail"
+              [control]="getControl('mailTempCode')"
+              [labelWidth]="'140px'"
+              labelRight
+            >
+              <input type="text" formControlName="mailTempCode" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-2">
+            <lib-form-field
+              label="Ngày thực hiện"
+              [control]="getControl('sendTime')"
+              [labelWidth]="'140px'"
+            >
+              <input
+                type="text"
+                formControlName="sendTime"
+                [value]="getControl('sendTime').value | date: 'dd/MM/yyyy HH:mm:ss'"
+              />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6 mb-2">
+            <lib-form-field
+              label="Trạng thái"
+              [control]="getControl('mailStatus')"
+              [labelWidth]="'140px'"
+              labelRight
+            >
+              <input type="text" formControlName="mailStatus" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-2">
+            <lib-form-field
+              label="Mail đến"
+              [control]="getControl('toEmails')"
+              [labelWidth]="'140px'"
+            >
+              <lib-textarea
+                formControlName="toEmails"
+                [rows]="2"
+              ></lib-textarea>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6 mb-2">
+            <lib-form-field
+              label="Mail CC"
+              [control]="getControl('ccEmails')"
+              [labelWidth]="'140px'"
+              labelRight
+            >
+              <lib-textarea
+                formControlName="ccEmails"
+                [rows]="2"
+              ></lib-textarea>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-2">
+            <lib-form-field
+              label="Mail BCC"
+              [control]="getControl('bccEmails')"
+              [labelWidth]="'140px'"
+            >
+              <lib-textarea
+                formControlName="bccEmails"
+                [rows]="2"
+              ></lib-textarea>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6 mb-2">
+            <lib-form-field
+              label="Ghi chú"
+              [control]="getControl('description')"
+              [labelWidth]="'140px'"
+              labelRight
+            >
+              <lib-textarea
+                formControlName="description"
+                [rows]="2"
+              ></lib-textarea>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12 mb-2">
+            <lib-form-field
+              label="Tiêu đề mail"
+              [control]="getControl('mailSubject')"
+              [labelWidth]="'140px'"
+            >
+              <input type="text" formControlName="mailSubject" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12 mb-2">
+            <lib-form-field
+              label="Nội dung maill"
+              [control]="getControl('mailBody')"
+              [labelWidth]="'140px'"
+            >
+              <lib-textarea
+                formControlName="mailBody"
+                [rows]="4"
+              ></lib-textarea>
+            </lib-form-field>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <lib-btn customType="back" (clicked)="closeModal(false)">Quay lại</lib-btn>
+  </div>
+</div>

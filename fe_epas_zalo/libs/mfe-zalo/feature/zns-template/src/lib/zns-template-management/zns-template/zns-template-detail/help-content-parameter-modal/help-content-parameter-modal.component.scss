@@ -1,0 +1,39 @@
+
+.custom-tooltip {
+  position: absolute;
+  top: -120px; /* Đẩy tooltip xuống dưới icon */
+  left: 50%;
+  transform: translateX(-40%); /* Căn giữa tooltip theo icon */
+  background: white;
+  border: 1px solid #ddd;
+  padding: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  width: 400px;
+  max-height: 300px;
+  z-index: 1050;
+  white-space: normal;
+}
+
+.custom-tooltip::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -10px;
+  transform: translateY(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent white transparent transparent;
+}
+
+mat-expansion-panel {
+  overflow: visible !important;
+}
+.modal-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+p {
+  font-size: 12px;
+}

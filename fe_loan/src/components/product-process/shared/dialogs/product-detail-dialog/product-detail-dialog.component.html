@@ -1,0 +1,238 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+    <form [formGroup]="form" class="p-2">
+      <div class="card p-2">
+        <div class="fw-bold mb-2">Thông tin chung</div>
+        <div class="row">
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Ngày hiệu lực'"
+              [control]="getControl('effectiveDate')"
+              required
+              [errorMap]="{ required: 'Ngày hiệu lực là bắt buộc' }"
+            >
+              <input type="date" formControlName="effectiveDate" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Số ngày ân hạn gốc'"
+              [control]="getControl('principalGraceDay')"
+              labelRight
+            >
+              <input type="number" formControlName="principalGraceDay" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Số ngày ân hạn lãi'"
+              [control]="getControl('interestGraceDay')"
+              labelRight
+            >
+              <input type="number" formControlName="interestGraceDay" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Chỉ thị ngày đáo hạn'"
+              [control]="getControl('maturityDateRule')"
+              required
+              [errorMap]="{ required: 'Chỉ thị ngày đáo hạn là bắt buộc' }"
+            >
+              <select formControlName="maturityDateRule">
+                <option value="">-- Chọn --</option>
+                @for (item of listMaturityDateRule; track item.commonCode) {
+                  <option [value]="item.commonCode">{{ item.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Hình thức trả lãi'"
+              [control]="getControl('interestPaymentMethod')"
+              labelRight
+              required
+              [errorMap]="{ required: 'Hình thức trả lãi là bắt buộc' }"
+            >
+              <select formControlName="interestPaymentMethod">
+                <option value="">-- Chọn --</option>
+                @for (item of listInterestPaymentMethod; track item.commonCode) {
+                  <option [value]="item.commonCode">{{ item.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-1">
+            <div class="d-flex align-items-center gap-2">
+              <div style="width: 160px"></div>
+              <mat-checkbox formControlName="isAccruedCalc">
+                Có tính dự thu
+              </mat-checkbox>
+            </div>
+          </div>
+          <div class="col-md-8"></div>
+        </div>
+
+        <div class="fw-bold mt-2 mb-2">Thông tin cấu hình tính lãi</div>
+        <div class="row">
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'PP tính lãi'"
+              [control]="getControl('interestCalcMethod')"
+            >
+              <select formControlName="interestCalcMethod">
+                <option value="">-- Chọn --</option>
+                @for (item of listInterestCalcMethod; track item.commonCode) {
+                  <option [value]="item.commonCode">{{ item.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Cơ sở tính lãi'"
+              [control]="getControl('interestBaseCode')"
+              labelRight
+            >
+              <select formControlName="interestBaseCode">
+                <option value="">-- Chọn --</option>
+                @for (item of listBaseRate; track item.baseRateCode) {
+                  <option [value]="item.baseRateCode">{{ item.baseRateCode }} - {{ item.baseRateName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 mb-1 d-flex align-items-center gap-2">
+            <mat-checkbox formControlName="isInterestDiffMgmt"></mat-checkbox>
+            <span>Có quản lý lãi thừa thiếu</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'PP xác định ngày tính lãi'"
+              [control]="getControl('interestDateMethod')"
+            >
+              <select formControlName="interestDateMethod">
+                <option value="">-- Chọn --</option>
+                @for (item of listInterestDateMethod; track item.commonCode) {
+                  <option [value]="item.commonCode">{{ item.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-8 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Cách thức tính lãi'"
+              [control]="getControl('interestStartMethod')"
+              labelRight
+            >
+              <select formControlName="interestStartMethod">
+                <option value="">-- Chọn --</option>
+                @for (item of listInterestStartMethod; track item.commonCode) {
+                  <option [value]="item.commonCode">{{ item.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="fw-bold mt-2 mb-2">Thông tin cấu hình tính lãi quá hạn</div>
+        <div class="row">
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Chỉ thị xét quá hạn'"
+              [control]="getControl('overdueCheckCond')"
+            >
+              <select formControlName="overdueCheckCond">
+                <option value="">-- Chọn --</option>
+                @for (item of listOverdueCheckCond; track item.commonCode) {
+                  <option [value]="item.commonCode">{{ item.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Loại tính lãi quá hạn'"
+              [control]="getControl('overdueInterestType')"
+            >
+              <select formControlName="overdueInterestType">
+                <option value="">-- Chọn --</option>
+                @for (item of listOverdueInterestType; track item.commonCode) {
+                  <option [value]="item.commonCode">{{ item.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Giá trị tính lãi quá hạn (%)'"
+              [control]="getControl('overdueInterestValue')"
+              labelRight
+            >
+              <input type="number" formControlName="overdueInterestValue" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Loại tính lãi phạt'"
+              [control]="getControl('penaltyInterestType')"
+            >
+              <select formControlName="penaltyInterestType">
+                <option value="">-- Chọn --</option>
+                @for (item of listPenaltyInterestType; track item.commonCode) {
+                  <option [value]="item.commonCode">{{ item.commonName }}</option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 mb-1">
+            <lib-form-field
+              [labelWidth]="'160px'"
+              [label]="'Giá trị tính lãi phạt (%)'"
+              [control]="getControl('penaltyInterestValue')"
+              labelRight
+            >
+              <input type="number" formControlName="penaltyInterestValue" />
+            </lib-form-field>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn color="primary" icon="save" (clicked)="onSave()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="onCancel()">Quay lại</lib-btn>
+  </div>
+</div>

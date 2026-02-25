@@ -1,0 +1,24 @@
+<lib-bpm-tabs
+  [title]="title"
+  [bpmData]="bpmData"
+  [businessTabs]="visibleBusinessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="productBaseService.downloadFile.bind(productBaseService)"
+  [mode]="'edit'"
+  [bpmActionConfig]="bpmActionConfig"
+  [showAudit]="false"
+  [showActivityLog]="false"
+  (taskFilesChange)="onTaskFilesChange($event)"
+  (tabChange)="handleTabChange($event)"
+>
+  <ng-template #businessTab0>
+    <app-general-info
+      [formBasicInfo]="formBasicInfo"
+      [isView]="false"
+      [expandAll]="true"
+      [initialDetails]="currentDetails"
+      (detailsChange)="onDetailsChange($event)"
+    />
+  </ng-template>
+</lib-bpm-tabs>
+

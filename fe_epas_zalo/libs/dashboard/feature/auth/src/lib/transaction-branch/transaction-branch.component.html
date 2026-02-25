@@ -1,0 +1,21 @@
+<div class="card">
+  <form (submit)="onLogin()">
+    <div class="card-header">
+      <span class="card-title">Lựa chọn chi nhánh giao dịch</span>
+    </div>
+    <div class="card-body">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="dataTable"
+        [columns]="columns"
+        [isLoading]="isLoading"
+        [preselectedField]="preselectedField"
+        (selectedChange)="clickSelect($event)"
+      />
+    </div>
+    <div class="card-footer">
+      <btn customType="complete" (onClick)="onLogin()">Đăng nhập</btn>
+      <btn customType="back" (onClick)="closeModal()">Quay lại</btn>
+    </div>
+  </form>
+</div>

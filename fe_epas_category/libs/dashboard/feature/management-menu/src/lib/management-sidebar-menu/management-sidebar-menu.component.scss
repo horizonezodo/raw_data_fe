@@ -1,0 +1,66 @@
+.menu-items {
+  .item {
+    height: 50px;
+    border: 1px solid #d3d3d3;
+    cursor: move;
+    &hover {
+      background-color: #f1f1f1;
+    }
+  }
+}
+
+.menu-items-list {
+  .item {
+    position: relative;
+    transform: translate3d(0, 0, 0);
+    margin-bottom: 10px;
+  }
+}
+
+.node-item {
+  position: relative;
+  cursor: move;
+}
+
+.node-children {
+  position: relative;
+  transition: height 0.2s;
+  margin-left: 40px;
+}
+
+// Drag and drop visual feedback
+.drop-inside {
+  border: 1px solid #00f;
+}
+
+.drop-before {
+  border-top: 1px solid #00f;
+}
+
+.drop-after {
+  border-bottom: 1px solid #00f;
+}
+
+.menu-arrow {
+  font-size: 2.5rem;
+  margin-right: 20px;
+}
+
+.menu-item {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.64);
+  margin-right: 10px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.divider {
+  height: 50px;
+  width: 1px;
+  background-color: #ddd;
+  margin: 0 15px;
+}

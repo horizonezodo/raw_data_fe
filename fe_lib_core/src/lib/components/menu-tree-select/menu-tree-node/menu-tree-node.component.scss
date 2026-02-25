@@ -1,0 +1,77 @@
+@use "../../../styles/variables.scss" as *;
+
+.node-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: $color-text-secondary;
+}
+
+.node-checkbox {
+  flex: 1;
+}
+
+ul.tree-children {
+  list-style-type: none;
+  padding-left: 0.8rem;
+}
+
+ul,
+li {
+  list-style-type: none !important;
+}
+ul.tree-root > li {
+  margin-bottom: 6px;
+}
+
+.bold {
+  font-weight: bold;
+}
+.node-name {
+  font-size: 13px;
+  margin: auto 0;
+}
+
+.node-toggle-icon {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 50%;
+  color: $color-gray-600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: inherit;
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba($color-blue-primary, 0.12);
+    color: $color-blue-primary;
+    outline: none;
+  }
+
+  mat-icon {
+    font-size: inherit;
+    width: inherit;
+    height: inherit;
+    line-height: inherit;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

@@ -1,0 +1,15 @@
+/* styles for personnel profile */
+.sidebar-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-checkbox-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-children {
+  margin-left: 16px;
+}

@@ -1,0 +1,68 @@
+@use "../../styles/variables.scss" as *;
+
+:host {
+  display: block;
+}
+
+.mtv-tree-view {
+  padding-left: 0;
+  margin-left: 4px;
+
+  * {
+    list-style: none !important;
+  }
+
+  ul {
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    list-style-type: none;
+  }
+}
+
+.mtv-tree-node {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px 6px 2px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-bottom: 2px;
+  font-size: 14px;
+  transition: background 0.2s;
+  color: $color-neutral-black;
+
+  &.mtv-tree-node-parent {
+    font-weight: 500;
+  }
+
+  &:hover {
+    background-color: $color-bg-hover;
+  }
+
+  &.active {
+    background-color: $color-blue-primary;
+    color: $color-neutral-white;
+    font-weight: 500;
+  }
+
+  &.mtv-tree-node-parent.active {
+    background-color: $color-light-blue;
+    color: $color-blue-primary;
+  }
+}
+
+.mtv-tree-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  margin: 0 2px;
+}
+
+.mtv-tree-icon-placeholder {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}

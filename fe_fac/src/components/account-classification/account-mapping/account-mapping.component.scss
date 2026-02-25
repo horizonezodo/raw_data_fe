@@ -1,0 +1,39 @@
+.frame {
+  border: 1px solid var(--bs-border-color);
+  overflow: hidden;
+  height: 380px;
+  border-top: none;
+}
+
+:host ::ng-deep lib-tb-fe .tbbe-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 370px;
+}
+
+:host ::ng-deep lib-tb-fe .tbbe-body {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+/* account-mapping.component.scss */
+
+:host ::ng-deep {
+  .view-mode {
+    lib-tb-fe table tbody tr {
+      td:nth-child(3) input,
+      td:nth-child(4) input {
+        pointer-events: none ;
+        background-color: #f9f9f9 ;
+        border: 1px solid #ddd ;
+        outline: none ;
+      }
+      td:nth-child(2) {
+        pointer-events: none !important;
+        opacity: 0.6 !important;
+        input {
+           background-color: #f5f5f5 !important;
+        }
+    }
+  }
+}}

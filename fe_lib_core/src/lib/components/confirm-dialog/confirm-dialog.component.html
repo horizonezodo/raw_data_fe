@@ -1,0 +1,36 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body p-3">
+    @if (!messageList) {
+    <p>{{ message }}</p>
+    } @else {
+    <ul>
+      @for (line of messageList; track line) {
+      <li>{{ line }}</li>
+      }
+    </ul>
+    }
+  </div>
+  @if (shouldRenderTextarea) {
+  <div class="modal-textarea px-3 pb-3">
+    <lib-textarea [(ngModel)]="textareaValue" [placeholder]="textareaConfig?.placeholder ?? ''"
+      [rows]="textareaConfig?.rows ?? 4" [maxLength]="textareaConfig?.maxLength ?? 512"
+      [disabled]="textareaConfig?.disabled ?? false" [readonly]="textareaConfig?.readonly ?? false"
+      [required]="textareaConfig?.required ?? false"></lib-textarea>
+  </div>
+  }
+  <div class="modal-footer">
+    <lib-btn [class]="confirmButtonClass" [customType]="confirmButtonConfig.customType"
+      [icon]="confirmButtonConfig.icon" [color]="confirmButtonConfig.color" [type]="confirmButtonConfig.type"
+      [size]="confirmButtonConfig.size" [bgColorHex]="confirmButtonConfig.bgColorHex"
+      [colorTextHex]="confirmButtonConfig.colorTextHex" [tooltip]="confirmButtonConfig.tooltip" (clicked)="onConfirm()"
+      [disabled]="isConfirmDisabled">{{ confirmText }}</lib-btn>
+    <lib-btn [customType]="cancelButtonConfig.customType" [icon]="cancelButtonConfig.icon"
+      [color]="cancelButtonConfig.color" [type]="cancelButtonConfig.type" [size]="cancelButtonConfig.size"
+      [bgColorHex]="cancelButtonConfig.bgColorHex" [colorTextHex]="cancelButtonConfig.colorTextHex"
+      [class]="cancelButtonConfig.class ?? ''" [tooltip]="cancelButtonConfig.tooltip" (clicked)="onCancel()">{{
+      cancelText }}</lib-btn>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"></lib-title-flex>
+<div class="body-content card m-2 d-flex flex-column flex-grow-1 min-h-0">
+  <div class="border-bottom p-2">
+    <div class="fw-semibold small ms-1 mb-2">Thông tin tìm kiếm</div>
+    <form [formGroup]="filterForm">
+      <div class="row">
+        <div class="col-md-3">
+          <lib-form-field label="Từ ngày" [labelWidth]="'80px'" labelRight>
+            <input type="date" formControlName="fromDate" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-3">
+          <lib-form-field label="Đến ngày" [labelWidth]="'80px'" labelRight>
+            <input type="date" formControlName="toDate" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-3">
+          <lib-form-field label="Trạng thái SLA" [labelWidth]="'120px'" labelRight>
+            <select formControlName="slaResult">
+              <option value="ALL">Tất cả</option>
+              <option value="ACHIEVED">Đạt SLA</option>
+              <option value="BREACHED">Không đạt SLA</option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="flex-grow-1 min-h-0">
+    <lib-layout-sidebar-dynamic class="h-100 d-flex flex-column layout-dynamic-wrapper">
+      <div sidebar-header>
+        <select class="form-select form-select-sm select-header" [formControl]="orgCodeControl">
+          <option [value]="''">Tất cả đơn vị</option>
+          @for (org of orgs; track org.orgCode) {
+            <option [value]="org.orgCode">{{ org.orgName }}</option>
+          }
+        </select>
+      </div>
+      <div sidebar-body class="sidebar-body">
+        <lib-menu-tree-select
+          [treeData]="treeData"
+          [initializeAllChecked]="true"
+          (selectionChange)="onTreeSelectionChange($event)"
+        ></lib-menu-tree-select>
+      </div>
+      <div content-body class="d-flex flex-column flex-grow-1 min-h-0 content-body">
+        <lib-title-flex title="Danh sách tác vụ" />
+        <div class="flex-grow-1 d-flex flex-column gap-1 p-2">
+          <lib-txn-table
+            [config]="txnTableConfig"
+            [columns]="txnTableColumns"
+            [data]="tasks"
+            [totalRecords]="length"
+            [headerButtons]="headerButtons"
+            [cellTemplates]="cellTemplates"
+            (pageChange)="onPageChange($event)"
+            (searchChange)="onSearchChange($event)"
+            (exportExcel)="onExportExcel()"
+          >
+            <!-- Custom cell templates -->
+            <ng-template #info let-row>
+              <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                <span class="chip chip-code">#{{ row.processInstanceCode }}</span>
+                <span class="text-muted small">{{ row.createDate | date: 'dd/MM/yyyy' }}</span>
+              </div>
+              <div
+                class="fw-semibold task-title"
+                (click)="onRowClick(row)"
+                (keydown.enter)="onRowClick(row)"
+                tabindex="0"
+              >
+                {{ row.taskDefineName }}
+              </div>
+              <div class="small text-muted">Nội dung: {{ row.txnContent }}</div>
+            </ng-template>
+
+            <ng-template #operationalStatus let-row>
+              <span
+                class="chip status-chip"
+                [ngClass]="operationalStatusClass(row.operationalStatus || row.status)"
+              >
+                {{ operationalStatusLabel(row.operationalStatus || row.status) }}
+              </span>
+            </ng-template>
+
+            <ng-template #taskUpdateTime let-row>
+              <span class="small" [ngClass]="slaResultTextClass(row.slaResult)">
+                {{ row.taskUpdateTime | date: 'HH:mm dd/MM/yyyy' }}
+              </span>
+            </ng-template>
+
+            <ng-template #slaTaskDeadline let-row>
+              <span class="small text-muted">{{
+                row.slaTaskDeadline | date: 'HH:mm dd/MM/yyyy'
+              }}</span>
+            </ng-template>
+
+            <ng-template #slaResult let-row>
+              <span class="chip sla-chip" [ngClass]="slaResultClass(row.slaResult)">
+                <span class="sla-dot"></span>
+                {{ slaResultLabel(row.slaResult) }}
+              </span>
+            </ng-template>
+
+            <ng-template #prevActionBy let-row>
+              <div class="d-flex align-items-center justify-content-center">
+                <div class="chip" [matTooltip]="row.prevActionBy">
+                  {{ row.prevActionBy }}
+                </div>
+              </div>
+            </ng-template>
+          </lib-txn-table>
+        </div>
+      </div>
+    </lib-layout-sidebar-dynamic>
+  </div>
+</div>

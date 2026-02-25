@@ -1,0 +1,23 @@
+//
+// Theme style
+//
+
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+// Initialize
+@import 'init';
+
+// Components
+@import './core/components/components';
+@import 'components/components';
+
+// Layout
+@import './core/layout/base/layout';
+@import 'layout/layout';
+@import "style.angular";
+
+@import "./custom/grid-styles";
+@import "./custom/dialog-styles";
+@import "./custom/search-advanced";
+@import "~@ng-select/ng-select/themes/default.theme.css";

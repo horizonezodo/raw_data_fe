@@ -1,0 +1,66 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <div class="modal-body">
+    <form [formGroup]="formGroup" class="card p-2 m-2">
+      <div class="row">
+        <div class="col-md-5 mb-2">
+          <lib-form-field label="Chi nhánh" [labelWidth]="'90px'" required>
+            <select formControlName="orgCode">
+              <option [value]="formGroup.get('orgCode')?.value">
+                {{ formGroup.get('orgCode')?.value }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-7 mb-2">
+          <lib-form-field label="Ngày" [labelWidth]="'150px'" required labelRight>
+            <input type="text" formControlName="workDate" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-5 mb-2">
+          <lib-form-field label="Thứ" [labelWidth]="'90px'">
+            <input type="text" formControlName="dayOfWeek" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-7 mb-2">
+          <lib-form-field label="Trạng thái hiện tại" [labelWidth]="'150px'" required labelRight>
+            <select formControlName="status">
+              <option [value]="formGroup.get('status')?.value">
+                {{ formGroup.get('status')?.value }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-5 mb-2">
+          <lib-form-field label="Loại nghỉ" [labelWidth]="'90px'" required>
+            <select formControlName="holidayType">
+              <option [value]="formGroup.get('holidayType')?.value">
+                {{ formGroup.get('holidayType')?.value }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-7 mb-2">
+          <lib-form-field label="Giờ làm việc" [labelWidth]="'150px'" labelRight>
+            <div class="d-flex gap-3">
+              <input type="text" formControlName="startTime" />
+              <input type="text" formControlName="endTime" />
+            </div>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-footer">
+    <lib-btn customType="back" (keydown.enter)="closeModal()" (click)="closeModal()">Quay lại</lib-btn>
+  </div>
+</div>

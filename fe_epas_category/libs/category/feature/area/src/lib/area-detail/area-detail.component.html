@@ -1,0 +1,273 @@
+<div class="tf-form-container">
+  <div class="tf-form-title">
+    {{ title }}
+  </div>
+
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+    <div class="form-content scrollable-form">
+      <div class="row">
+        <!-- cột trái -->
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Mã khu vực (*): </label>
+            <div class="col-md-8">
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="areaCode"
+                [ngClass]="{
+                  'is-invalid':
+                    formGroup.get('areaCode')?.invalid &&
+                    formGroup.get('areaCode')?.touched
+                }"
+              />
+              <div
+                *ngIf="
+                  formGroup.get('areaCode')?.invalid &&
+                  formGroup.get('areaCode')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small *ngIf="formGroup.get('areaCode')?.errors?.['required']"
+                  >Mã khu vực là bắt buộc.</small
+                >
+                <small *ngIf="formGroup.get('areaCode')?.errors?.['pattern']"
+                  >Mã khu vực không đúng định dạng (chỉ gồm chữ, số, dấu chấm,
+                  dấu gạch dưới).</small
+                >
+                <small
+                  *ngIf="
+    !formGroup.get('areaCode')?.errors?.['required'] &&
+    formGroup.get('areaCode')?.errors?.['isExist'] &&
+    formGroup.get('areaCode')?.touched
+  "
+                  class="error-message"
+                >
+                  Mã tổ chức đã tồn tại.
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- cột phải -->
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm text-end"
+              >Chi nhánh (*):</label
+            >
+            <div class="col-md-8">
+              <select
+                formControlName="orgCode"
+                class="form-select form-select-sm"
+                [ngClass]="{
+                  'is-invalid':
+                    formGroup.get('orgCode')?.invalid &&
+                    formGroup.get('orgCode')?.touched
+                }"
+              >
+                <option *ngFor="let org of organizations" [value]="org.orgCode">
+                  {{ org.orgName }}
+                </option>
+              </select>
+              <div
+                *ngIf="
+                  formGroup.get('orgCode')?.invalid &&
+                  formGroup.get('orgCode')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small *ngIf="formGroup.get('orgCode')?.errors?.['required']"
+                  >Chi nhánh là bắt buộc.</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Tên khu vực (*):</label>
+        <div class="col-md-10">
+          <input
+            class="form-control form-control-sm"
+            rows="3"
+            formControlName="areaName"
+            [ngClass]="{
+              'is-invalid':
+                formGroup.get('areaName')?.invalid &&
+                formGroup.get('areaName')?.touched
+            }"
+          />
+          <div
+            *ngIf="
+              formGroup.get('areaName')?.invalid &&
+              formGroup.get('areaName')?.touched
+            "
+            class="text-danger mt-1"
+          >
+            <small *ngIf="formGroup.get('areaName')?.errors?.['required']"
+              >Tên khu vực là bắt buộc.</small
+            >
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <!-- cột trái -->
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Loại khu vực (*): </label>
+            <div class="col-md-8">
+              <select
+                formControlName="areaTypeCode"
+                class="form-select form-select-sm"
+                [ngClass]="{
+                  'is-invalid':
+                    formGroup.get('areaTypeCode')?.invalid &&
+                    formGroup.get('areaTypeCode')?.touched
+                }"
+              >
+                <option
+                  *ngFor="let type of areaTypes"
+                  [value]="type.areaTypeCode"
+                >
+                  {{ type.areaTypeName }}
+                </option>
+              </select>
+              <div
+                *ngIf="
+                  formGroup.get('areaTypeCode')?.invalid &&
+                  formGroup.get('areaTypeCode')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small
+                  *ngIf="formGroup.get('areaTypeCode')?.errors?.['required']"
+                  >Loại khu vực là bắt buộc.</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- cột phải -->
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm text-end"
+              >Phường/Xã (*):</label
+            >
+            <div class="col-md-8">
+              <select
+                formControlName="wardCode"
+                class="form-select form-select-sm"
+                [ngClass]="{
+                  'is-invalid':
+                    formGroup.get('wardCode')?.invalid &&
+                    formGroup.get('wardCode')?.touched
+                }"
+              >
+                <option *ngFor="let ward of wards" [value]="ward.wardCode">
+                  {{ ward.wardName }}
+                </option>
+              </select>
+              <div
+                *ngIf="
+                  formGroup.get('wardCode')?.invalid &&
+                  formGroup.get('wardCode')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small *ngIf="formGroup.get('wardCode')?.errors?.['required']"
+                  >Phường xã là bắt buộc.</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Phân loại địa bàn (*):</label>
+        <div class="col-md-10">
+          <div class="form-control form-control-sm">
+            <div *ngFor="let ruralArea of ruralAreas">
+              <!-- Parent checkbox (read-only, just reflects state) -->
+              <div class="form-check">
+                <mat-checkbox
+                  [checked]="selectedParentCode === ruralArea.commonCode"
+                  [value]="ruralArea.commonCode"
+                  [disabled]="true"
+                >
+                  {{ ruralArea.commonName }}
+                </mat-checkbox>
+              </div>
+
+              <!-- Child checkboxes -->
+              <div
+                *ngFor="let child of ruralArea.children"
+                class="nested-checks"
+              >
+                <div class="form-check">
+                  <mat-checkbox
+                    [checked]="selectedChildCode === child.commonCode"
+                    [value]="child.commonCode"
+                    [disabled]="
+                      isView ||
+                      (selectedChildCode !== null &&
+                        selectedChildCode !== child.commonCode)
+                    "
+                    (change)="onChildChange(child)"
+                    (blur)="onTouched()"
+                  >
+                    {{ child.commonName }}
+                  </mat-checkbox>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check">
+              <mat-checkbox formControlName="isRuralArea" [disabled]="isView">
+                Địa bàn nông thôn
+              </mat-checkbox>
+            </div>
+            <div
+              *ngIf="
+                formGroup.get('selectedChildCode')?.invalid &&
+                formGroup.get('selectedChildCode')?.touched
+              "
+              class="form-error-message"
+            >
+              Vui lòng chọn một phân loại địa bàn hoạt động.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Mô tả:</label>
+        <div class="col-md-10">
+          <textarea
+            class="form-control form-control-sm"
+            rows="3"
+            formControlName="description"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="form-footer">
+    <btn
+      *ngIf="!isView"
+      class="w-80px"
+      customType="save"
+      color="primary"
+      (onClick)="onSubmit()"
+    >
+      Lưu
+    </btn>
+    <btn
+      class="w-100px"
+      customType="back"
+      color="warning"
+      (onClick)="closeModal(false)"
+    >
+      Quay lại
+    </btn>
+  </div>
+</div>

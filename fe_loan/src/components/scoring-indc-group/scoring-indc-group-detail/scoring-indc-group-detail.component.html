@@ -1,0 +1,129 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="form" class="p-2">
+      <div class="card custom-padding">
+        <div class="row">
+          <div class="col-md-6">
+            <lib-form-field
+              label="Mã nhóm chỉ tiêu"
+              for="scoringIndcGroupCode"
+              required
+              labelWidth="170px"
+              [control]="getControl('scoringIndcGroupCode')"
+            >
+              <input type="text" id="scoringIndcGroupCode" formControlName="scoringIndcGroupCode" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-3 align-items-center">
+          <lib-form-field
+            label="Tên nhóm chỉ tiêu"
+            for="scoringIndcGroupName"
+            required
+            labelWidth="170px"
+            [control]="getControl('scoringIndcGroupName')"
+          >
+            <input type="text" id="scoringIndcGroupName" formControlName="scoringIndcGroupName" />
+          </lib-form-field>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <lib-form-field
+              label="Trọng số (%)"
+              labelWidth="170px"
+              for="weightScore"
+              [control]="getControl('weightScore')"
+            >
+              <input
+                formControlName="weightScore"
+                type="text"
+                id="weightScore"
+                (input)="onNumberInput($event)"
+              />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6">
+            <lib-form-field
+              label="Loại xếp hạng tín dụng"
+              for="scoringTypeCode"
+              labelWidth="170px"
+              labelRight
+              [control]="getControl('scoringTypeCode')"
+              required
+            >
+              <select [ngClass]="{ disabled: isView }" formControlName="scoringTypeCode">
+                <option
+                  *ngFor="let scoringType of scoringTypes"
+                  [value]="scoringType.scoringTypeCode"
+                >
+                  {{ scoringType.scoringTypeName }}
+                </option>
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <lib-form-field
+              label="Thứ tự hiển thị"
+              for="sortNumber"
+              labelWidth="170px"
+              [control]="getControl('sortNumber')"
+            >
+              <input
+                type="number"
+                id="sortNumber"
+                formControlName="sortNumber"
+                inputmode="numeric"
+                pattern="^[1-9][0-9]*$"
+                (keypress)="allowOnlyPositiveIntegers($event)"
+                min="1"
+                step="1"
+              />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6">
+            <lib-form-field
+              label="Loại nhóm chỉ tiêu"
+              labelRight
+              labelWidth="170px"
+              for="scoringIndcGroupType"
+              [control]="getControl('scoringIndcGroupType')"
+              required
+            >
+              <input type="text" id="scoringIndcGroupType" formControlName="scoringIndcGroupType" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <lib-form-field
+            label="Mô tả"
+            labelWidth="170px"
+            for="description"
+            [control]="getControl('description')"
+          >
+            <textarea
+              id="description"
+              [ngClass]="{ disabled: isView }"
+              formControlName="description"
+              rows="3"
+            ></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <lib-btn *ngIf="!isView" class="w-80px" customType="save" (clicked)="onSubmit()"> Lưu </lib-btn>
+    <lib-btn class="w-100px" customType="back" (clicked)="closeModal(false)"> Quay lại </lib-btn>
+  </div>
+</div>

@@ -1,0 +1,314 @@
+<form #generalInfoForm class="pb-2" [formGroup]="formGroup">
+  <mat-accordion multi="true">
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>Thông tin chung</mat-expansion-panel-header>
+      <div class="d-flex">
+        <div class="col-md-9">
+          <div class="row">
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Mã nhân viên'"
+                [control]="getControl('employeeCode')"
+              >
+                <input type="text" formControlName="employeeCode" />
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Loại nhân viên'"
+                [control]="getControl('employeeType')"
+                required
+                labelRight
+              >
+                <select formControlName="employeeType">
+                  @for (option of employeeTypeOptions; track option.value) {
+                    <option value="{{ option.value }}">{{ option.label }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Chi nhánh'"
+                [control]="getControl('orgCode')"
+                required
+                labelRight
+              >
+                <select formControlName="orgCode">
+                  @for (option of orgOptions; track option.value) {
+                    <option value="{{ option.value }}">{{ option.label }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Tên nhân viên'"
+                [control]="getControl('employeeName')"
+                required
+              >
+                <input type="text" formControlName="employeeName" maxlength="256" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Ngày sinh'"
+                [control]="getControl('dateOfBirth')"
+                required
+              >
+                <input type="date" formControlName="dateOfBirth" />
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Giới tính'"
+                [control]="getControl('genderCode')"
+                required
+                labelRight
+              >
+                <select formControlName="genderCode">
+                  @for (option of genderOptions; track option.value) {
+                    <option value="{{ option.value }}">{{ option.label }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Số di động'"
+                [control]="getControl('mobileNumber')"
+                required
+                labelRight
+              >
+                <input
+                  type="text"
+                  formControlName="mobileNumber"
+                  pattern="[0-9]*"
+                  maxlength="128"
+                  (keydown)="onNumberKeydown($event)"
+                />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Email'"
+                [control]="getControl('email')"
+              >
+                <input type="email" formControlName="email" maxlength="256" />
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Tình trạng hôn nhân'"
+                [control]="getControl('maritalStatus')"
+              >
+                <select formControlName="maritalStatus">
+                  @for (option of maritalStatusOptions; track option.value) {
+                    <option value="{{ option.value }}">{{ option.label }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Địa chỉ hiện tại'"
+                [control]="getControl('currentAddress')"
+                required
+              >
+                <input type="text" formControlName="currentAddress" maxlength="512" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Địa chỉ thường trú'"
+                [control]="getControl('permanentAddress')"
+                required
+              >
+                <input type="text" formControlName="permanentAddress" maxlength="512" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Số định danh'"
+                [control]="getControl('identificationId')"
+                required
+              >
+                <input
+                  type="text"
+                  formControlName="identificationId"
+                  pattern="[0-9]*"
+                  maxlength="128"
+                  (keydown)="onNumberKeydown($event)"
+                />
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Ngày cấp'"
+                [control]="getControl('issueDate')"
+                required
+                labelRight
+              >
+                <input type="date" formControlName="issueDate" />
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Ngày hết hiệu lực'"
+                [control]="getControl('expiryDate')"
+                labelRight
+                required
+              >
+                <input type="date" formControlName="expiryDate" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Nơi cấp'"
+                [control]="getControl('issuePlace')"
+                required
+              >
+                <input
+                  type="text"
+                  placeholder="Bộ Công an"
+                  formControlName="issuePlace"
+                  maxlength="256"
+                />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Ngày vào làm việc'"
+                [control]="getControl('joinDate')"
+                required
+              >
+                <input type="date" formControlName="joinDate" />
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 mb-1">
+              <lib-form-field
+                [labelWidth]="'140px'"
+                [label]="'Ngày chính thức'"
+                [control]="getControl('confirmDate')"
+                labelRight
+                required
+              >
+                <input type="date" formControlName="confirmDate" />
+              </lib-form-field>
+            </div>
+            @if (isViewMode) {
+              <div class="col-md-4 mb-1">
+                <lib-form-field
+                  [labelWidth]="'140px'"
+                  [label]="'Trạng thái'"
+                  [control]="getControl('statusCode')"
+                  labelRight
+                >
+                  <select formControlName="statusCode"></select>
+                </lib-form-field>
+              </div>
+            }
+          </div>
+          @if (isViewMode) {
+            <div class="row">
+              <div class="col-md-4 mb-1">
+                <lib-form-field
+                  [labelWidth]="'140px'"
+                  [label]="'Lý do kết thúc'"
+                  [control]="getControl('terminateReasonName')"
+                >
+                  <select formControlName="terminateReasonName"></select>
+                </lib-form-field>
+              </div>
+              <div class="col-md-4 mb-1">
+                <lib-form-field
+                  [labelWidth]="'140px'"
+                  [label]="'Ngày kết thúc'"
+                  [control]="getControl('endDate')"
+                  labelRight
+                >
+                  <input type="date" formControlName="endDate" />
+                </lib-form-field>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="col-md-3 d-flex flex-column align-items-center p-2">
+          <img class="img-avt" [src]="'t'" alt="avatar" />
+          <div class="text-center mt-1">Ảnh đại diện</div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+    <mat-expansion-panel class="mt-2">
+      <mat-expansion-panel-header>Thông tin chức vụ</mat-expansion-panel-header>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Thông tin lịch sử chức vụ</div>
+        </div>
+        <div class="card-body">
+          <lib-tb-fe
+            #tablePositionHistory
+            [tbConfig]="tbConfig"
+            [dataTable]="positionHistoryInfo"
+            [columns]="columnsPositionHistoryInfo"
+            [isLoading]="isLoading"
+            [actions]="isEditable ? actionsPositionHistoryInfo : []"
+          />
+        </div>
+      </div>
+    </mat-expansion-panel>
+    <mat-expansion-panel class="mt-2">
+      <mat-expansion-panel-header>Trình độ học vấn</mat-expansion-panel-header>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Thông tin trình độ học vấn</div>
+          @if (isEditable) {
+            <lib-btn customType="add" (clicked)="addEducationRow()">Thêm mới</lib-btn>
+          }
+        </div>
+        <div class="card-body">
+          <lib-tb-fe
+            [tbConfig]="tbConfig"
+            [dataTable]="educationInfo"
+            [columns]="columnsEducationInfo"
+            [isLoading]="isLoading"
+            [actions]="isEditable ? actionsEducationInfo : []"
+            (rowDoubleClick)="viewEducationRow($any($event))"
+          />
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</form>

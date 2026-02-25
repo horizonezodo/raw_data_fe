@@ -1,0 +1,47 @@
+<lib-title-flex [title]="title"></lib-title-flex>
+<div class="d-flex">
+  <div class="lrt-container flex-grow-1">
+    <app-list-user
+      [dataTable]="userInfos"
+      [lstUser]="userInfoLeft"
+      [isMoveRight]="isMoveRight"
+      (moveRight)="handleMoveRight($event)"
+    ></app-list-user>
+  </div>
+  <div
+    class="lrt-container d-flex flex-column justify-content-center align-content-center"
+    style="gap: 0.5rem"
+  >
+    <lib-btn
+      icon="arrow_forward_ios"
+      (clicked)="onMoveRight()"
+      size="md"
+      bgColorHex="#D3D3D3"
+      colorTextHex="#1E90FF"
+    />
+    <lib-btn
+      icon="arrow_back_ios"
+      (clicked)="onMoveLeft()"
+      size="md"
+      bgColorHex="#D3D3D3"
+      colorTextHex="#1E90FF"
+    />
+  </div>
+  <div class="lrt-container flex-grow-1">
+    <app-user-belong-role
+      [inputUserDto]="userInfoRight"
+      (moveLeft)="handleMoveLeft($event)"
+      [isMoveLeft]="isMoveLeft"
+      [isAssign]="isAssign"
+      (assignUsers)="handleAssignTask($event)"
+    ></app-user-belong-role>
+  </div>
+</div>
+<div class="modal-footer mb-2 mt-2 m-3 d-flex gap-2">
+  <lib-btn customType="save" (keydown.enter)="onSave()"
+           (keydown.space)="onSave()" (click)="onSave()">Lưu
+  </lib-btn>
+  <lib-btn customType="back" (keydown.enter)="onSave()"
+           (keydown.space)="onSave()" (click)="closeModal()">Quay lại
+  </lib-btn>
+</div>

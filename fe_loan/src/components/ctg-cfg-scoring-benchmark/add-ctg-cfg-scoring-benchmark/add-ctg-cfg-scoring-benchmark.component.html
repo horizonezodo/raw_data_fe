@@ -1,0 +1,205 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title() }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="formData" class="p-2">
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Mã xếp loại"
+            for="benchmarkCode"
+            [labelWidth]="'170px'"
+            [control]="getControl('benchmarkCode')"
+            required
+          >
+            <input
+              type="text"
+              [readOnly]="action === 'edit'"
+              id="benchmarkCode"
+              (blur)="checkBenchmarkCode()"
+              formControlName="benchmarkCode"
+            />
+          </lib-form-field>
+        </div>
+        <div class="col-md-6">
+          <lib-form-field
+            label="Loại nhóm chỉ tiêu"
+            for="scoringIndcGroupType"
+            [labelWidth]="'170px'"
+            labelRight
+            [control]="getControl('scoringIndcGroupType')"
+            required
+          >
+            <select class="form-select form-select-sm" formControlName="scoringIndcGroupType">
+              <option
+                *ngFor="let organization of lstControlltype"
+                [value]="organization.commonCode"
+              >
+                {{ organization.commonName }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Tên xếp loại "
+            for="benchmarkName"
+            [labelWidth]="'170px'"
+            [control]="getControl('benchmarkName')"
+            required
+          >
+            <input type="text" id="benchmarkName" formControlName="benchmarkName" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field
+            label="Loại xếp hạng tín dụng"
+            for="scoringTypeCode"
+            [labelWidth]="'170px'"
+            labelRight
+            [control]="getControl('scoringTypeCode')"
+            required
+          >
+            <select class="form-select form-select-sm" formControlName="scoringTypeCode">
+              <option
+                *ngFor="let organization of listScoringType"
+                [value]="organization.scoringTypeCode"
+              >
+                {{ organization.scoringTypeName }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Giá trị xếp loại"
+            for="benchmarkValue"
+            [labelWidth]="'170px'"
+            [control]="getControl('benchmarkValue')"
+            required
+          >
+            <input type="text" id="benchmarkValue" formControlName="benchmarkValue" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field
+            label="Thứ tự hiển thị"
+            for="sortNumber"
+            labelRight
+            [labelWidth]="'170px'"
+            [control]="getControl('sortNumber')"
+            required
+          >
+            <input type="number" min="0" id="sortNumber" formControlName="sortNumber" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Điểm cận trên"
+            [labelWidth]="'170px'"
+            for="scoreValueMax"
+            [control]="getControl('scoreValueMax')"
+            [errorMap]="{
+              min: 'Giá trị điểm cận trên phải lớn hơn hoặc bằng 0',
+              maxLessThanMin: 'Điểm cận trên phải lớn hơn điểm cận dưới',
+              required: ' Điểm cận trên là bắt buộc',
+            }"
+            required
+          >
+            <input
+              type="text"
+              (blur)="maxLessThanMin()"
+              id="scoreValueMax"
+              formControlName="scoreValueMax"
+            />
+          </lib-form-field>
+        </div>
+        <div class="col-md-6">
+          <lib-form-field
+            label="Điểm cận dưới"
+            for="scoreValueMin"
+            labelRight
+            [labelWidth]="'170px'"
+            [control]="getControl('scoreValueMin')"
+            [errorMap]="{
+              min: 'Giá trị điểm cận dưới phải lớn hơn hoặc bằng 0',
+              required: ' Điểm cận dưới là bắt buộc',
+            }"
+            required
+          >
+            <input
+              type="text"
+              id="scoreValueMin"
+              (blur)="maxLessThanMin()"
+              formControlName="scoreValueMin"
+            />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Mô tả xếp loại"
+            [labelWidth]="'170px'"
+            for="benchmarkDesc"
+            [control]="getControl('benchmarkDesc')"
+          >
+            <textarea id="benchmarkDesc" formControlName="benchmarkDesc" rows="3"></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Biểu thức so sánh"
+            [labelWidth]="'170px'"
+            for="conditionExpression"
+            [control]="getControl('conditionExpression')"
+          >
+            <textarea
+              id="conditionExpression"
+              formControlName="conditionExpression"
+              rows="3"
+            ></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <div *ngIf="action === 'add' || action === 'edit'">
+      <lib-btn
+        colorTextHex="#ffffff"
+        icon="save"
+        bgColorHex="#17a2b8"
+        size="sm"
+        (clicked)="submit()"
+      >
+        Lưu
+      </lib-btn>
+    </div>
+    <lib-btn
+      icon="arrow_back"
+      colorTextHex="#000000"
+      bgColorHex="#ffc107"
+      size="sm"
+      (clicked)="closeModal()"
+    >
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

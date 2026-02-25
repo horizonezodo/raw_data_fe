@@ -1,0 +1,66 @@
+<div class="modal-container">
+  <div class="modal-header">Thay đổi mật khẩu</div>
+  <div class="modal-body">
+    <form [formGroup]="formGroup" class="card m-2 p-2">
+      <div class="row mb-2">
+        <div class="col-md-12">
+          <lib-form-field
+            label="User ID"
+            [control]="formGroup.get('userId')"
+            [labelWidth]="'170px'"
+            required
+          >
+            <input type="text" formControlName="userId" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row mb-2">
+        <app-input-pass [passwordPolicy]="passwordPolicy" [formGroup]="formGroup" />
+      </div>
+
+      <div class="row">
+        <lib-form-field
+          label="Nhập lại mật khẩu mới"
+          [control]="formGroup.get('checkpass')"
+          [labelWidth]="'170px'"
+          required
+        >
+          <div class="position-relative">
+            <!-- wrapper cho input + icon -->
+            <div class="input-wrapper position-relative">
+              <input
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                formControlName="checkpass"
+                [ngClass]="{
+                  'is-invalid':
+                    formGroup.get('checkpass')?.invalid && formGroup.get('checkpass')?.touched,
+                }"
+              />
+              <mat-icon
+                class="icon-show"
+                (click)="toggleCheckPassword()"
+                tabindex="0"
+                role="button"
+                (keydown.enter)="toggleCheckPassword()"
+                (keydown.space)="toggleCheckPassword()"
+                >{{ showConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon
+              >
+            </div>
+
+            <!-- phần cảnh báo lỗi -->
+            <div class="text-danger" *ngIf="formGroup.get('checkpass')?.touched">
+              <div *ngIf="formGroup.get('checkpass')?.errors?.['notMatch']">
+                Mật khẩu xác nhận không khớp
+              </div>
+            </div>
+          </div>
+        </lib-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <lib-btn customType="save" (clicked)="onSubmit()" [tabIndex]="0" (keydown.enter)="onSubmit()" (keydown.space)="onSubmit()">Lưu</lib-btn>
+    <lib-btn customType="back" (clicked)="closeModal()" [tabIndex]="0" (keydown.enter)="closeModal()" (keydown.space)="closeModal()">Quay lại</lib-btn>
+  </div>
+</div>

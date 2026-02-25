@@ -1,0 +1,118 @@
+<ng-container *ngIf="!isView && !isEdit">
+    <div mat-dialog-title class="dialog-title"><span class="text-tile">Đăng ký thuê bao</span></div>
+</ng-container>
+<ng-container *ngIf=isEdit>
+    <div mat-dialog-title class="dialog-title"><span class="text-tile">Cập nhật thuê bao</span></div>
+</ng-container>
+<form [formGroup]="formGroup">
+    <div class="form-content">
+        <div class="card tab-content">
+            <div class="card-body p-3">
+                <div class="row mb-3">
+                    <label class="col-12 col-md-3 col-form-label-sm">Đơn vị:</label>
+                    <div class="col-md-9">
+                        <ng-select [items]="listTenDvi" bindLabel="name" bindValue="value" [searchable]="true"
+                            [clearable]="false" formControlName="maDvi" [readonly]="isEdit || isView"
+                            (change)="onMaDviChange($event)">
+                        </ng-select>
+                        <errors-flex [control]="getControl('maDvi')" [label]="'Đơn vị'">
+                        </errors-flex>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-12 col-md-3 col-form-label-sm">Tên OA:</label>
+                    <div class="col-md-9">
+                        <select class="form-select form-select-sm" formControlName="zoaId">
+                            <option *ngFor="let zoa of listZoaID" [value]="zoa.value">
+                                {{ zoa.name }}
+                            </option>
+                        </select>
+                        <errors-flex [control]="getControl('zoaId')" [label]="'ZOA ID'">
+                        </errors-flex>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-12 col-md-3 col-form-label-sm">Gói đăng ký:</label>
+                    <div class="col-md-9">
+                        <select class="form-select form-select-sm" formControlName="maGoiDvu">
+                            <option *ngFor="let goi of listGoiDvu" [value]="goi.value">
+                                {{ goi.name }}
+                            </option>
+                        </select>
+                        <errors-flex [control]="getControl('maGoiDvu')" [label]="'Gói đăng ký'">
+                        </errors-flex>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-12 col-md-3 col-form-label-sm">Ngày đăng ký:</label>
+                    <div class="col-md-9">
+                        <input type="date" class="form-control form-control-sm" formControlName="ngayDky" [min]="getCurrentDate()"/>
+                        <errors-flex [control]="getControl('ngayDky')" [label]="'Ngày đăng ký'">
+                        </errors-flex>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-12 col-md-3 col-form-label-sm">Ngày hiệu lực:</label>
+                    <div class="col-md-9">
+                        <input type="date" class="form-control form-control-sm" formControlName="ngayHluc" [min]="getCurrentDate()"/>
+                        <errors-flex [control]="getControl('ngayHluc')" [label]="'Ngày hiệu lực'">
+                        </errors-flex>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-12 col-md-3 col-form-label-sm">Thời gian hiệu lực:</label>
+                    <div class="col-md-9">
+                        <input type="number" class="form-control form-control-sm" formControlName="tgian" />
+                        <errors-flex [control]="getControl('tgian')" [label]="'Thời gian hiệu lực'">
+                        </errors-flex>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-12 col-md-3 col-form-label-sm">Đơn vị thời gian:</label>
+                    <div class="col-md-9">
+                        <select class="form-select form-select-sm" formControlName="dviTgian">
+                            <option *ngFor="let tgian of listDviTGian" [value]="tgian.value">
+                                {{ tgian.name }}
+                            </option>
+                        </select>
+                        <errors-flex [control]="getControl('dviTgian')" [label]="'Đơn vị thời gian'">
+                        </errors-flex>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-12 col-md-3 col-form-label-sm">Ngày hết hạn:</label>
+                    <div class="col-md-9">
+                        <input type="text" class="form-control form-control-sm" formControlName="ngayHetHluc" />
+                        <errors-flex [control]="getControl('ngayHetHluc')" [label]="'Ngày hết hạn'">
+                        </errors-flex>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-12 col-md-3 col-form-label-sm">Trạng thái hoạt động:</label>
+                    <div class="col-md-9">
+                        <select class="form-select form-select-sm" formControlName="tthaiNvu">
+                            <option *ngFor="let hd of listTThaiHDong" [value]="hd.value">
+                                {{ hd.name }}
+                            </option>
+                        </select>
+                        <errors-flex [control]="getControl('tthaiNvu')" [label]="'Trạng thái hoạt động'">
+                        </errors-flex>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class="form-footer">
+        <ng-container *ngIf="!isView">
+            <btn class="w-80px" icon="save" color="primary" (onClick)="saveData()" [disabled]=formGroup.invalid>
+                Lưu
+            </btn>
+        </ng-container>
+        <btn class="w-80px" icon="cancel" color="secondary" (onClick)="closeModal()">
+            Đóng
+        </btn>
+    </div>
+</form>

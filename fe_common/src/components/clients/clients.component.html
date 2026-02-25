@@ -1,0 +1,15 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subtitle">
+    <lib-btn title-button customType="add" (clicked)="onAdd()">Thêm mới</lib-btn>
+  </lib-title-flex>
+</div>
+<div class="body-content p-2">
+  <lib-tb-fe
+    [dataTable]="clientData"
+    [columns]="columns"
+    [tbConfig]="tbConfig"
+    [actions]="actions"
+    [isLoading]="isLoading"
+    (rowDoubleClick)="clientView($event)"
+  />
+</div>

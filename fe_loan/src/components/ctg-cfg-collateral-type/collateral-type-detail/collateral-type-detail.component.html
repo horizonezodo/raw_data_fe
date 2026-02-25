@@ -1,0 +1,246 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <form
+    [formGroup]="formGroup"
+    class="modal-body"
+    style="overflow-y: auto; max-height: 70vh"
+  >
+    <div class="card m-2 p-2">
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            label="Mã loại tài sản"
+            [labelWidth]="'170px'"
+            for="collateralTypeCode"
+            [control]="formGroup.get('collateralTypeCode')"
+            required
+          >
+            <input
+              id="collateralTypeCode"
+              type="text"
+              formControlName="collateralTypeCode"
+              [ngClass]="{
+                disabled: isView,
+                'is-invalid':
+                  formGroup.get('collateralTypeCode')?.invalid &&
+                  formGroup.get('collateralTypeCode')?.touched
+              }"
+            />
+
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            label="Nhóm tài sản bảo đảm"
+            labelRight
+            [labelWidth]="'170px'"
+            for="collateralGroupCode"
+            [control]="formGroup.get('collateralGroupCode')"
+          >
+            <select
+              id="collateralGroupCode"
+              formControlName="collateralGroupCode"
+              class="form-select form-select-sm"
+              [ngClass]="{ disabled: isView }"
+            >
+              @for (item of collateralGroup; track item.commonCode) {
+                <option [value]="item.commonCode">
+                  {{ item.commonName }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <lib-form-field
+            label="Tên loại tài sản"
+            [labelWidth]="'170px'"
+            for="collateralTypeName"
+            [control]="formGroup.get('collateralTypeName')"
+            required
+          >
+            <input
+              id="collateralTypeName"
+              type="text"
+              formControlName="collateralTypeName"
+              [ngClass]="{ disabled: isView }"
+            />
+
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <lib-form-field
+            label="Mã chi nhánh"
+            [labelWidth]="'170px'"
+            for="orgCode"
+            [control]="formGroup.get('orgCode')"
+            required
+          >
+            <select
+              id="orgCode"
+              formControlName="orgCode"
+              class="form-select form-select-sm"
+              [ngClass]="{ disabled: isView }"
+            >
+              @for (branch of organizations; track branch.orgCode) {
+                <option [value]="branch.orgCode">
+                  {{ branch.orgName }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            label="Tỷ lệ khấu trừ (%)"
+            [labelWidth]="'170px'"
+            for="deductionRatio"
+            [control]="formGroup.get('deductionRatio')"
+          >
+            <input
+              id="deductionRatio"
+              type="text"
+              libNumberFormatDirective
+              formControlName="deductionRatio"
+              [ngClass]="{ disabled: isView }"
+            />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            label="Tỷ lệ bảo đảm (%)"
+            labelRight
+            [labelWidth]="'170px'"
+            for="guaranteeRatio"
+            [control]="formGroup.get('guaranteeRatio')"
+          >
+            <input
+              id="guaranteeRatio"
+              type="text"
+              libNumberFormatDirective
+              formControlName="guaranteeRatio"
+              [ngClass]="{ disabled: isView }"
+            />
+          </lib-form-field>
+        </div>
+
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            label="Hệ số rủi ro"
+            [labelWidth]="'170px'"
+            for="riskCoefficient"
+            [control]="formGroup.get('riskCoefficient')"
+          >
+            <input
+              id="riskCoefficient"
+              type="text"
+              libNumberFormatDirective
+              formControlName="riskCoefficient"
+              [ngClass]="{ disabled: isView }"
+            />
+
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            label="Trạng thái"
+            labelRight
+            [labelWidth]="'170px'"
+            for="isActive"
+            [control]="formGroup.get('isActive')"
+            required
+          >
+            <select
+              id="isActive"
+              formControlName="isActive"
+              [ngClass]="{ disabled: isView }"
+            >
+              <option [ngValue]="true">Hiệu lực</option>
+              <option [ngValue]="false">Hết hiệu lực</option>
+            </select>
+
+          </lib-form-field>
+        </div>
+
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            label="Hạch toán"
+            [labelWidth]="'170px'"
+            for="isAccountingValue"
+            [control]="null"
+          >
+            <div class="d-flex justify-content-start mt-2">
+              <div>
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  formControlName="isAccountingValue"
+                  [ngClass]="{ disabled: isView }"
+                  id="isAccountingValue"
+                />
+                <label for="isAccountingValue">Hạch toán giá trị</label>
+              </div>
+
+              <div class="input-2">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  formControlName="isAccountingQuantity"
+                  [ngClass]="{ disabled: isView }"
+                  id="isAccountingQuantity"
+                />
+                <label for="isAccountingQuantity">Hạch toán số lượng</label>
+              </div>
+            </div>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <lib-form-field
+            label="Mô tả"
+            [labelWidth]="'170px'"
+            for="description"
+            [control]="formGroup.get('description')"
+          >
+            <textarea
+              id="description"
+              formControlName="description"
+              [ngClass]="{ disabled: isView }"
+              rows="3"
+            ></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>
+
+<div class="modal-footer p-2 gap-2 ">
+  @if (!isView) {
+    <lib-btn customType="save" (clicked)="onSubmit()"> Lưu</lib-btn>
+  }
+  <lib-btn customType="back" (clicked)="closeModal(false)"> Quay lại</lib-btn>
+</div>

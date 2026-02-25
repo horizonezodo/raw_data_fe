@@ -1,0 +1,21 @@
+<lib-bpm-tabs
+  [title]="pageTitle"
+  [bpmData]="interestDetail?.bpmData"
+  [businessTabs]="businessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="interestAdjustService.downloadFile.bind(interestAdjustService)"
+  [fieldNameMap]="interestManagerService.fieldNameMap"
+  [mode]="isViewOnly ? 'view' : 'approve'"
+  [showAudit]="true"
+  [bpmActionConfig]="bpmActionConfig"
+  (tabChange)="handleTabChange($event)"
+>
+  <ng-template #businessTab0>
+    <app-general-info
+      [formBasicInfo]="formBasicInfo"
+      [isView]="true"
+      [action]="'approve'"
+      [type]="'adjust'"
+    />
+  </ng-template>
+</lib-bpm-tabs>

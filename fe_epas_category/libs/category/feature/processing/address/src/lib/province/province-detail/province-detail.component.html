@@ -1,0 +1,137 @@
+<div class="service-form-container">
+  <div class="form-container">
+    <div class="mat-accordion-header">
+      <div
+        class="search-title"
+        style="padding: 16px; border-bottom: 1px solid #ccc"
+      >
+        <strong>{{ title }}</strong>
+      </div>
+
+      <div class="card-custom">
+        <!-- Giống như nội dung mở rộng -->
+        <form [formGroup]="form">
+          <div class="card custom-padding">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label class="col-12 col-sm-5 col-form-label-sm text-nowrap">
+                    Mã Tỉnh, Thành phố (*) :
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      formControlName="provinceCode"
+                      [ngClass]="{
+                        'is-invalid':
+                          form.get('provinceCode')?.invalid &&
+                          form.get('provinceCode')?.touched
+                      }"
+                    />
+                    <div
+                   
+                      class="text-danger"
+                      *ngIf="
+                        form.get('provinceCode')?.errors?.['required'] &&
+                        form.get('provinceCode')?.touched
+                      "
+                    >
+                    
+                      Mã Tỉnh, Thành phố là bắt buộc.
+                    </div>
+
+                    <div
+                *ngIf="
+      !form.get('provinceCode')?.errors?.['required'] &&
+      form.get('provinceCode')?.errors?.['isExist'] &&
+      form.get('provinceCode')?.touched
+    "
+                class="text-danger"
+              >
+                Mã Tỉnh, Thành phố đã tồn tại.
+              </div>
+                    
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label
+                    class="col-12 col-sm-5 col-form-label-sm text-nowrap text-end ps-2"
+                  >
+                    Mã thuế :
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      formControlName="taxCode"
+                      [ngClass]="{
+                        'is-invalid':
+                          form.get('taxCode')?.invalid &&
+                          form.get('taxCode')?.touched
+                      }"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+              <label
+                class="col-auto col-sm-custom-2-5 col-md-3 col-form-label-sm text-nowrap"
+                >Tên Tỉnh, Thành phố(*):</label
+              >
+              <div class="col-sm-6 custom-col-9-25">
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  formControlName="provinceName"
+                />
+                <div
+                  class="text-danger"
+                  *ngIf="
+                    form.get('provinceName')?.invalid &&
+                    form.get('provinceName')?.touched
+                  "
+                >
+                  Tên Tỉnh, Thành phố là bắt buộc.
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+              <label
+                class="col-12 col-sm-custom-2-5 col-md-3 col-form-label-sm text-nowrap"
+                >Mô tả:</label
+              >
+              <div class="col-sm-6 custom-col-9-25">
+                <textarea
+                  class="form-control form-control-sm"
+                  formControlName="description"
+                  rows="4"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <btn
+      *ngIf="!isView"
+      class="w-80px"
+      customType="save"
+      (onClick)="onSubmit()"
+    >
+      Lưu
+    </btn>
+    <btn class="w-100px" customType="back" (onClick)="closeModal(false)">
+      Quay lại
+    </btn>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div>
+  <lib-title-filter-date [title]="title" />
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="tableData"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [customHeightTable]="'task-overdue-table'"
+    (searchChanged)="onSearchChanged($event)"
+  />
+</div>

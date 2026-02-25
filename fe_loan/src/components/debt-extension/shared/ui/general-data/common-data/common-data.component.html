@@ -1,0 +1,169 @@
+<div class="boder-bottom">
+  <div class="row gx-0 panel-container">
+    <div class="col-md-9 left-panel">
+      <mat-expansion-panel [expanded]="true" hideToggle [disabled]="true">
+        <mat-expansion-panel-header>
+          @if (isResult) {
+            <mat-panel-title class="form-header">Thông tin giải ngân</mat-panel-title>
+          } @else {
+            <mat-panel-title class="form-header">Thông tin khởi tạo giải ngân</mat-panel-title>
+          }
+        </mat-expansion-panel-header>
+        <form [formGroup]="formBasicInfo" class="box-wrapper">
+          <div class="col-md-12">
+            <div class="row">
+              <!-- Input -->
+              <div class="col-md-4">
+                <lib-form-field
+                  [labelWidth]="'160px'"
+                  [label]="'Số hợp đồng tín dụng'"
+                  [control]="getControl('constractNumber')"
+                  required
+                  [errorMap]="{
+                    required: 'Số hợp đồng tín dụng là bắt buộc',
+                  }"
+                >
+                  <div class="d-flex gap-1">
+                    <input type="text" style="height: 32px" formControlName="constractNumber" />
+                    <lib-btn
+                      onKeyDown=""
+                      colorTextHex="#ffffff"
+                      bgColorHex="#17a2b8"
+                      size="sm"
+                      [disabled]="isFormDisabled"
+                      (click)="chooseTransaction()"
+                    >
+                      ...
+                    </lib-btn>
+                  </div>
+                </lib-form-field>
+              </div>
+              <div class="col-md-4">
+                <lib-form-field
+                  [labelWidth]="'160px'"
+                  [label]="'Ngày giao dịch'"
+                  labelRight
+                  [control]="getControl('transactionDate')"
+                  required
+                  [errorMap]="{
+                    required: 'Ngày giao dịch là bắt buộc',
+                  }"
+                >
+                  <input type="date" formControlName="transactionDate" />
+                </lib-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <lib-form-field
+                  [labelWidth]="'160px'"
+                  [label]="'Thông tin khách hàng'"
+                  [control]="getControl('customerInfo')"
+                  required
+                  [errorMap]="{
+                    required: 'Thông tin khách hàng là bắt buộc',
+                  }"
+                >
+                  <textarea id="customerInfo" formControlName="customerInfo" rows="5"></textarea>
+                </lib-form-field>
+              </div>
+            </div>
+          </div>
+        </form>
+      </mat-expansion-panel>
+    </div>
+    <div class="col-md-3 right-panel">
+      <mat-expansion-panel [expanded]="true" hideToggle [disabled]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="form-header">Thông tin kiểm soát</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <form [formGroup]="formBasicInfo" class="box-wrapper" style="flex: 1">
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field
+                [labelWidth]="'100px'"
+                [label]="'Chi nhánh'"
+                [control]="getControl('orgCode')"
+              >
+                <input type="text" formControlName="orgCode" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field
+                [labelWidth]="'100px'"
+                [label]="'Trạng thái'"
+                [control]="getControl('status')"
+              >
+                <input type="text" formControlName="status" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field
+                [labelWidth]="'100px'"
+                [label]="'Người nhập'"
+                [control]="getControl('applyUser')"
+              >
+                <input type="text" formControlName="applyUser" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field
+                [labelWidth]="'100px'"
+                [label]="'Ngày nhập'"
+                [control]="getControl('applyDate')"
+              >
+                <input type="text" formControlName="applyDate" />
+              </lib-form-field>
+            </div>
+          </div>
+        </form>
+      </mat-expansion-panel>
+    </div>
+  </div>
+  <div class="row gx-0 p-1 border-top">
+    <div class="col-md-9 bottom-panel">
+      <mat-expansion-panel [expanded]="true" hideToggle [disabled]="true">
+        <form [formGroup]="formBasicInfo" class="box-wrapper">
+          <div class="col-md-12">
+            <div class="row gx-0">
+              <div class="col-md-4" style="padding: 0 12px">
+                <lib-form-field
+                  [labelWidth]="'154px'"
+                  [label]="'Người giao dịch'"
+                  [control]="getControl('transactionUser')"
+                  required
+                  [errorMap]="{
+                    required: 'Người giao dịch là bắt buộc',
+                  }"
+                >
+                  <div class="d-flex gap-1 align-items-stretch">
+                    <input type="text" style="height: 32px" formControlName="transactionUser" />
+                    <lib-btn
+                      onKeyDown=""
+                      colorTextHex="#ffffff"
+                      bgColorHex="#17a2b8"
+                      size="sm"
+                      (click)="chooseUser()"
+                    >
+                      ...
+                    </lib-btn>
+                  </div>
+                </lib-form-field>
+              </div>
+              <div class="col-md-8 d-flex align-items-center gap-4 ps-2">
+                <span>{{ userData }}</span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </mat-expansion-panel>
+    </div>
+  </div>
+</div>

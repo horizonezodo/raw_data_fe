@@ -1,0 +1,23 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subtitle">
+    <div title-button>
+      <lib-btn class="w-100px" customType="add" (clicked)="openModal()">
+        Thêm mới
+      </lib-btn>
+    </div>
+  </lib-title-flex>
+</div>
+<div class="body-content p-2">
+  <lib-tb-fe
+    [dataTable]="dataTable"
+    [columns]="columns"
+    [tbConfig]="tbConfig"
+    [isLoading]="isLoading"
+    (downloadExcel)="downloadExcel($event)"
+    (rowDoubleClick)="onRowDoubleClick($event)"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    [length]="totalItems"
+    [actions]="actions"
+  />
+</div>

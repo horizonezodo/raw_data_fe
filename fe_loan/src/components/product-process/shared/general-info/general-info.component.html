@@ -1,0 +1,20 @@
+<mat-accordion [multi]="expandAll">
+  <mat-expansion-panel class="mt-2" [expanded]="true" hideToggle>
+    <mat-expansion-panel-header>Thông tin chung</mat-expansion-panel-header>
+    <app-common-data
+      [formBasicInfo]="formBasicInfo"
+      [isAuditMode]="auditMode"
+      [isView]="isView"
+    ></app-common-data>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="mt-2" [expanded]="expandAll" hideToggle>
+    <mat-expansion-panel-header>Thông tin chi tiết</mat-expansion-panel-header>
+    <app-product-detail-info
+      [formBasicInfo]="formBasicInfo"
+      [isView]="isView"
+      [initialDetails]="initialDetails"
+      [auditMode]="auditMode"
+      (detailsChange)="detailsChange.emit($event)"
+    ></app-product-detail-info>
+  </mat-expansion-panel>
+</mat-accordion>

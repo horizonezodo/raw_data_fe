@@ -1,0 +1,97 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subTitle" />
+</div>
+
+<form class="p-2 pb-0" [formGroup]="form">
+  <mat-accordion>
+    <mat-expansion-panel [expanded]="false">
+      <mat-expansion-panel-header>Tìm kiếm nâng cao</mat-expansion-panel-header>
+      <div class="mt-1">
+        <div class="row mb-1">
+          <div class="col-md-4">
+            <lib-form-field label="Id quy trình" [labelWidth]="'128px'">
+              <input formControlName="id" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Mã phương án" [labelWidth]="'128px'">
+              <input formControlName="businessKey" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Trạng thái" [labelWidth]="'128px'" labelRight>
+              <select formControlName="state">
+                <option value="">-- Chọn trạng thái --</option>
+                <option *ngFor="let state of states" [value]="state.code">
+                  {{ state.name }}
+                </option>
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row mb-1">
+          <div class="col-md-4">
+            <lib-form-field label="Từ ngày tạo" [labelWidth]="'128px'">
+              <input type="date" formControlName="startTimeFrom" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Đến ngày tạo" [labelWidth]="'128px'">
+              <input type="date" formControlName="startTimeTo" />
+            </lib-form-field>
+          </div>
+
+        </div>
+        <div class="row mb-1">
+          <div class="col-md-4">
+            <lib-form-field label="Từ ngày cập nhật" [labelWidth]="'128px'">
+              <input type="date" formControlName="endTimeFrom" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Đến ngày cập nhật" [labelWidth]="'128px'">
+              <input type="date" formControlName="endTimeTo" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="search-action">
+          <lib-btn
+            colorTextHex="#ffffff"
+            icon="search"
+            bgColorHex="#007bff"
+            (click)="onSearchAdvance()"
+            (keydown.enter)="onSearchAdvance()"
+            (keydown.space)="onSearchAdvance()"
+          >
+            Tìm kiếm
+          </lib-btn>
+          <lib-btn
+            colorTextHex="#ffffff"
+            icon="autorenew"
+            bgColorHex="#dc3545"
+            (click)="onRefresh()"
+            (keydown.enter)="onRefresh()"
+            (keydown.space)="onRefresh()"
+          >
+            Làm mới
+          </lib-btn>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</form>
+
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="historicProcessIns"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    (searchChanged)="onSearchChanged($event)"
+    (rowDoubleClick)="openModal($event)"
+  />
+</div>

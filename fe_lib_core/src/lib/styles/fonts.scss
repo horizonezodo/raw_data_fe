@@ -1,0 +1,40 @@
+@charset "utf-8";
+
+/* AVERTA */
+@font-face {
+  font-family: Roboto;
+  src: url("../fonts/averta/Intelligent Design - AvertaStdCY-Regular_3.otf");
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: Semibold;
+  src: url("../fonts/averta/Intelligent Design - AvertaStdCY-Semibold_1.otf");
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: Roboto-bold;
+  src: url("../fonts/averta/Intelligent Design - AvertaStdCY-Bold_1.otf");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: Extrabold;
+  src: url("../fonts/averta/Intelligent Design - AvertaStdCY-Extrabold_1.otf");
+  font-weight: normal;
+}
+/* AVERTA */
+@font-face {
+  font-family: RobotoItalic;
+  src: url("../fonts/averta/Intelligent Design - AvertaStdCY-RegularItalic_1.otf");
+  font-weight: normal;
+}
+
+/* fallback */
+@font-face {
+  font-family: "Material Icons";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/material-icon.woff2") format("woff2");
+}

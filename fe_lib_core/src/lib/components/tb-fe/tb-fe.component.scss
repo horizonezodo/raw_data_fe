@@ -1,0 +1,401 @@
+.tbbe-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .tbbe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin-bottom: 4px;
+    .container-form-search {
+      position: relative;
+      width: 100%;
+
+      .input-form-search {
+        width: 100%;
+        padding-right: 36px;
+        height: 36px;
+        border: 1px solid #ccc;
+        border-radius: 0.425rem;
+        box-sizing: border-box;
+        font-size: 13px;
+        padding-left: 10px;
+        transition: border-color 0.3s ease;
+
+        &:focus {
+          outline: none;
+          border-color: #3f51b5;
+        }
+      }
+
+      .icon-search {
+        position: absolute;
+        right: 10px;
+        top: 52%;
+        transform: translateY(-50%);
+        color: #083594;
+        cursor: pointer;
+        font-size: 25px;
+        z-index: 1;
+      }
+    }
+
+    .input-group-text {
+      background-color: white;
+    }
+
+    .right-header {
+      position: relative;
+
+      .button-group {
+        display: flex;
+        gap: 5px;
+
+        .btn-download-excel {
+          color: #083594;
+        }
+
+        .btn-view-column {
+          color: #083594;
+        }
+
+        .btn-download-excel,
+        .btn-view-column {
+          cursor: pointer;
+          margin-right: 0;
+
+          &:hover {
+            opacity: 0.8;
+          }
+        }
+      }
+
+      .menu-select-column {
+        position: absolute;
+        right: 10px;
+        top: 40px;
+        width: 300px;
+      }
+    }
+  }
+
+  .tbbe-body {
+    overflow-y: auto;
+    position: relative;
+    flex: 1;
+    min-height: 0;
+
+    // Khi có customHeightTable (qua ngStyle), height sẽ override flex: 1
+    &[style*="height"] {
+      flex: none;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    .mat-mdc-header-row {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: whitesmoke;
+      height: 35px !important;
+      // Đảm bảo header row không bị ảnh hưởng bởi scrollbar
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .mat-mdc-header-cell {
+      background-color: whitesmoke;
+    }
+
+    .action-group {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+
+      .btn-action {
+        border: none;
+        background-color: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+
+        &:hover {
+          opacity: 0.8;
+          transition: all 0.1s ease-in-out;
+          background-color: #ecedfb;
+          border-radius: 50%;
+        }
+      }
+
+      .action-icon {
+        width: 20px !important;
+        height: 20px !important;
+        font-size: 20px !important;
+        margin: 0 !important;
+      }
+
+      .action-add {
+        color: #3f51b5;
+      }
+
+      .action-view {
+        color: #3f51b5;
+      }
+
+      .action-edit {
+        color: #3f51b5;
+      }
+
+      .action-delete {
+        color: #f44336;
+      }
+
+      .action-custom {
+        color: var(--custom-color, #000);
+      }
+    }
+
+    .mat-mdc-row {
+      height: 35px;
+      outline: 2px solid transparent;
+      outline-offset: -2px;
+      transition: outline 0.2s ease;
+
+      &:nth-child(odd) {
+        background-color: white;
+      }
+      &:nth-child(even) {
+        background-color: whitesmoke;
+      }
+      &:hover {
+        outline: 2px solid rgba(106, 162, 246, 0.82);
+      }
+    }
+  }
+
+  .tbbe-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    width: 100%;
+    overflow: hidden;
+
+    .pagination-container {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 8px 0 8px;
+      font-size: small;
+
+      .pagination-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .pagination-select {
+          height: 32px;
+          padding: 2px 8px;
+          font-size: 13px;
+          width: 60px;
+        }
+
+        .pagination-btn {
+          height: 32px;
+          padding: 0 12px;
+          min-width: 36px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #212529;
+          border: 1px solid #dddddd !important;
+          background-color: #fff;
+          border-radius: 6px;
+
+          &:hover {
+            background-color: #fdfdfd;
+          }
+        }
+
+        .pagination-icon-btn {
+          width: 32px;
+          height: 32px;
+          min-width: 32px;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep #mat-select-0 .mat-mdc-select-trigger {
+  height: 0 !important;
+}
+
+::ng-deep a {
+  text-decoration: none;
+  color: #000000de;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.btn-download-excel {
+  position: relative;
+  top: 0.45rem;
+  left: 0.7rem;
+  color: #085394;
+  margin: 4px 0 0 0;
+  width: 25px !important;
+  height: 30px !important;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.btn-view-column {
+  position: relative;
+  margin: 4px 0 0 8px;
+  top: 0.5rem;
+  right: -2px;
+  cursor: pointer;
+  color: #085394;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.btn-download-excel mat-icon {
+  font-size: 23px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.btn-view-column mat-icon {
+  font-size: 23px !important;
+}
+
+.default-height {
+  max-height: calc(100vh - 130px);
+}
+
+.no-data {
+  position: relative;
+  top: 10px;
+}
+
+.status-overdue {
+  background-color: #dc3545;
+  color: white;
+}
+
+.status-warning {
+  background-color: #ffc107;
+  color: black;
+}
+
+.status-ok {
+  background-color: #1e7e34;
+  color: #ffffff;
+}
+
+.long-text-header {
+  display: block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: normal;
+  line-height: 1.4em;
+  max-height: 2.8em;
+  text-align: left;
+}
+
+.long-text-header-number ::ng-deep.mat-sort-header-content {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.long-text-header-number {
+  text-align: right;
+}
+
+.multiline-ellipsis {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.4em;
+  max-height: 2.8em;
+}
+
+.cell-link {
+  color: #085394;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  width: 100%;
+  display: block;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #085394;
+    outline-offset: 2px;
+  }
+}
+
+.clamped-td {
+  max-width: 300px;
+  overflow: hidden;
+}
+
+.last-selected-row {
+  background-color: #cce5ff !important; /* xanh nhạt đậm hơn */
+}
+
+.row-active-hover:hover {
+  background-color: #f0f8ff;
+  cursor: pointer;
+}
+
+.btn-ellipsis {
+  white-space: nowrap;
+  width: 30%;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+}

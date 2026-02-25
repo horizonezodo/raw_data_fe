@@ -1,0 +1,113 @@
+<form [formGroup]="formSecurity" class="d-flex flex-column gap-2 pb-2">
+  <mat-accordion>
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>Mật khẩu kiểu phức tạp</mat-expansion-panel-header>
+      <div class="mt-2">
+        <div class="row mb-4">
+          <div class="d-flex">
+            <input type="checkbox" formControlName="requireLowerCase" />
+            <label for="requireLowerCase">Yêu cầu phải có chữ thường</label>
+          </div>
+        </div>
+        <div class="row mb-4">
+          <div class="d-flex">
+            <input type="checkbox" formControlName="requireUpperCase" />
+            <label for="requireUpperCase">Yêu cầu phải có chữ hoa</label>
+          </div>
+        </div>
+        <div class="row mb-4">
+          <div class="d-flex">
+            <input type="checkbox" formControlName="requireDigit" />
+            <label for="requireDigit">Yêu cầu phải có số</label>
+          </div>
+        </div>
+        <div class="row mb-4">
+          <div class="d-flex">
+            <input type="checkbox" formControlName="requireSpecialChar" />
+            <label for="requireSpecialChar">Yêu cầu phải có ký tự đặc biệt</label>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field
+              label="Độ dài tối thiểu"
+              [control]="getControl('minLength')"
+              [labelWidth]="'220px'"
+            >
+              <input type="number" formControlName="minLength" min="1" />
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field
+              label="Số ngày hết hạn mật khẩu"
+              [control]="getControl('passwordExpireDays')"
+              [labelWidth]="'220px'"
+            >
+              <input type="number" formControlName="passwordExpireDays" min="0" />
+            </lib-form-field>
+          </div>
+        </div>
+        <!-- <div class="row mb-2">
+          <label class="col-md-3 col-form-label-sm"
+            >Các giá trị không được phép đặt</label
+          >
+          <div class="col-md-9">
+            <input
+
+              type="text"
+              formControlName="passwordBlacklist"
+            />
+          </div>
+        </div> -->
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <mat-accordion>
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>Khóa người dùng</mat-expansion-panel-header>
+      <div class="mt-2">
+        <div class="row mb-4">
+          <div class="d-flex">
+            <input type="checkbox" formControlName="lockOnFailure" />
+            <label for="lockOnFailure">Bật chức năng khóa tài khoản</label>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="d-flex">
+            <input
+              type="checkbox"
+              [(ngModel)]="singleDeviceMode"
+              [ngModelOptions]="{ standalone: true }"
+            />
+            <label for="singleDeviceMode">Bật chế độ đăng nhập một thiết bị</label>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field
+              label="Số lần đăng nhập thất bại tối đa"
+              [control]="getControl('maxFailedAttempts')"
+              [labelWidth]="'220px'"
+            >
+              <input type="number" formControlName="maxFailedAttempts" min="0" />
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field
+              label="Phiên làm việc của User (giây)"
+              [control]="getControl('sessionTimeoutSeconds')"
+              [labelWidth]="'220px'"
+            >
+              <input type="number" formControlName="sessionTimeoutSeconds" min="0" />
+            </lib-form-field>
+          </div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</form>

@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "angular.ng-template",
+    "editorconfig.editorconfig",
+    "dsznajder.es7-react-js-snippets",
+    "aaron-bond.better-comments",
+    "YoavBls.pretty-ts-errors"
+  ],
+  "unwantedRecommendations": []
+}

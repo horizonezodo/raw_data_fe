@@ -1,0 +1,30 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <hr class="divider" />
+
+  <div class="modal-body p-2">
+    <div class="card p-2">
+      <div class="modal-header p-0">
+        {{ 'Thông tin thay đổi' }}
+      </div>
+      <lib-tb-be
+        [dataTable]="dataTable"
+        [tbConfig]="tbConfig"
+        [columns]="columns"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        [pageIndex]="currentPage"
+        [pageSize]="pageSize"
+
+        (searchChanged)="onSearchChanged($event)"
+      />
+    </div>
+  </div>
+  <div class="modal-footer">
+    <lib-btn class="w-140px" customType="back" color="warning" (click)="closeModal()" [tabIndex]="0" (keydown.enter)="closeModal()" (keydown.space)="closeModal()">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

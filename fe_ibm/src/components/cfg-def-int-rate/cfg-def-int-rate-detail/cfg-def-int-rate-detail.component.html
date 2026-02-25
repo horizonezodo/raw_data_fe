@@ -1,0 +1,182 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+    <form [formGroup]="formData" [ngClass]="{ disabled: action === 'view' }">
+      <div class="card p-2 m-2">
+        <div class="fw-bold mb-2">Thông tin chung</div>
+        <div class="row mb-2">
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field
+              label="Mã lãi suất"
+              for="interestRateCode"
+              [control]="getControl('interestRateCode')"
+              required
+              [labelWidth]="'110px'"
+            >
+              <input
+                type="text"
+                id="interestRateCode"
+                formControlName="interestRateCode"
+                [readOnly]="action === 'edit' || action === 'view'"
+              />
+              <div *ngIf="getControl('interestRateCode')?.errors?.['exist']" class="text-danger">
+                Mã lãi suất đã tồn tại.
+              </div>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4">
+            <lib-form-field
+              label="Chi nhánh"
+              for="orgCode"
+              [control]="getControl('orgCode')"
+              required
+              [labelWidth]="'110px'"
+            >
+              <select id="orgCode" formControlName="orgCode">
+                @for (org of organizations; track org.orgCode) {
+                  <option [value]="org.orgCode">
+                    {{ org.orgName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 d-flex align-items-center">
+            <mat-checkbox formControlName="isAllOrg">
+              Áp dụng tất cả chi nhánh
+            </mat-checkbox>
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-md-12 d-flex flex-column">
+            <lib-form-field
+              label="Tên lãi suất"
+              for="interestRateName"
+              [control]="getControl('interestRateName')"
+              required
+              [labelWidth]="'110px'"
+            >
+              <input type="text" id="interestRateName" formControlName="interestRateName" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field
+              label="Loại lãi suất"
+              for="interestRateType"
+              [control]="getControl('interestRateType')"
+              required
+              [labelWidth]="'110px'"
+            >
+              <select id="interestRateType" formControlName="interestRateType">
+                @for (item of interestRateTypes; track item.commonCode) {
+                  <option [value]="item.commonCode">
+                    {{ item.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field
+              label="Loại tiền tệ"
+              for="currencyCode"
+              [control]="getControl('currencyCode')"
+              required
+              [labelWidth]="'110px'"
+            >
+              <select id="currencyCode" formControlName="currencyCode">
+                @for (item of currencyTypes; track item.currencyCode) {
+                  <option [value]="item.currencyCode">
+                    {{ item.currencyCode }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field
+              label="Trạng thái"
+              for="isActive"
+              [control]="getControl('isActive')"
+              required
+              [labelWidth]="'110px'"
+            >
+              <select id="isActive" formControlName="isActive">
+                @for (item of statusOptions; track item.value) {
+                  <option [value]="item.value">
+                    {{ item.label }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-md-12 d-flex flex-column">
+            <lib-form-field
+              label="Mô tả"
+              for="description"
+              [control]="getControl('description')"
+              [labelWidth]="'110px'"
+            >
+              <textarea id="description" formControlName="description" rows="3"></textarea>
+            </lib-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-2 m-2">
+        <div class="fw-bold mb-2">Lịch sử lãi suất</div>
+        @if (isEdit) {
+          <app-cfg-def-int-rate-history-table
+            *ngIf="isHistoryReady"
+            [data]="detailData"
+            [action]="action"
+            (dataChange)="handleHistoryChange($event)"
+          />
+        } @else {
+        <div class="body-content p-2">
+    <lib-tb-fe
+      #table
+      [tbConfig]="tbConfig"
+      [dataTable]="historyData"
+      [columns]="columns"
+      [isLoading]="false"
+    ></lib-tb-fe>
+  </div>
+        }
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-footer mt-2">
+    @if (isEdit) {
+      <lib-btn
+        colorTextHex="#ffffff"
+        icon="save"
+        bgColorHex="#17a2b8"
+        size="sm"
+        (clicked)="onSubmit()"
+      >Lưu
+      </lib-btn>
+    }
+    <lib-btn
+      icon="arrow_back"
+      colorTextHex="#000000"
+      bgColorHex="#ffc107"
+      size="sm"
+      (clicked)="closeModal(false)"
+    >
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

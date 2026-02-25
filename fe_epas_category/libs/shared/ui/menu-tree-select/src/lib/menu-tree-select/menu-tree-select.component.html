@@ -1,0 +1,27 @@
+<div class="mts-container">
+  <ul class="m-0 p-0">
+    <li *ngFor="let parent of treeData">
+      <mat-checkbox
+        [checked]="checkedMap[parent.parentCode]"
+        [indeterminate]="isParentIndeterminate(parent)"
+        (change)="onParentCheck(parent, $event)"
+        color="primary"
+      >
+        <b>{{ parent.parentName }}</b>
+      </mat-checkbox>
+      <ul>
+        <li *ngFor="let child of parent.children">
+          <mat-checkbox
+            [checked]="
+              checkedMap[getUniqueId(parent.parentCode, child.childCode)]
+            "
+            (change)="onChildCheck(parent, child, $event)"
+            color="primary"
+          >
+            {{ child.childName }}
+          </mat-checkbox>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>

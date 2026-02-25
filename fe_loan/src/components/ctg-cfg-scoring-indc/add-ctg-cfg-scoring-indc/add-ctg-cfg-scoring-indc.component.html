@@ -1,0 +1,52 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <mat-accordion>
+      <mat-expansion-panel [expanded]="true" class="card m-2">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Thông tin chỉ tiêu</mat-panel-title>
+        </mat-expansion-panel-header>
+        <lib-ctg-cfg-scoring-indc-inf
+          [form]="formData"
+          [action]="action"
+        ></lib-ctg-cfg-scoring-indc-inf>
+      </mat-expansion-panel>
+      <mat-expansion-panel class="card m-2">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Danh sách câu trả lời</mat-panel-title>
+        </mat-expansion-panel-header>
+        <lib-ctg-cfg-scoring-indc-result-inf
+          [CtgCfgScoringIndcResultForm]="CtgCfgScoringIndcResultForm"
+          [action]="action"
+          [data]="incomingData.data"
+          (tableDataChange)="handleTableChange($event)"
+        >
+        </lib-ctg-cfg-scoring-indc-result-inf>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <div class="modal-footer mt-2">
+    <div *ngIf="action === 'add' || action === 'edit'">
+      <lib-btn
+        colorTextHex="#ffffff"
+        icon="save"
+        bgColorHex="#17a2b8"
+        size="sm"
+        (clicked)="submit()"
+      >
+        Lưu
+      </lib-btn>
+    </div>
+    <lib-btn
+      icon="arrow_back"
+      colorTextHex="#000000"
+      bgColorHex="#ffc107"
+      size="sm"
+      (clicked)="closeModal()"
+    >
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

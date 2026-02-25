@@ -1,0 +1,79 @@
+
+
+<div mat-dialog-title class=""><span class="text-tile">Cắt Logo</span></div>
+<div class="form-content">
+    <div class="card tab-content">
+        <div class="card-body p-3">
+            <div class="grid-row">
+                <div [style.display]="showCropper ? null : 'none'" class="cropper-wrapper">
+                    <lib-image-cropper
+                            [imageChangedEvent]="imageChangedEvent"
+                            [imageURL]="imageURL"
+                            [hidden]="hidden"
+                            [disabled]="disabled"
+                            [alignImage]="alignImage"
+                            [roundCropper]="roundCropper"
+                            [backgroundColor]="backgroundColor"
+                            imageAltText="Alternative image text"
+                            [allowMoveImage]="allowMoveImage"
+                            [canvasRotation]="canvasRotation"
+                            [aspectRatio]="aspectRatio"
+                            [containWithinAspectRatio]="containWithinAspectRatio"
+                            [maintainAspectRatio]="maintainAspectRatio"
+                            [cropperStaticWidth]="cropperStaticWidth"
+                            [cropperStaticHeight]="cropperStaticHeight"
+                            [cropperMinWidth]="cropperMinWidth"
+                            [cropperMinHeight]="cropperMinHeight"
+                            [cropperMaxWidth]="cropperMaxWidth"
+                            [cropperMaxHeight]="cropperMaxHeight"
+                            [resetCropOnAspectRatioChange]="resetCropOnAspectRatioChange"
+                            [resizeToWidth]="400"
+                            [resizeToHeight]="96"
+                            [(cropper)]="cropper"
+                            [(transform)]="transform"
+                            [onlyScaleDown]="true"
+                            output="blob"
+                            format="png"
+                            (imageCropped)="imageCropped($event)"
+                            (imageLoaded)="imageLoaded($event)"
+                            (cropperReady)="cropperReady($event)"
+                            (loadImageFailed)="loadImageFailed()"
+                            (transformChange)="transformChange($event)"
+                    ></lib-image-cropper>
+                    <div *ngIf="loading" class="loader">Loading...</div>
+                </div>
+            </div>
+            <div class="zoom-container">
+                <button (click)="zoomOut()">&#8722;</button>
+                <input
+                        type="range"
+                        min="0.5"
+                        max="3"
+                        step="0.5"
+                        [(ngModel)]="scale"
+                        (input)="updateZoom()"
+                />
+                <button (click)="zoomIn()">&#43;</button>
+            </div>
+            <div>
+                <p class="zoom-info">Kích thước yêu cầu: Tối thiểu 400x96px</p>
+            </div>
+
+
+        </div>
+    </div>
+
+
+</div>
+<div class="form-footer">
+    <btn class="w-80px" icon="save" color="primary" (onClick)="saveCroppedImage()">
+        Lưu
+    </btn>
+    <btn class="w-80px" icon="cancel" color="secondary" (onClick)="closeModal()">
+        Đóng
+    </btn>
+</div>
+
+
+
+

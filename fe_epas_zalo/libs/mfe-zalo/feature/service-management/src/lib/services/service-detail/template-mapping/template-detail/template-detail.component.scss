@@ -1,0 +1,51 @@
+.form-container{
+  overflow-y: auto;
+
+  .form-header{
+    .form-title{
+      font-size: 18px;
+      font-weight: 600;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 10px 12px;
+    }
+  }
+
+  .form-body{
+    .card{
+      background: #f8f8f8;
+      margin: 12px;
+
+      .card-header {
+        height: 45.8px;
+        display: flex;
+        align-items: center;
+
+        .card-title {
+          margin: auto 0;
+          font-size: 13px;
+          font-weight: bold;
+          color: #1200b8;
+        }
+      }
+      .max-control{
+        max-width: 400px;
+      }
+
+      .col-form-label-sm {
+        width: 140px !important;
+        font-weight: 600;
+      }
+    }
+
+    .btn-preview{
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  .form-footer{
+    border-top:1px solid #e0e0e0;
+  }
+}
+

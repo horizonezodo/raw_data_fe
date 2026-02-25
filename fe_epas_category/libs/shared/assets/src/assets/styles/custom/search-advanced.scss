@@ -1,0 +1,71 @@
+.small-input .mat-mdc-form-field-infix {
+  height: 35px ;
+  padding-top: 6px ;
+  min-height: 35px;
+  font-size: 14px;
+  bottom: 10px;
+}
+
+.custom-label {
+  width: fit-content;
+  display: inline-block;
+  vertical-align: middle;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.grid-col:last-child .form-field {
+  margin-bottom: 0;
+}
+
+.grid-col .form-field {
+  margin-bottom: 0;
+}
+
+.search-title {
+  display: flex;
+
+}
+
+.search-title .mat-icon {
+  font-size: 2rem !important;
+  margin-bottom: 0;
+  height: 2rem !important;
+  color: #3f51b5 !important;
+}
+
+.small-input.mat-mdc-form-field-has-icon-suffix .mat-mdc-text-field-wrapper {
+  height: 36px ;
+}
+
+.small-input .mat-mdc-icon-button svg {
+  position: absolute;
+  bottom: 17px;
+  right: 5px;
+}
+
+
+.search-action {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mat-expansion-panel-header-title {
+  color: #3f51b5 !important;
+  font-size: 15px !important;
+}
+
+.mat-accordion-header {
+  margin-bottom: 10px;
+}
+
+.medium-input .mat-mdc-form-field-infix {
+  height: 40px ;
+  padding-top: 0 ;
+  min-height: 40px;
+  font-size: 14px;
+  bottom: 2px;
+}
+
+

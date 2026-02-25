@@ -1,0 +1,153 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle">
+  @if (!isResult) {
+    <div title-button class="d-flex gap-1">
+      <div class="header-content">
+        <lib-btn customType="add" (clicked)="openModal()"> Thêm mới </lib-btn>
+      </div>
+      <div class="header-content">
+        <lib-btn customType="delete" (clicked)="delete()"> Xóa </lib-btn>
+      </div>
+    </div>
+  }
+</lib-title-flex>
+
+<div class="list-container pb-3" style="max-height: 500px; overflow-y: auto">
+  <ng-container *ngFor="let group of mockData">
+    <mat-expansion-panel
+      [expanded]="group.isExpanded"
+      (opened)="group.isExpanded = true"
+      (closed)="group.isExpanded = false"
+      class="mt-2"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title style="flex: 0 0 45%">
+          <div>
+            Mã phương án: {{ group.projectCode }} - {{ group.projectName }} - {{ group.area }}
+          </div>
+        </mat-panel-title>
+        <mat-panel-description class="d-flex align-items-center justify-content-end gap-3">
+          <span>Tổng lãi phải thu:</span>
+          <input
+            type="text"
+            class="form-control form-control-sm text-end input-like-td"
+            style="width: 120px"
+            [(ngModel)]="group.totalLaiPhaiThu"
+            libNumberFormatDirective
+            (click)="$event.stopPropagation()"
+            [disabled]="isApprove"
+          />
+          <span>Tổng gốc phải thu:</span>
+          <input
+            type="text"
+            class="form-control form-control-sm text-end input-like-td"
+            style="width: 120px"
+            [(ngModel)]="group.totalGocPhaiThu"
+            libNumberFormatDirective
+            (click)="$event.stopPropagation()"
+            [disabled]="isApprove"
+          />
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table table-hover mb-0 table-custom">
+          <thead style="background-color: #f8f9fa">
+            <tr>
+              @if (!isResult) {
+                <th class="text-center align-middle" style="width: 40px">
+                  <input type="checkbox" />
+                </th>
+              }
+              <th class="text-center align-middle" style="width: 50px">TT</th>
+
+              <th class="text-start align-middle">Số HĐTD</th>
+              <th class="text-start align-middle">Tên KH</th>
+              <th class="text-start align-middle">Số CCCD</th>
+
+              <th class="text-start align-middle">Dư nợ</th>
+              <th class="text-end align-middle">Lãi suất</th>
+              <th class="text-end align-middle">Lãi phải thu<br />lũy kế</th>
+
+              <th class="text-center align-middle">Từ ngày</th>
+              <th class="text-center align-middle">Đến ngày</th>
+
+              <th class="text-center align-middle" style="width: 150px">Lãi thừa/thiếu kỳ trước</th>
+              <th class="text-center align-middle" style="width: 150px">Số lãi phải thu</th>
+              <th class="text-center align-middle" style="width: 150px">Số gốc phải thu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let item of group.items; let i = index"
+              [class.row-odd]="i % 2 === 0"
+              [class.row-even]="i % 2 === 1"
+            >
+              @if (!isResult) {
+                <td class="text-center align-middle">
+                  <input type="checkbox" [(ngModel)]="item.checked" />
+                </td>
+              }
+              <td class="text-center align-middle">{{ i + 1 }}</td>
+              <td class="text-start align-middle">{{ item.hdtd }}</td>
+              <td class="text-start align-middle">{{ item.customerName }}</td>
+              <td class="text-start align-middle">{{ item.cccd }}</td>
+              <td class="text-start align-middle">
+                {{ item.duno }}
+              </td>
+              <td class="text-end align-middle">{{ item.laiSuat }}</td>
+              <td class="text-end align-middle">{{ item.laiPhaiThuLuyKe }}</td>
+              <td class="text-start align-middle">
+                <input
+                  type="date"
+                  class="form-control form-control-sm text-start"
+                  [(ngModel)]="item.tuNgay"
+                />
+              </td>
+
+              <td class="text-start align-middle">
+                <input
+                  type="date"
+                  class="form-control form-control-sm text-start"
+                  [(ngModel)]="item.denNgay"
+                />
+              </td>
+
+              <td class="text-end align-middle">
+                <input
+                  type="text"
+                  class="form-control form-control-sm text-end input-like-td"
+                  [(ngModel)]="item.soLaiThuaThieu"
+                  libNumberFormatDirective
+                  [disabled]="isApprove"
+                />
+              </td>
+
+              <td class="text-end align-middle">
+                <input
+                  type="text"
+                  class="form-control form-control-sm text-end input-like-td"
+                  [(ngModel)]="item.soLaiPhaiThu"
+                  libNumberFormatDirective
+                  (ngModelChange)="updateGroupTotals(group)"
+                  [disabled]="isApprove"
+                />
+              </td>
+
+              <td class="text-end align-middle">
+                <input
+                  type="text"
+                  class="form-control form-control-sm text-end input-like-td"
+                  [(ngModel)]="item.soGocPhaiThu"
+                  libNumberFormatDirective
+                  (ngModelChange)="updateGroupTotals(group)"
+                  [disabled]="isApprove"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-expansion-panel>
+  </ng-container>
+</div>

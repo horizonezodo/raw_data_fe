@@ -1,0 +1,59 @@
+<div class="form-container">
+  <div class="form-header">
+    <div class="form-title">
+      {{ title }}
+    </div>
+  </div>
+  <div class="form-body">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Thông tin đơn vị</div>
+      </div>
+      <div class="card-body">
+        <div class="row mb-3">
+          <label class="col-md-3 col-form-label-sm">Tên đơn vị:</label>
+          <div class="col-md-9">
+            <select class="form-select form-select-sm" [(ngModel)]="maDviSelected" (change)="onSelectDvi()">
+              <option *ngFor="let dvi of listDvi" [value]="dvi.maDvi">{{ dvi.tenDvi }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="col-md-3 col-form-label-sm">ZOA ID:</label>
+          <div class="col-md-9">
+            <select class="form-select form-select-sm" [(ngModel)]="zoaIdSelected" (change)="onSelectZoa()">
+              <option *ngFor="let zoa of listZoaId" [value]="zoa">{{ zoa }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="col-md-3 col-form-label-sm">Tên mẫu:</label>
+          <div class="col-md-9">
+            <select class="form-select form-select-sm" [(ngModel)]="mauBieuIdSelected" (change)="onSelectMau()">
+              <option *ngFor="let mau of listMauBieu" [value]="mau.maMau">{{ mau.tenMau }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mt-6 mb-3">
+          <div class="btn-preview">
+            <btn class="w-180px" icon="preview" color="primary" (onClick)="openLinkPreview()" [disabled]="!linkPreviewMau">
+              Xem trước mẫu
+            </btn>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-footer d-flex justify-content-end p-3 gap-3">
+    <btn class="w-80px" icon="save" color="success" (onClick)="onSave()"
+      [disabled]="!maDviSelected || !zoaIdSelected || !mauBieuIdSelected">
+      Lưu
+    </btn>
+    <btn class="w-80px" icon="cancel" color="secondary" (onClick)="onClose()">
+      Đóng
+    </btn>
+  </div>
+</div>

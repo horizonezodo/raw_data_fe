@@ -1,0 +1,49 @@
+<form [formGroup]="formGroup">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-12">
+        <lib-form-field
+          label="Client type"
+          [control]="getControl('protocol')"
+          [labelWidth]="'120px'"
+        >
+          <input type="text" id="protocol" formControlName="protocol" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-12">
+        <lib-form-field
+          label="Client ID"
+          [control]="getControl('clientId')"
+          [labelWidth]="'120px'"
+          required
+        >
+          <input type="text" id="clientId" formControlName="clientId" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-12">
+        <lib-form-field
+          label="Name"
+          [control]="getControl('name')"
+          [labelWidth]="'120px'"
+        >
+          <input type="text" id="name" formControlName="name" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-12">
+        <lib-form-field
+          label="Description"
+          [control]="getControl('description')"
+          [labelWidth]="'120px'"
+        >
+          <input type="text" id="description" formControlName="description" />
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

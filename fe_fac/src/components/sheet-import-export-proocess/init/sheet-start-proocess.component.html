@@ -1,0 +1,14 @@
+<div class="h-100">
+  <app-sheet-process-layout
+    [title]="title"
+    [subtitle]="subtitle"
+    [(taskProcessFiles)]="taskProcessFiles"
+    mode="INIT"
+    [customTabs]="customTabs"
+    [selectedTabId]="selectedTab"
+    (tabChange)="handleTabChange($event)"
+    [bpmActionConfig]="bpmActionConfig"
+  >
+  </app-sheet-process-layout>
+
+</div>

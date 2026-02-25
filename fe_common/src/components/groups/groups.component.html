@@ -1,0 +1,10 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subTitle">
+    <lib-btn title-button customType="add" (clicked)="onAdd()"> Thêm mới </lib-btn>
+  </lib-title-flex>
+</div>
+<div class="body-content p-2">
+  <lib-tb-fe [tbConfig]="tbConfig" [dataTable]="groupData" [columns]="columns" [actions]="actions"
+    [isLoading]="isLoading" [length]="totalElements" [pageIndex]="pageIndex" [pageSize]="pageSize"
+    (downloadExcel)="downloadExcel($event)" (rowDoubleClick)="openViewDetail($event)" />
+</div>

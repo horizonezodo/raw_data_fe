@@ -1,0 +1,28 @@
+.card{
+  background: #f8f8f8;
+  margin: 12px;
+
+  .card-header {
+    height: 45.8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .card-title {
+      margin: auto 0;
+      font-size: 13px;
+      font-weight: bold;
+      color: #1200b8;
+    }
+  }
+  
+  .form-check-input {
+    transform: scale(0.7);
+  }
+  
+  .col-form-label-sm {
+    font-weight: 600;
+    width: 140px;
+  }
+}
+

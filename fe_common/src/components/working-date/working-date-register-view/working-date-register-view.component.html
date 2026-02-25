@@ -1,0 +1,123 @@
+<div class="modal-container">
+  <div class="modal-header">
+    Thông tin ngày
+  </div>
+
+  <div class="modal-body">
+    <form [formGroup]="formGroup" class="p-2 pb-0 m-2">
+      <div class="card mb-3">
+        <div class="card-header">Thông tin chung</div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-5 mb-2">
+              <lib-form-field label="Chi nhánh" [labelWidth]="'100px'" required>
+                <input type="text" formControlName="orgCode" />
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-7 mb-2">
+              <lib-form-field label="Ngày" [labelWidth]="'150px'" required labelRight>
+                <input type="text" formControlName="workDate" />
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-5 mb-2">
+              <lib-form-field label="Thứ" [labelWidth]="'100px'">
+                <input type="text" formControlName="dayOfWeek" />
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-7 mb-2">
+              <lib-form-field label="Trạng thái hiện tại" [labelWidth]="'150px'" required labelRight>
+                <input type="text" formControlName="status" />
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-5 mb-2">
+              <lib-form-field label="Loại nghỉ" [labelWidth]="'100px'" required>
+                <input type="text" formControlName="holidayType" />
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-7 mb-2">
+              <lib-form-field label="Giờ làm việc" [labelWidth]="'150px'" labelRight>
+                <div class="d-flex align-items-center gap-2">
+                  <input class="align-items-center" type="text" formControlName="startTime" />
+                  <input class="align-items-center" type="text" formControlName="endTime" />
+                </div>
+              </lib-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Thông tin đăng ký làm việc</div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-5 mb-2">
+              <lib-form-field [control]="getControl('registerType')" label="Loại đăng ký"
+                              [labelWidth]="'100px'" required
+                              [errorMap]="{
+              required: 'Loại đăng ký là bắt buộc.'
+              }">
+                <select formControlName="registerType">
+                  @for (item of registerTypes; track item.commonCode) {
+                    <option [value]="item.commonCode">
+                      {{ item.commonName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-7 mb-2">
+              <lib-form-field [control]="formGroup" label="Giờ làm việc" [labelWidth]="'150px'" required labelRight [errorMap]="{
+              required : 'Giờ làm việc là bắt buộc.'
+              }">
+                <div class="d-flex align-items-center gap-2 w-100">
+                  <input type="time" formControlName="registerStartTime" />
+                  <input type="time" formControlName="registerEndTime" />
+                </div>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-12 mb-2">
+              <lib-form-field label="Lý do" [labelWidth]="'100px'">
+                <textarea formControlName="reason" rows="2" class="form-control"></textarea>
+              </lib-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-footer m-lg-2">
+    @if (showRegisterBtn) {
+      <lib-btn
+        customType="add"
+        (keydown.enter)="submitRegister()"
+        (click)="submitRegister()"
+      >
+        Đăng ký làm việc
+      </lib-btn>
+    }
+
+    @if (showCancelBtn) {
+      <lib-btn
+        customType="cancel"
+        (keydown.enter)="submitRemove()"
+        (click)="submitRemove()"
+      >
+        Hủy đăng ký
+      </lib-btn>
+    }
+
+
+    <lib-btn customType="back" (keydown.enter)="closeModal()" (click)="closeModal()">
+      Quay lại
+    </lib-btn>
+  </div>
+
+</div>

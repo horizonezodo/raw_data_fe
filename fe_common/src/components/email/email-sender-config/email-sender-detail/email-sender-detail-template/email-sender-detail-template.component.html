@@ -1,0 +1,19 @@
+<div class="header-content">
+  <lib-title-flex [title]="title">
+    <lib-btn title-button customType="add" (clicked)="onAdd()" [hidden]="isView">Thêm mới</lib-btn>
+    <lib-btn title-button customType="delete" (clicked)="onDeleteSelected()" [hidden]="isView"
+      >Xóa</lib-btn
+    >
+  </lib-title-flex>
+</div>
+
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="data"
+    [columns]="columns"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    (selectedChange)="onSelect($event)"
+  />
+</div>

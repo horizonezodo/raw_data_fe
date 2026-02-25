@@ -1,0 +1,170 @@
+<div class="mail-form-container">
+  <div class="mail-form-title">
+    {{ title }}
+  </div>
+
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+    <div class="form-content">
+      <div class="tab-header">
+        <div class="tab" [class.active]="selectedTab === 0" (click)="selectTab(0)">
+          Cấu hình mail gửi
+        </div>
+        <div class="tab" [class.active]="selectedTab === 1" (click)="selectTab(1)">
+          Template Email
+        </div>
+      </div>
+
+      <div class="tab-content">
+        <div *ngIf="selectedTab === 0" class="tab-pane">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Mã Email:</label>
+                <div class="col-md-8">
+                  <input type="text" class="form-control form-control-sm" formControlName="mailCode" />
+                  <errors-flex [control]="getControl('mailCode')" [label]="'Mã Email'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Mã chi nhánh:</label>
+                <div class="col-md-8">
+                  <ng-select [items]="listBranch" bindLabel="label" bindValue="value" [searchable]="true"
+                    [clearable]="false" formControlName="orgCode" (change)="onListBranchChange($event)">
+                  </ng-select>
+                  <errors-flex [control]="getControl('orgCode')" [label]="'Mã chi nhánh'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Địa chỉ email (*):</label>
+                <div class="col-md-8">
+                  <input type="email" class="form-control form-control-sm" formControlName="mailFrom" />
+                  <errors-flex [control]="getControl('mailFrom')" [label]="'Địa chỉ email'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Tên người gửi:</label>
+                <div class="col-md-8">
+                  <input type="text" class="form-control form-control-sm" formControlName="mailFromName" />
+                  <errors-flex [control]="getControl('mailFromName')" [label]="'Tên người gửi'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Mật khẩu (*):</label>
+                <div class="col-md-8">
+                  <input type="text" class="form-control form-control-sm" formControlName="mailPassword" />
+                  <errors-flex [control]="getControl('mailPassword')" [label]="'Mật khẩu'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Xác định mã hóa:</label>
+                <div class="col-md-8">
+                  <select class="form-select form-select-sm" formControlName="isEncrypted">
+                    <option [ngValue]="true">Có</option>
+                    <option [ngValue]="false">Không</option>
+                  </select>
+                  <errors-flex [control]="getControl('isEncrypted')" [label]="'Xác định mã hóa'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Host:</label>
+                <div class="col-md-8">
+                  <input type="text" class="form-control form-control-sm" formControlName="host" />
+                  <errors-flex [control]="getControl('host')" [label]="'Host'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Port:</label>
+                <div class="col-md-8">
+                  <input type="text" class="form-control form-control-sm" formControlName="port" />
+                  <errors-flex [control]="getControl('port')" [label]="'Port'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Giao thức gửi:</label>
+                <div class="col-md-8">
+                  <input type="text" class="form-control form-control-sm" formControlName="mailProtocol" />
+                  <errors-flex [control]="getControl('mailProtocol')" [label]="'Giao thức gửi'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Sử dụng SSL:</label>
+                <div class="col-md-8">
+                  <select class="form-select form-select-sm" formControlName="isUseSsl">
+                    <option [ngValue]="true">Có</option>
+                    <option [ngValue]="false">Không</option>
+                  </select>
+                  <errors-flex [control]="getControl('isUseSsl')" [label]="'Sử dụng SSL'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="selectedTab === 1" class="tab-pane">
+          <div class="card">
+            <lib-table-select [data]="emailTemplate" [columns]="columns" [config]="config" [actions]="actions">
+            </lib-table-select>
+
+            <mat-paginator [length]="totalItems" [pageIndex]="currentPage" [pageSize]="pageSize"
+              [pageSizeOptions]="pageSizes" showFirstLastButtons (page)="onPageChange($event)">
+            </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="form-footer">
+    <btn *ngIf="!isView" class="w-80px" customType="save" (onClick)="onSubmit()">
+      Lưu
+    </btn>
+    <btn class="w-100px" customType="back" (onClick)="closeModal(false)">
+      Quay lại
+    </btn>
+  </div>
+</div>

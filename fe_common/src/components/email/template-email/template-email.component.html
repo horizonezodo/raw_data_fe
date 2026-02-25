@@ -1,0 +1,24 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subtitle">
+    <lib-btn title-button customType="add" (clicked)="onAdd()"
+      >Thêm mới</lib-btn
+    >
+  </lib-title-flex>
+</div>
+
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="data"
+    [columns]="columns"
+    [actions]="actions"
+    [isLoading]="isLoading"
+    [pageSizeOptions]="pageSizes"
+    [length]="totalElements"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    (downloadExcel)="downloadExcel($event)"
+    (searchChanged)="onSearchChanged($event)"
+    (rowDoubleClick)="onView($event)"
+  />
+</div>

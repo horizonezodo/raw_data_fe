@@ -1,0 +1,90 @@
+<div class="modal-container">
+  <div class="modal-header">Thêm thông tin người dùng</div>
+  <div class="modal-body">
+    <form [formGroup]="formGroup" class="card p-2 m-2">
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="User ID"
+            [control]="formGroup.get('username')"
+            [labelWidth]="'120px'"
+            required
+          >
+            <div class="d-flex gap-2 w-100">
+              <input type="text" formControlName="username" />
+              <input
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                style="width: 34.6px"
+                (click)="openModalChoseUser()"
+                value="..."
+              />
+            </div>
+          </lib-form-field>
+        </div>
+        <div class="col-md-6 mb-2">
+          <app-input-pass
+            [passwordPolicy]="passwordPolicy"
+            [formGroup]="formGroup"
+            [labelWidth]="'150px'"
+            [labelRight]="true"
+          />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Họ và tên đệm"
+            [control]="formGroup.get('firstName')"
+            [labelWidth]="'120px'"
+            required
+          >
+            <input type="text" formControlName="firstName" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Tên người dùng"
+            [control]="formGroup.get('lastName')"
+            [labelWidth]="'150px'"
+            required
+            labelRight
+          >
+            <input type="text" formControlName="lastName" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Email"
+            [control]="formGroup.get('email')"
+            [labelWidth]="'120px'"
+            required
+          >
+            <input type="text" formControlName="email" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Trạng thái"
+            [control]="formGroup.get('enabled')"
+            [labelWidth]="'150px'"
+            labelRight
+          >
+            <select formControlName="enabled">
+              <option value="true">Đang hoạt động</option>
+              <option value="false">Dừng hoạt động</option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <lib-btn customType="save" (clicked)="saveData()">Lưu</lib-btn>
+    <lib-btn customType="back" (clicked)="closeModal(false)">Quay lại</lib-btn>
+  </div>
+</div>

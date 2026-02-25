@@ -1,0 +1,65 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ headerTitle }}
+  </div>
+  <div class="modal-body">
+    <lib-tab-flex
+      [tabs]="tabs"
+      [selectedTabId]="selectedTab"
+      (tabChange)="handleTabChange($event)"
+    >
+      <div class="p-2">
+        @if (selectedTab === 0) {
+        <app-user-info
+          [userId]="userId"
+          [isView]="isView"
+          [isAdd]="isAdd"
+          [isEdit]="isEdit"
+          [formGroup]="UserDetailForm"
+        />
+        } @if (selectedTab === 1 && userId) {
+        <app-groups
+          [userId]="userId"
+          [isView]="isView"
+          [isAdd]="isAdd"
+          [isEdit]="isEdit"
+          [GroupFormArray]="GroupFormArray"
+        />
+        } @if (selectedTab === 2 && userId) {
+        <app-role-mapping-to-user
+          [userId]="userId"
+          [isView]="isView"
+          [isAdd]="isAdd"
+          [isEdit]="isEdit"
+          [roleFormArray]="roleFormArray"
+        />
+        } @if (selectedTab === 3 && userId) {
+        <app-user-menu
+          [userId]="userId"
+          [isView]="isView"
+          [isAdd]="isAdd"
+          [isEdit]="isEdit"
+          [MenuForm]="MenuForm"
+          [data]="comCfgMenuDTO"
+        />
+        } @if (selectedTab === 4 && userId) {
+        <app-grant-resource-role
+          [userId]="userId"
+          [isView]="isView"
+          [isAdd]="isAdd"
+          [isEdit]="isEdit"
+          [resourceArray]="resourceArray"
+        />
+        }
+      </div>
+    </lib-tab-flex>
+  </div>
+  <div class="modal-footer">
+    @if (isAdd || isEdit) {
+    <lib-btn customType="save" (clicked)="saveData()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal(false)">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

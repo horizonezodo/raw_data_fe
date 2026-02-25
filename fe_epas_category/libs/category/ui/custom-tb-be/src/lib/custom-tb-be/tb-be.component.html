@@ -1,0 +1,469 @@
+<div class="tbbe-wrap">
+  <ng-container *ngIf="tbConfig.showHeader">
+    <div class="tbbe-header">
+      <ng-container *ngIf="tbConfig.search">
+        <div class="container-form-search w-50">
+          <input
+            type="text"
+            class="input-form-search"
+            placeholder="Tìm kiếm..."
+            (keyup)="search($event)"
+            [value]="value"
+          />
+          <mat-icon
+            class="icon-search"
+            *ngIf="value !== ''; else elseBlock"
+            (click)="clearInput()"
+          >
+            close
+          </mat-icon>
+          <ng-template #elseBlock>
+            <mat-icon class="icon-search">search</mat-icon>
+          </ng-template>
+        </div>
+      </ng-container>
+      <div class="right-header">
+        <div class="button-group">
+          <!-- Dynamic Header Buttons -->
+          <ng-container *ngFor="let button of headerButtons">
+            <ng-container *ngIf="isButtonVisible(button)">
+              <btn
+                [customType]="button.customType || ''"
+                [icon]="button.icon || ''"
+                [bgColorHex]="button.bgColorHex || ''"
+                [colorTextHex]="button.colorTextHex || ''"
+                [disabled]="isButtonDisabled(button)"
+                [matTooltip]="button.tooltip || ''"
+                (onClick)="onHeaderButtonClick(button, $event)"
+                class="header-btn"
+              >
+                {{ button.label }}
+              </btn>
+            </ng-container>
+          </ng-container>
+
+          <ng-container *ngIf="tbConfig.downloadExcel">
+            <div class="btn-download-excel">
+              <mat-icon (click)="exportExcel()">cloud_download</mat-icon>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="tbConfig.viewColumn">
+            <div class="btn-view-column">
+              <mat-icon [matMenuTriggerFor]="columnMenu">view_column</mat-icon>
+            </div>
+          </ng-container>
+        </div>
+        <!-- Column Toggle Menu -->
+        <mat-menu #columnMenu="matMenu">
+          <button
+            mat-menu-item
+            *ngFor="let column of columns"
+            (click)="toggleColumn(column.key)"
+          >
+            <mat-checkbox
+              [checked]="isColumnDisplayed(column.key)"
+              (click)="$event.stopPropagation()"
+              (change)="toggleColumn(column.key)"
+            >
+              {{ column.label }}
+            </mat-checkbox>
+          </button>
+        </mat-menu>
+      </div>
+    </div>
+  </ng-container>
+  <div class="tbbe-body" [ngClass]="customHeightTable">
+    <table mat-table [dataSource]="dataSource" matSort>
+      <!-- Indicator -->
+      <ng-container
+        matColumnDef="indicator"
+        *ngIf="tbConfig.indicatorKey?.length"
+      >
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let row" class="check">
+          <mat-icon *ngIf="isIndicatorActive(row)">check</mat-icon>
+          <!-- <mat-icon *ngIf="!isIndicatorActive(row)">highlight_off</mat-icon> -->
+        </td>
+      </ng-container>
+
+      <!-- Checkbox Column -->
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+          <mat-checkbox
+            *ngIf="!tbConfig.selectedOne"
+            (change)="masterToggle()"
+            [checked]="isAllSelected()"
+            [indeterminate]="selection.hasValue() && !isAllSelected()"
+          ></mat-checkbox>
+          <span *ngIf="tbConfig.selectedOne">Chọn</span>
+        </th>
+        <td mat-cell *matCellDef="let row">
+          <mat-checkbox
+            (change)="toggleRowSelection(row)"
+            [checked]="selection.isSelected(row)"
+          ></mat-checkbox>
+        </td>
+      </ng-container>
+      <!-- STT -->
+      <ng-container matColumnDef="stt">
+        <th mat-header-cell *matHeaderCellDef>TT</th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          {{ pageIndex * pageSize + i + 1 }}
+        </td>
+      </ng-container>
+
+      <!-- Dynamic Columns -->
+      <ng-container *ngFor="let column of columns" [matColumnDef]="column.key">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          [ngClass]="
+            column.type === 'number' || column.type === 'text'
+              ? 'long-text-header-number'
+              : ''
+          "
+        >
+          <div
+            class="long-text-header"
+            [matTooltip]="column.label"
+            [ngStyle]="{ width: column.width ? column.width : '110px' }"
+          >
+            {{ column.label }}
+          </div>
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let row"
+          matTooltip="{{ column.tooltip ? row[column.key] : '' }}"
+          matTooltipPosition="above"
+          class="clamped-td"
+        >
+          <!-- Nếu là cột highlight -->
+          <span
+            *ngIf="column.highlight && column.key!='id'"
+            [ngClass]="getHighlightClass(row[column.key], column)"
+            [ngStyle]="{
+              width: column.highlightWidth || '100px',
+              height: column.highlightHeight || '25px',
+              display: 'inline-flex',
+              'align-items': 'center',
+              'justify-content': 'center',
+              'text-align': 'center',
+              'border-radius': '4px',
+              padding: '2px 6px'
+            }"
+          >
+            <ng-container [ngSwitch]="column.type">
+              <div class="multiline-ellipsis" *ngSwitchCase="'text'">
+                {{ row[column.key] }}
+              </div>
+              <div class="multiline-ellipsis" *ngSwitchCase="'number'">
+                {{ row[column.key] | number }}
+              </div>
+              <div class="multiline-ellipsis" *ngSwitchCase="'date'">
+                {{
+                  row[column.key]
+                    | date : (column.format ? column.format : 'dd/MM/yyyy')
+                }}
+              </div>
+              <div class="multiline-ellipsis" *ngSwitchCase="'link'">
+                {{ row[column.key] }}
+              </div>
+              <div class="multiline-ellipsis" *ngSwitchDefault>
+                {{ row[column.key] }}
+              </div>
+            </ng-container>
+          </span>
+
+          <!-- Nếu không phải cột highlight -->
+          <ng-container *ngIf="!column.highlight && column.key!='id'">
+            <ng-container [ngSwitch]="column.type">
+              <div
+                class="multiline-ellipsis"
+                *ngSwitchCase="'text'"
+                style="text-align: right; margin-right: 45px"
+              >
+                {{ row[column.key] }}
+              </div>
+
+              <div
+                class="multiline-ellipsis"
+                *ngSwitchCase="'number'"
+                style="text-align: right; margin-right: 35px"
+              >
+                {{ row[column.key] | number }}
+              </div>
+              <div class="multiline-ellipsis" *ngSwitchCase="'date'">
+                {{
+                  row[column.key]
+                    | date : (column.format ? column.format : 'dd/MM/yyyy')
+                }}
+              </div>
+              <div
+                class="multiline-ellipsis"
+                *ngSwitchCase="'date-time-string'"
+                [innerHTML]="
+                  formatDateTimeString(
+                    row[column.key],
+                    column.isFormatDateTime ? 'dd/MM/yyyy<br>HH:mm:ss' : ''
+                  )
+                "
+              ></div>
+              <div
+                class="multiline-ellipsis cell-link"
+                *ngSwitchCase="'link'"
+                (click)="handleLinkClick(row, column, $event)"
+              >
+                {{ row[column.key] }}
+              </div>
+
+              <div class="multiline-ellipsis" *ngSwitchCase="'input'">
+                <ng-container [ngSwitch]="column.typeInput">
+                   <form #myForm="ngForm">
+                  <!-- text input -->
+                  <input
+                    *ngSwitchCase="'text'"
+                    type="text"
+                     [required]="!(column.key === 'docNo' )"
+                    [(ngModel)]="row[column.key]"
+                    (ngModelChange)="onCellChanged()"
+                    [ngStyle]="{
+                      'margin-bottom': '8px',
+                      'width': '75%',
+                      'text-align': isView ? 'right' : 'left'
+                    }"
+
+                   [disabled]="
+                    isView || 
+                    (isEdit && 
+                    (column.key === 'effectiveDate' || column.key === 'amountFrom' || column.key === 'amountTo') && 
+                    row[column.key] != null
+                    )
+                  "
+
+                  #numField="ngModel"
+                   name="{{ column.key }}"
+                  [ngClass]="{
+                        'error-border': numField.invalid && (numField.touched || markAllTouchedFlag)
+                      }"
+                  />
+
+                  <!-- number input -->
+            <input
+            *ngSwitchCase="'number'"
+            type="text"
+            class="no-spinner"
+            min="0"
+            step="any"
+            [ngModel]="row[column.key]"
+            [(ngModel)]="row[column.key]"
+            (ngModelChange)="onNumberInput($event, column.key, row);onCellChanged()"
+              (blur)="onBlurNumber(column.key, row)"
+            name="{{ column.key }}"
+            #numField1="ngModel"
+            (keydown)="preventInvalidInput($event)"
+
+            [required]="!(isByBalance === false && ['amountFrom','amountTo'].includes(column.key))"
+            [disabled]="
+              isView ||
+              (isEdit && ['amountFrom','amountTo'].includes(column.key) && row['id'] != null) ||
+              (!isByBalance && ['amountFrom','amountTo'].includes(column.key))
+            "
+            [ngStyle]="{
+              'text-align':'right',
+              'margin-bottom':'8px',
+              'width': ['interestRate','negotiatedRate','previousRate'].includes(column.key) ? '60%' : '75%'
+            }"
+            [ngClass]="{
+              'error-border': (
+                (numField1.invalid && (numField1.touched || markAllTouchedFlag) && 
+                  !(isByBalance === false && ['amountFrom','amountTo'].includes(column.key))
+                )
+                || (isCheckAmount === false && ['amountFrom','amountTo'].includes(column.key) && (invalidItem?.amountFrom === row['amountFrom']|| invalidItem?.amountTo === row['amountTo']))
+                || (check === false  &&
+                    ((unique?.amountFrom === row[column.key] && column.key==='amountFrom') || (unique?.amountTo === row[column.key] && column.key==='amountTo')))
+              )
+            }"
+          />
+
+                  <!-- date input -->
+               <input
+                   *ngSwitchCase="'date'"
+                     [type]="isView ? 'text' : 'date'"
+                     [required]="!(column.key === 'docEffectiveDate' ) 
+                    "
+                                        [(ngModel)]="row[column.key]"
+                                      [ngModel]="
+                        row[column.key]
+                          ? (row[column.key] | date : getDateFormat())
+                          : ''
+                      "
+
+                    (ngModelChange)="row[column.key] = $event; onCellChanged()"
+                     [ngStyle]="{
+                      'margin-bottom': '8px',
+                      'width': '75%',
+                      'text-align': isView ? 'right' : 'left'
+                    }"
+                   [disabled]="
+                      isView || 
+                      (isEdit  &&
+                      ['effectiveDate'].includes(column.key) && 
+                      row['id'] != null
+                      )
+                    "
+
+                  #numField2="ngModel"
+                  [ngClass]="{
+                        'error-border': numField2.invalid && (numField2.touched || markAllTouchedFlag) || (check===false && 
+    (unique?.effectiveDate | date:'yyyy-MM-dd') === (row[column.key] | date:'yyyy-MM-dd'))
+                      }"
+                       name="{{ column.key }}"
+                  />
+                  
+
+                  <!-- default case -->
+                  <input
+                    *ngSwitchDefault
+                    type="text"
+                     required
+                    [(ngModel)]="row[column.key]"
+                    (ngModelChange)="onCellChanged()"
+                    
+                    style="text-align: left; margin-bottom: 8px; width: 75%"
+                   [disabled]="
+                      isView || 
+                      (isEdit && ['effectiveDate','amountFrom','amountTo'].includes(column.key))
+                    "
+
+                     #numField3="ngModel"
+                  [ngClass]="{
+                        'error-border': numField3.invalid && (numField3.touched || markAllTouchedFlag)
+                      }"
+                      name="{{ column.key }}"
+                  />
+                  </form>
+                </ng-container>
+              </div>
+
+              <div class="multiline-ellipsis" *ngSwitchDefault>
+                {{ row[column.key] }}
+              </div>
+            </ng-container>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container *ngIf="actions.length > 0" matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef class="text-center">Hành động</th>
+        <td mat-cell *matCellDef="let row">
+          <div class="action-group">
+            <button
+              type="button"
+              *ngFor="let action of actions"
+              [ngClass]="getActionClass(action)"
+              (click)="action.onClick(row)"
+              class="btn-action"
+            >
+              <mat-icon class="action-icon"
+                >{{ getActionIcon(action) }}
+              </mat-icon>
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="getColumnNames()"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: getColumnNames()"
+        (click)="onRowClick(row)"
+        (dblclick)="onRowDoubleClick(row)"
+        [class.highlighted]="row.isHighlighted"
+      ></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td
+          class="mat-cell text-center my-8 no-data"
+          [attr.colspan]="getColumnNames().length"
+        >
+          Không có dữ liệu
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="tbbe-footer">
+    <mat-progress-bar mode="indeterminate" *ngIf="isLoading" />
+    <div *ngIf="tbConfig.paginator" class="pagination-container border-top">
+      <div class="pagination-left">
+        <span *ngIf="tbConfig.showTotalRecord"
+          >Tổng cộng: {{ length }} bản ghi</span
+        >
+      </div>
+
+      <div class="pagination-right">
+        <span>Items per page:</span>
+        <select
+          class="form-select form-select-sm pagination-select"
+          [(ngModel)]="pageSize"
+          (ngModelChange)="onPageSizeChangeWithModel($event)"
+        >
+          <option *ngFor="let size of pageSizeOptions" [value]="size">
+            {{ size }}
+          </option>
+        </select>
+
+        <button
+          mat-stroked-button
+          color="primary"
+          class="pagination-btn"
+          (click)="onViewAll()"
+        >
+          All
+        </button>
+
+        <span>
+          {{ pageIndex * pageSize + 1 }} -
+          {{ Math.min((pageIndex + 1) * pageSize, length) }} of {{ length }}
+        </span>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn"
+          [disabled]="pageIndex === 0"
+          (click)="onPageIndexChange(0)"
+        >
+          <mat-icon>first_page</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn"
+          [disabled]="pageIndex === 0"
+          (click)="onPageIndexChange(pageIndex - 1)"
+        >
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn"
+          [disabled]="(pageIndex + 1) * pageSize >= length"
+          (click)="onPageIndexChange(pageIndex + 1)"
+        >
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn"
+          [disabled]="(pageIndex + 1) * pageSize >= length"
+          (click)="onPageIndexChange(totalPages() - 1)"
+        >
+          <mat-icon>last_page</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

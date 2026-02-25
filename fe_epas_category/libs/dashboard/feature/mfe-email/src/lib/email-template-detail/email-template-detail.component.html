@@ -1,0 +1,96 @@
+<div class="mail-form-container">
+  <div class="mail-form-title">
+    {{ title }}
+  </div>
+
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+    <div class="form-content">
+      <div class="tab-header">
+        <div class="tab" [class.active]="selectedTab === 0" (click)="selectTab(0)">
+          Cấu hình Email
+        </div>
+        <div class="tab" [class.active]="selectedTab === 1" (click)="selectTab(1)">
+          Địa chỉ Email
+        </div>
+      </div>
+
+      <div class="tab-content">
+        <div *ngIf="selectedTab === 0" class="tab-pane">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Mã code mail (*):</label>
+                <div class="col-md-8">
+                  <input type="text" class="form-control form-control-sm" formControlName="mailTemplateCode" />
+                  <errors-flex [control]="getControl('mailTemplateCode')" [label]="'Mã code mail'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-md-4 col-form-label-sm">Tên cấu hình mail (*):</label>
+                <div class="col-md-8">
+                  <input type="text" class="form-control form-control-sm" formControlName="mailTemplateName" />
+                  <errors-flex [control]="getControl('mailTemplateName')" [label]="'Tên cấu hình mail'">
+                  </errors-flex>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-md-2 col-form-label-sm">Tiêu đề mail (*):</label>
+            <div class="col-md-10">
+              <input type="text" class="form-control form-control-sm" formControlName="mailSubject" />
+              <errors-flex [control]="getControl('mailSubject')" [label]="'Tiêu đề mail'">
+              </errors-flex>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-md-2 col-form-label-sm">Nội dung mail (*):</label>
+            <div class="col-md-10">
+              <textarea class="form-control form-control-sm" rows="5" formControlName="mailBody"></textarea>
+              <errors-flex [control]="getControl('mailBody')" [label]="'Nội dung mail'">
+              </errors-flex>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="selectedTab === 1" class="tab-pane">
+          <div class="row mb-3">
+            <label class="col-md-2 col-form-label-sm">Email to:</label>
+            <div class="col-md-10">
+              <input type="text" class="form-control form-control-sm" formControlName="toEmails" />
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-md-2 col-form-label-sm">Danh sách CC:</label>
+            <div class="col-md-10">
+              <input type="text" class="form-control form-control-sm" formControlName="ccEmails" />
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-md-2 col-form-label-sm">Danh sách BCC:</label>
+            <div class="col-md-10">
+              <input type="text" class="form-control form-control-sm" formControlName="bccEmails" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="form-footer">
+    <btn *ngIf="!isView" class="w-80px" customType="save" (onClick)="onSubmit()">
+      Lưu
+    </btn>
+    <btn class="w-100px" customType="back" (onClick)="closeModal(false)">
+      Quay lại
+    </btn>
+  </div>
+</div>

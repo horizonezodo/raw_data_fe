@@ -1,0 +1,18 @@
+<div class="pb-2 mb-2 border">
+  <lib-title-filter-date
+    [title]="title"
+    [options]="options"
+    [defaultValue]="filterDate"
+    (filterSelected)="onSelected($event)"
+  />
+  <div class="d-flex justify-content-center">
+    <apx-chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [labels]="chartOptions.labels"
+      [colors]="chartOptions.colors"
+      [responsive]="chartOptions.responsive"
+      [legend]="chartOptions.legend"
+    ></apx-chart>
+  </div>
+</div>

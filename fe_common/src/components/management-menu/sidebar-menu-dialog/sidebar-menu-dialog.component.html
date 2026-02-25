@@ -1,0 +1,122 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form class="card m-2" [formGroup]="formGroup">
+      <div class="row mt-2 mb-2">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Menu ID"
+            [control]="getControl('menuId')"
+            [labelWidth]="'120px'"
+            required
+            [errorMap]="{
+              required: 'Menu ID là bắt buộc.',
+              maxlength: 'Menu ID không được vượt quá 128 ký tự.',
+              pattern: 'Menu ID không đúng định dạng (chỉ gồm chữ, số, dấu chấm, dấu gạch dưới).',
+            }"
+          >
+            <input id="menuId" type="text" formControlName="menuId" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field label="Menu cha" [labelWidth]="'120px'" labelRight>
+            <input id="parentId" type="text" [value]="currMenuName" disabled />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Tên Menu"
+            [control]="getControl('menuName')"
+            [labelWidth]="'120px'"
+            required
+            [errorMap]="{
+              required: 'Tên Menu là bắt buộc.',
+              maxlength: 'Tên Menu không được vượt quá 256 ký tự.',
+            }"
+          >
+            <input id="menuName" type="text" formControlName="menuName" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Thứ tự"
+            [control]="getControl('sortNumber')"
+            [labelWidth]="'120px'"
+            [errorMap]="{
+              min: 'Thứ tự phải lớn hơn hoặc bằng 0.',
+            }"
+          >
+            <input id="sortNumber" type="number" formControlName="sortNumber" min="0" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field label="Icon" [labelWidth]="'120px'" labelRight>
+            @if (selectedIconValue) {
+              <div class="icon-display">
+                <div class="icon-preview" (click)="openIconPicker()">
+                  <span class="material-symbols-outlined">{{ selectedIconValue }}</span>
+                  <span class="preview-name">{{ selectedIconValue }}</span>
+                </div>
+              </div>
+            } @else {
+              <lib-btn customType="add" (clicked)="openIconPicker()"> Chọn Icon </lib-btn>
+            }
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Đường dẫn"
+            [control]="getControl('menuUrl')"
+            [labelWidth]="'120px'"
+            required
+            [errorMap]="{
+              required: 'Đường dẫn là bắt buộc.',
+              maxlength: 'Đường dẫn không được vượt quá 256 ký tự.',
+            }"
+          >
+            <input id="menuUrl" formControlName="menuUrl" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Mô tả"
+            [control]="getControl('description')"
+            [labelWidth]="'120px'"
+            [errorMap]="{
+              maxlength: 'Mô tả không được vượt quá 512 ký tự.',
+            }"
+          >
+            <lib-textarea
+              id="description"
+              [rows]="3"
+              [maxLength]="512"
+              formControlName="description"
+            />
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (clicked)="onSubmit()"> Lưu </lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal(false)"> Quay lại </lib-btn>
+  </div>
+</div>

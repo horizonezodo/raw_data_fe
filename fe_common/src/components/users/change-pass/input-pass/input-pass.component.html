@@ -1,0 +1,66 @@
+<lib-form-field
+  label="Mật khẩu mới"
+  [control]="formGroup.get('password')"
+  [labelWidth]="labelWidth"
+  [labelRight]="labelRight"
+  required
+>
+  <div class="position-relative" [formGroup]="formGroup">
+    <div class="input-wrapper position-relative">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        formControlName="password"
+        [ngClass]="{
+          'is-invalid': formGroup.get('password')?.invalid && formGroup.get('password')?.touched,
+        }"
+      />
+      <mat-icon
+        class="icon-show"
+        (click)="togglePassword()"
+        tabindex="0"
+        role="button"
+        (keydown.enter)="togglePassword()"
+        (keydown.space)="togglePassword()"
+        >{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon
+      >
+    </div>
+
+    <div *ngIf="formGroup.get('password')?.touched && formGroup.get('password')?.errors">
+      <div
+        class="text-danger"
+        *ngIf="
+          formGroup.get('password')?.hasError('minlength') ||
+          formGroup.get('password')?.hasError('lowercase') ||
+          formGroup.get('password')?.hasError('uppercase') ||
+          formGroup.get('password')?.hasError('digit') ||
+          formGroup.get('password')?.hasError('specialChar')
+        "
+      >
+        Mật khẩu mới không hợp lệ.
+      </div>
+    </div>
+  </div>
+  <div label-extra>
+    <div class="ttc">
+      <mat-icon class="help-icon" fontIcon="help"></mat-icon>
+
+      <div class="ttt">
+        @if (passwordPolicy.minLength) {
+          <div>• Tối thiểu {{ passwordPolicy.minLength }} ký tự</div>
+        }
+        @if (passwordPolicy.requireLowerCase) {
+          <div>• Ít nhất 1 chữ thường</div>
+        }
+        @if (passwordPolicy.requireUpperCase) {
+          <div>• Ít nhất 1 chữ hoa</div>
+        }
+        @if (passwordPolicy.requireDigit) {
+          <div>• Ít nhất 1 số</div>
+        }
+        @if (passwordPolicy.requireSpecialChar) {
+          <div>• Ít nhất 1 ký tự đặc biệt</div>
+        }
+      </div>
+    </div>
+  </div>
+</lib-form-field>

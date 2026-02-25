@@ -1,0 +1,23 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <div class="card-body">
+      <div class="working-hour">
+        <input-table-config
+          [columns]="columns"
+          [config]="config"
+          [actions]="actions"
+          [data]="data"
+          (dataChange)="onTableChange($event)"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer p-2">
+    <lib-btn customType="save" (clicked)="create()">Lưu</lib-btn>
+    <lib-btn customType="back" (clicked)="closeModal(false)">Quay lại</lib-btn>
+  </div>
+</div>

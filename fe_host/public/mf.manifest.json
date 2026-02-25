@@ -1,0 +1,11 @@
+{
+  "common": "http://localhost:4201/remoteEntry.js",
+  "statistical": "http://localhost:4202/remoteEntry.js",
+  "loan": "http://localhost:4203/remoteEntry.js",
+  "zalo": "http://localhost:4204/remoteEntry.js",
+  "fac": "http://localhost:4205/remoteEntry.js",
+  "bpm": "http://localhost:4206/remoteEntry.js",
+  "crm": "http://localhost:4207/remoteEntry.js",
+  "hrm": "http://localhost:4208/remoteEntry.js",
+  "ibm": "http://localhost:4209/remoteEntry.js"
+}

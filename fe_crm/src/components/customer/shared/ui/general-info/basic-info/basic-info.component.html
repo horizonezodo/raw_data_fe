@@ -1,0 +1,208 @@
+<div [formGroup]="formGroup" class="d-flex">
+  <div class="flex-grow-1">
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Mã khách hàng'"
+          [control]="getControl('customerCode')"
+          [errorMap]="{ required: 'Mã khách hàng là bắt buộc.' }"
+          required
+        >
+          <input type="text" formControlName="customerCode" />
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Loại khách hàng'"
+          [control]="getControl('customerType')"
+          [errorMap]="{ required: 'Loại khách hàng là bắt buộc.' }"
+          required
+          labelRight
+        >
+          <select formControlName="customerType">
+            @for (customerType of customerTypeList; track customerType.commonCode) {
+              <option value="{{ customerType.commonCode }}">{{ customerType.commonName }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Chi nhánh'"
+          [control]="getControl('orgCode')"
+          [errorMap]="{ required: 'Chi nhánh là bắt buộc.' }"
+          required
+          labelRight
+        >
+          <select formControlName="orgCode" (change)="onOrgChange()">
+            @for (org of orgList; track org.orgCode) {
+              <option value="{{ org.orgCode }}">{{ org.orgName }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Tên khách hàng'"
+          [control]="getControl('customerName')"
+          [errorMap]="{
+            required: 'Tên khách hàng là bắt buộc.',
+          }"
+          required
+        >
+          <input type="text" formControlName="customerName" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Mã khu vực'"
+          [control]="getControl('areaCode')"
+          [errorMap]="{ required: 'Mã khu vực là bắt buộc.' }"
+          required
+        >
+          <div class="d-flex gap-1">
+            <input type="text" formControlName="areaCode" />
+            <button
+              (click)="choseArea()"
+              class="btn btn-sm btn-outline-secondary"
+              [disabled]="isDisabled"
+            >
+              ...
+            </button>
+          </div>
+        </lib-form-field>
+      </div>
+      <div class="col-md-8 mb-1">
+        <div class="text-muted address">{{ address }}</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Số di động'"
+          [control]="getControl('mobileNumber')"
+          [errorMap]="{ required: 'Số di động là bắt buộc.' }"
+          required
+        >
+          <input
+            type="text"
+            formControlName="mobileNumber"
+            pattern="[0-9]*"
+            maxlength="10"
+            (keypress)="($event.charCode >= 48 && $event.charCode <= 57)"
+          />
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Số cố định'"
+          [control]="getControl('phoneNumber')"
+          labelRight
+        >
+          <input
+            type="text"
+            formControlName="phoneNumber"
+            pattern="[0-9]*"
+            maxlength="10"
+            (keypress)="($event.charCode >= 48 && $event.charCode <= 57)"
+          />
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Email'"
+          [control]="getControl('email')"
+          labelRight
+        >
+          <input type="email" formControlName="email" />
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Mã số thuế'"
+          [control]="getControl('taxCode')"
+        >
+          <input type="text" formControlName="taxCode" />
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Fax'"
+          [control]="getControl('fax')"
+          labelRight
+        >
+          <input type="text" formControlName="fax" />
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Loại hình kinh tế'"
+          [control]="getControl('economicTypeCode')"
+        >
+          <select formControlName="economicTypeCode">
+            @for (economicType of economicTypeList; track economicType.economicTypeCode) {
+              <option [value]="economicType.economicTypeCode">
+                {{ economicType.economicTypeName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+      <div class="col-md-8 mb-1">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Ngành kinh tế'"
+          [control]="getControl('industryCode')"
+          labelRight
+        >
+          <select formControlName="industryCode">
+            @for (industry of industryList; track industry.industryCode) {
+              <option [value]="industry.industryCode">
+                {{ industry.industryName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row mt-1">
+      <div class="col-md-12 mb-1 checkbox-deposit">
+        <input type="checkbox" id="checkbox-deposit" formControlName="isInsurance" />
+        <label for="checkbox-deposit">Khách hàng là đối tượng bảo hiểm tiền gửi</label>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex flex-column align-items-center p-3">
+    <img
+      class="img-avt"
+      [src]="avatarUrl"
+      alt="avatar"
+      (click)="openAvatarDialog()"
+      [style.cursor]="isDisabled ? 'default' : 'pointer'"
+      [title]="isDisabled ? '' : 'Click để chọn ảnh đại diện'"
+    />
+    <div class="text-center mt-1">Ảnh đại diện</div>
+  </div>
+</div>

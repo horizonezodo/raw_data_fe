@@ -1,0 +1,22 @@
+<div class="d-flex flex-column w-100 h-100 bg-white">
+  <div class="w-100 d-flex justify-content-between bg-white border-bottom">
+    <lib-title-flex [title]="title" [subtitle]="subtitle" />
+    <div class="me-2 mt-7"><btn customType="add" (onClick)="onAdd()">Thêm mới</btn></div>
+  </div>
+  <div class="border pt-2 m-2 flex-grow-1">
+    <div class="h-100">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="dataTable"
+        [columns]="columns"
+        [actions]="actions"
+        [isLoading]="isLoading"
+        [length]="totalElements"
+        [pageIndex]="pageIndex"
+        [pageSize]="pageSize"
+        (downloadExcel)="downloadExcel($event)"
+        (searchChanged)="onSearchChanged($event)"
+      />
+    </div>
+  </div>
+</div>

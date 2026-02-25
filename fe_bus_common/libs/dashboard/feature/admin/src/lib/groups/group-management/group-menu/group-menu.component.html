@@ -1,0 +1,33 @@
+<mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+  <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+    <span>{{ node.title }}</span>
+    <mat-checkbox class="checklist-leaf-node"
+                  [checked]="node?.isChecked"
+                  (change)="onChangeCheckBox(node)">
+    </mat-checkbox>
+  </mat-tree-node>
+
+  <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+    <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.title">
+      <mat-icon>
+        {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+      </mat-icon>
+    </button>
+    <span>{{ node.title }}</span>
+    <mat-checkbox class="checklist-leaf-node"
+                  [checked]="node?.isChecked"
+                  (change)="onChangeCheckBox(node)">
+    </mat-checkbox>
+  </mat-tree-node>
+</mat-tree>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Cấp quyền'"
+    [tooltip]="'Cấp quyền'"
+    [icon]="'security'"
+    [size]="'medium'"
+    [color]="'warn'"
+    (onClick)="grantMenu()"
+  ></button-flex>
+</div>

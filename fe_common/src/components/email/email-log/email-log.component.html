@@ -1,0 +1,110 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subtitle"> </lib-title-flex>
+</div>
+
+<form class="p-2 pb-0" [formGroup]="formGroup">
+  <mat-accordion>
+    <mat-expansion-panel [expanded]="false">
+      <mat-expansion-panel-header>Tìm kiếm nâng cao</mat-expansion-panel-header>
+      <div class="mt-1">
+        <div class="row mb-1">
+          <div class="col-md-6">
+            <lib-form-field
+              label="Mã phương án"
+              [control]="getControl('processInstanceCode')"
+              [labelWidth]="'180px'"
+            >
+              <input type="text" formControlName="processInstanceCode" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-6">
+            <lib-form-field
+              label="Mã code mail"
+              [control]="getControl('mailTemplateCode')"
+              [labelWidth]="'180px'"
+              labelRight
+            >
+              <input type="text" formControlName="mailTemplateCode" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-1">
+          <div class="col-md-6">
+            <lib-form-field
+              label="Trạng thái"
+              [control]="getControl('mailStatus')"
+              [labelWidth]="'180px'"
+            >
+              <select formControlName="mailStatus">
+                <option [ngValue]="''">Tất cả</option>
+                <option *ngFor="let status of mailStatuses" [ngValue]="status.value">
+                  {{ status.label }}
+                </option>
+              </select>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6">
+            <lib-form-field
+              label="Tiêu đề"
+              [control]="getControl('mailSubject')"
+              [labelWidth]="'180px'"
+              labelRight
+            >
+              <input type="text" formControlName="mailSubject" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-1">
+          <div class="col-md-6">
+            <lib-form-field
+              label="Từ ngày thực hiện"
+              [control]="getControl('fromDate')"
+              [labelWidth]="'180px'"
+            >
+              <input type="date" formControlName="fromDate" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6">
+            <lib-form-field
+              label="Đến ngày thực thi"
+              [control]="getControl('toDate')"
+              [labelWidth]="'180px'"
+              labelRight
+            >
+              <input type="date" formControlName="toDate" />
+            </lib-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-action">
+        <lib-btn colorTextHex="#ffffff" bgColorHex="#007bff" icon="search" (clicked)="onSearch()"
+          >Tìm kiếm</lib-btn
+        >
+        <lib-btn icon="autorenew" customType="delete" (clicked)="onRefresh()">Làm mới</lib-btn>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</form>
+
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="emailLog"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalItems"
+    [pageSizeOptions]="pageSizes"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizes"
+    (viewAll)="onViewAll()"
+    (downloadExcel)="downloadExcel($event)"
+    (searchChanged)="onSearchChange($event)"
+    (rowDoubleClick)="onRowDoubleClick($event)"
+  />
+</div>

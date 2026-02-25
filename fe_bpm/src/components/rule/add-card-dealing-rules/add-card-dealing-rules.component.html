@@ -1,0 +1,162 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body p-2">
+    <mat-accordion multi>
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header> Thông tin Rule </mat-expansion-panel-header>
+        <form [formGroup]="formGroup">
+          <div class="row">
+            <div class="col-md-6">
+              <lib-form-field
+                label="Mã Rule chia bài"
+                [labelWidth]="'150px'"
+                for="ruleCode"
+                [control]="getControl('ruleCode')"
+                required
+              >
+                <input
+                  class="form-control-sm"
+                  id="ruleCode"
+                  formControlName="ruleCode"
+                  [ngClass]="{ isDisable: this.isEdit || this.isView }"
+                />
+              </lib-form-field>
+            </div>
+            <div class="col-md-6">
+              <lib-form-field
+                label="Tên Rule chia bài"
+                [labelWidth]="'150px'"
+                for="ruleName"
+                labelRight
+                [control]="getControl('ruleName')"
+                required
+              >
+                <input
+                  class="form-control-sm"
+                  id="ruleName"
+                  formControlName="ruleName"
+                  [ngClass]="{ isDisable: this.isEdit || this.isView }"
+                />
+              </lib-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <lib-form-field
+                label="Mã Rule cấp cha"
+                [labelWidth]="'150px'"
+                for="parentCode"
+                [control]="getControl('parentCode')"
+                required
+              >
+                <select class="form-select form-select-sm" formControlName="parentCode">
+                  <option [ngValue]="null">Tất cả</option>
+                  @for (branch of commonData; track branch.commonCode) {
+                    <option [ngValue]="branch.commonCode">
+                      {{ branch.commonCode }} - {{ branch.commonName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+            <div class="col-md-6">
+              <lib-form-field
+                label="Chi nhánh"
+                [labelWidth]="'150px'"
+                for="orgCode"
+                labelRight
+                [control]="getControl('orgCode')"
+                required
+              >
+                <select class="form-select form-select-sm" formControlName="orgCode">
+                  <option [ngValue]="null">Tất cả</option>
+                  @for (branch of organization; track branch.orgCode) {
+                    <option [ngValue]="branch.orgCode">
+                      {{ branch.orgCode }} - {{ branch.orgName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+        </form>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header> Gán User thuộc Rule </mat-expansion-panel-header>
+        <div class="d-flex justify-content-between">
+          <div class="card w-100">
+            <div class="card-header">
+              <span class="card-title">{{ userNotInRuleTitle }}</span>
+            </div>
+            <div class="p-2 hv-60">
+              <lib-tb-fe
+                [dataTable]="userNotInRule"
+                [columns]="columnsRule"
+                [tbConfig]="tbConfig"
+                [length]="totalUserNotInRule"
+                [pageIndex]="currentPageNotInRule"
+                [pageSize]="pageSizeNotInRule"
+                [isLoading]="isLoading"
+                (selectedChange)="onSelectedUserNotInRuleChange($event)"
+              ></lib-tb-fe>
+            </div>
+          </div>
+
+          <!-- Nút giữa -->
+          <!-- Nút giữa nằm ngang -->
+          <div class="d-flex justify-content-center align-items-center mx-2 gap-2">
+            <lib-btn
+              title-button
+              (click)="moveToInRule()"
+              [disabled]="isView"
+              (keydown.enter)="moveToInRule()"
+              (keydown.space)="moveToInRule()"
+            >
+              >
+            </lib-btn>
+            <lib-btn
+              title-button
+              (click)="moveToNotInRule()"
+              [disabled]="isView"
+              (keydown.enter)="moveToNotInRule()"
+              (keydown.space)="moveToNotInRule()"
+            >
+              <
+            </lib-btn>
+          </div>
+
+          <!-- Bảng phải -->
+
+          <div class="card w-100">
+            <div class="card-header">
+              <span class="card-title">{{ userInRuleTitle }}</span>
+            </div>
+            <div class="p-2 hv-60">
+              <lib-tb-fe
+                [dataTable]="userInRule"
+                [columns]="columnsRule"
+                [tbConfig]="tbConfig"
+                [length]="totalUserInRule"
+                [pageIndex]="currentPageInRule"
+                [pageSize]="pageSizeInRule"
+                [isLoading]="isLoading"
+                (selectedChange)="onSelectedUserInRuleChange($event)"
+              ></lib-tb-fe>
+            </div>
+          </div>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (clicked)="saveData(formGroup.value)"> Lưu </lib-btn>
+    }
+
+    <lib-btn customType="back" (clicked)="closeModal()"> Quay lại </lib-btn>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<form [formGroup]="formGroup">
+  <h3 mat-dialog-title class="dialog-title">Tạo mới Role</h3>
+
+  <div mat-dialog-content class="grid wide">
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="roleName" class="custom-label required">Role name:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="roleName" formControlName="roleName" >
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('roleName')"
+          [label]="'Tên role'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="description" class="custom-label">Description:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="description" formControlName="description" >
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+</form>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Cancel'"
+    [tooltip]="'Cancel'"
+    [icon]="'close'"
+    [size]="'medium'"
+    (onClick)="closeModal()"
+  ></button-flex>
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Thêm mới'"
+      [tooltip]="'Thêm mới'"
+      [icon]="'save'"
+      [size]="'medium'"
+      [color]="'primary'"
+      (onClick)="saveData(formGroup.value)"
+      [disabled]=formGroup.invalid
+    ></button-flex>
+</div>

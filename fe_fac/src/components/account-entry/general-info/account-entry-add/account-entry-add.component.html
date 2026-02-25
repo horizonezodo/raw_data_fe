@@ -1,0 +1,19 @@
+<div>
+  <input-table-config
+    [columns]="columns"
+    [config]="config"
+    [data]="rows"
+    (dataChange)="onTableChange($event)"
+    [expandTemplate]="expandTpl"
+    [isView]="onView(action)"
+  />
+  <ng-template #expandTpl let-row let-rowIndex="rowIndex">
+    <app-account-entry-add-dtl
+      [dataRow]="row"
+      (tableChange)="onDetailChange(rowIndex, $event)"
+      (rowDeleted)="collectDeletedDetailIds($event)"
+    >
+    ></app-account-entry-add-dtl>
+  </ng-template>
+</div>
+

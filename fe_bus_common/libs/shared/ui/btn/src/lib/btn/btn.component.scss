@@ -1,0 +1,81 @@
+.btn-sm {
+  height: 32px;
+  padding: 0 10px !important;
+}
+
+.btn-md {
+  height: 36px;
+  padding: 0 14px !important;
+}
+
+.btn-lg {
+  height: 42px;
+  padding: 0 18px !important;
+}
+
+.icon-sm {
+  font-size: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  padding-right: 4px;
+}
+
+.icon-md {
+  font-size: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  padding-right: 6px;
+}
+
+.icon-lg {
+  font-size: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding-right: 8px;
+}
+
+.text-sm {
+  font-size: 13px;
+}
+
+.text-md {
+  font-size: 16px;
+}
+
+.text-lg {
+  font-size: 20px;
+}
+
+.content {
+  width: 100%;
+  text-align: center;
+}
+
+button.btn-custom {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button.btn-custom:hover:not([disabled]) {
+  background-color: var(--hover-bg-color) !important;
+  color: var(--hover-text-color) !important;
+  border-color: var(--hover-bg-color) !important;
+}
+
+button.btn-custom[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+// Ghi đè các kiểu hover mặc định của Bootstrap
+button.btn-custom.btn-primary:hover,
+button.btn-custom.btn-secondary:hover,
+button.btn-custom.btn-success:hover,
+button.btn-custom.btn-danger:hover,
+button.btn-custom.btn-warning:hover,
+button.btn-custom.btn-info:hover {
+  background-color: var(--hover-bg-color) !important;
+  border-color: var(--hover-bg-color) !important;
+}

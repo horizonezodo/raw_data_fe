@@ -1,0 +1,40 @@
+<div class="modal-container">
+  <lib-title-flex [title]="title"> </lib-title-flex>
+  <div class="body-content p-2 modal-body">
+    <lib-tb-be
+      [tbConfig]="tbConfig"
+      [dataTable]="templates"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [customHeightTable]="'calc(100vh-230px)'"
+      (searchChanged)="onSearchChanged($event)"
+      [preSelectedField]="'isSelect'"
+      (selectedChange)="clickSelect($event)"
+    />
+  </div>
+  <div class="modal-footer d-flex gap-2 mx-2">
+    <lib-btn
+      class="w-80px"
+      customType="save"
+      color="primary"
+      (click)="onSave(true)"
+      (keydown.enter)="onSave(true)"
+      (keydown.space)="onSave(true)"
+    >
+      Lưu
+    </lib-btn>
+    <lib-btn
+      class="w-100px"
+      customType="back"
+      color="warning"
+      (click)="closeModal(true)"
+      (keydown.enter)="closeModal(true)"
+      (keydown.space)="closeModal(true)"
+    >
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

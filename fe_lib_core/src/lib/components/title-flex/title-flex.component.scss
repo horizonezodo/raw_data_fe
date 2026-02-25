@@ -1,0 +1,75 @@
+@use "../../styles/variables.scss" as *;
+
+/* Container */
+.title-flex {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: white;
+  color: $color-text-primary;
+  border-bottom: 1px solid $color-border-default;
+  border-radius: 8px 8px 0 0;
+}
+
+.title-content {
+  display: flex;
+  align-items: center;
+  min-width: 0; /* allow text truncate */
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $color-text-primary;
+  margin-left: 8px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title-divider {
+  height: 16px;
+  width: 1px;
+  background-color: $color-border-default;
+  margin: 0 10px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: $color-text-secondary;
+  max-width: 50vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Right slot (actions) */
+.lib-title-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .title-flex {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 12px;
+  }
+
+  .title-content {
+    width: 100%;
+  }
+
+  .lib-title-button {
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+}

@@ -1,0 +1,116 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <div class="modal-body">
+    <form [formGroup]="form" [ngClass]="{ disabled: isView }" class="p-3">
+
+      <!-- ===== SECTION 1: THÔNG TIN TENANT ===== -->
+      <div class="section-title mb-2">Thông tin Tenant</div>
+
+      <div class="row mb-3 align-items-end">
+        <!-- Tenant Id -->
+        <div class="col-md-8">
+          <lib-form-field label="Tenant Id">
+            <input type="text" formControlName="tenantId" />
+          </lib-form-field>
+        </div>
+
+        <!-- Active -->
+        <div class="col-md-4 ps-3">
+          <lib-form-field label="Active ">
+            <div class="toggle-wrap d-flex align-items-center">
+              <label class="switch" [class.disabled]="isView">
+                <input
+                  type="checkbox"
+                  [checked]="form.get('active')?.value === 'Y'"
+                  (change)="onActiveToggle($event)"
+                  [disabled]="isView"
+                />
+                <span class="slider"></span>
+              </label>
+              <span class="toggle-label">
+                {{ form.get('active')?.value === 'Y'}}
+              </span>
+            </div>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- ===== SECTION 2: CẤU HÌNH DATABASE ===== -->
+      <div class="section-title mb-2">Cấu hình Database</div>
+
+      <!-- DB Type | Driver -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <lib-form-field label="DB Type">
+            <select formControlName="dbType">
+              <option value="">-- Chọn --</option>
+              <option *ngFor="let t of dbTypes" [value]="t.value">
+                {{ t.label }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field label="Driver Class">
+            <input
+              type="text"
+              formControlName="driverClass"
+              readonly
+              [disabled]="isView || isAdd"
+            />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- JDBC URL -->
+      <div class="row mb-3">
+        <div class="col-12">
+          <lib-form-field label="JDBC URL">
+            <input
+              type="text"
+              formControlName="jdbcUrl"
+              readonly
+              [disabled]="isView || isAdd"
+            />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- Username | Password -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <lib-form-field label="Username">
+            <input type="text" formControlName="username" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field label="Password">
+            <input type="password" formControlName="password" />
+          </lib-form-field>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="modal-footer d-flex justify-content-end gap-2">
+    @if (!isView) {
+      <lib-btn class="w-100px"
+               customType="save"
+               (click)="onSubmit()">
+        Lưu
+      </lib-btn>
+    }
+
+    <lib-btn class="w-100px"
+             customType="back"
+             (click)="closeModal(false)">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

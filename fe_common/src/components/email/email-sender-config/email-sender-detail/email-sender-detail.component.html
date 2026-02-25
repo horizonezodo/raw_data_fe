@@ -1,0 +1,44 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <lib-tab-flex
+      [tabs]="tabs"
+      [selectedTabId]="selectedTab"
+      (tabChange)="handleTabChange($event)"
+    >
+      <div class="p-2">
+        @if (selectedTab === 0) {
+        <app-email-sender-detail-config
+          [listBranch]="listBranch"
+          [formGroup]="formGroup"
+          [isView]="isView"
+          [isAdd]="isAdd"
+          [isEdit]="isEdit"
+        >
+        </app-email-sender-detail-config>
+
+        } @if (selectedTab === 1) {
+        <app-email-sender-detail-template
+          [data]="emailTemplate"
+          [formGroup]="formGroup"
+          [isView]="isView"
+          [isAdd]="isAdd"
+          [isEdit]="isEdit"
+          (dataChange)="emailTemplate = $event"
+        >
+        </app-email-sender-detail-template>
+        }
+      </div>
+    </lib-tab-flex>
+  </div>
+  <div class="modal-footer">
+    @if (isAdd || isEdit) {
+    <lib-btn customType="save" (clicked)="onSubmit()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal(false)">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

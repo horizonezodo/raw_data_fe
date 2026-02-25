@@ -1,0 +1,19 @@
+<form class="card" [formGroup]="formFavorite" (ngSubmit)="onSave()">
+  <div class="card-body">
+    <div class="row mb-2">
+      <div class="col-md-12">
+        <lib-form-field label="Số yêu thích của người dùng" [control]="getControl('numberForUser')"
+          [labelWidth]="'200px'">
+          <input type="number" formControlName="numberForUser" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-md-12">
+        <lib-form-field label="Số yêu thích trên menu" [control]="getControl('numberOnMenu')" [labelWidth]="'200px'">
+          <input type="number" formControlName="numberOnMenu" />
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

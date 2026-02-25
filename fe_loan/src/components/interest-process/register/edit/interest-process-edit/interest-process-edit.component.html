@@ -1,0 +1,24 @@
+<lib-bpm-tabs
+  [title]="pageTitle"
+  [bpmData]="interestDetail?.bpmData"
+  [businessTabs]="businessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="interestRegisterService.downloadFile.bind(interestRegisterService)"
+  [mode]="isViewOnly ? 'view' : 'edit'"
+  [bpmActionConfig]="bpmActionConfig"
+  [showAudit]="true"
+  (taskFilesChange)="taskProcessFiles = $event"
+  (deletedFileIdsChange)="deletedFileIds = $event"
+  (tabChange)="handleTabChange($event)"
+>
+  <ng-template #businessTab0>
+    <app-general-info
+      #generalInfo
+      [formBasicInfo]="formBasicInfo"
+      [action]="'edit'"
+      [type]="'register'"
+      [taskProcessFiles]="taskProcessFiles"
+      (taskProcessFilesChange)="taskProcessFiles = $event"
+    />
+  </ng-template>
+</lib-bpm-tabs>

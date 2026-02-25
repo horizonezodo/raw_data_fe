@@ -1,0 +1,160 @@
+.sidebar-menu {
+  flex: 1;
+  padding: 0.5rem 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 0;
+  max-height: calc(100vh - 50px);
+
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  margin: 0.125rem 0;
+
+  .menu-link {
+    display: flex;
+    align-items: center;
+    padding: 0.5625rem 0.75rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border-radius: 6px;
+    margin: 0 0.5rem;
+    border: none;
+    background: transparent;
+    width: calc(100% - 1rem);
+    min-width: 0;
+    text-align: left;
+    box-sizing: border-box;
+
+    .menu-icon {
+      color: #111827;
+      font-size: 1.125rem;
+      width: 20px;
+      height: 20px;
+      margin-right: 0.5rem;
+      flex-shrink: 0;
+    }
+    .menu-title {
+      color: #111827;
+      flex: 1;
+      min-width: 0;
+      font-size: 0.875rem;
+
+      &.fw-bold {
+        font-weight: 600;
+      }
+    }
+
+    &:hover {
+      background-color: #f5f5f5;
+    }
+
+    &.has-active-descendant {
+      background-color: #f5f5f5;
+
+      .menu-arrow {
+        color: #111827;
+      }
+    }
+
+    &.active {
+      color: #009ef7;
+      background-color: #f5f5f5;
+
+      .menu-icon {
+        color: #009ef7;
+      }
+
+      .menu-title {
+        color: #009ef7;
+      }
+    }
+
+    .menu-arrow {
+      font-size: 0.875rem;
+      width: 18px;
+      height: 18px;
+      margin-left: auto;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      color: #111827;
+    }
+
+    :host ::ng-deep .menu-arrow mat-icon {
+      font-size: 0.875rem !important;
+      width: 18px !important;
+      height: 18px !important;
+      line-height: 18px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  &.has-children {
+    > .menu-link .menu-arrow {
+      transform: rotate(0deg);
+    }
+
+    &.expanded > .menu-link .menu-arrow {
+      transform: rotate(90deg);
+    }
+  }
+
+  .menu-sub {
+    max-height: 0;
+    overflow: hidden;
+    padding-left: 1rem;
+    margin-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    transition: max-height 0.3s ease, padding-top 0.3s ease, padding-bottom 0.3s ease;
+    box-sizing: border-box;
+
+    &.expanded {
+      max-height: 1000px;
+      padding-top: 0.125rem;
+      padding-bottom: 0.125rem;
+    }
+
+    .menu-link {
+      padding: 0.5625rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    .menu-title {
+      font-weight: normal;
+    }
+  }
+}

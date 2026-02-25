@@ -1,0 +1,21 @@
+<lib-title-flex [title]="title">
+  <div title-button class="header-content d-flex gap-2" *ngIf="action != 'view'">
+    <lib-btn customType="add" (clicked)="openModal($event)"> Thêm mới </lib-btn>
+    <lib-btn customType="delete" (clicked)="deleteItem()"> Xóa </lib-btn>
+  </div>
+</lib-title-flex>
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="projectTypeTemplates"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [customHeightTable]="'calc(100vh-230px)'"
+    (searchChanged)="onSearchChanged($event)"
+    [preSelectedField]="'isSelect'"
+    (selectedChange)="clickSelect($event)"
+  />
+</div>

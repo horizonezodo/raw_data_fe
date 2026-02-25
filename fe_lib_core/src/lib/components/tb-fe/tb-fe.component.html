@@ -1,0 +1,534 @@
+<div class="tbbe-wrap">
+  @if (tbConfig.showHeader) {
+  <div class="tbbe-header">
+    @if (tbConfig.search) {
+    <div class="container-form-search w-50">
+      <input
+        type="text"
+        class="input-form-search"
+        placeholder="Tìm kiếm..."
+        (keyup)="search($event)"
+        [value]="value"
+      />
+      @if (value !== '') {
+      <mat-icon class="icon-search" (click)="clearInput()" (keydown.enter)="clearInput()" (keydown.space)="clearInput()" tabindex="0"> close </mat-icon>
+      } @else {
+      <mat-icon class="icon-search">search</mat-icon>
+      }
+    </div>
+    }
+
+    <div class="right-header">
+      <div class="button-group">
+        <!-- Dynamic Header Buttons -->
+        @for (button of headerButtons; track button) { @if
+        (isButtonVisible(button)) {
+        <lib-btn
+          [customType]="button.customType"
+          [icon]="button.icon || ''"
+          [bgColorHex]="button.bgColorHex || ''"
+          [colorTextHex]="button.colorTextHex || ''"
+          [disabled]="isButtonDisabled(button)"
+          [tooltip]="button.tooltip || ''"
+          (clicked)="onHeaderButtonClick(button, $event)"
+          class="header-btn"
+        >
+          {{ button.label }}
+        </lib-btn>
+        } } @if (tbConfig.downloadExcel) {
+        <div class="btn-download-excel">
+          <mat-icon (click)="exportExcel()" (keydown.enter)="exportExcel()" (keydown.space)="exportExcel()" tabindex="0">cloud_download</mat-icon>
+        </div>
+        } @if (tbConfig.viewColumn) {
+        <div class="btn-view-column">
+          <mat-icon [matMenuTriggerFor]="columnMenu">view_column</mat-icon>
+        </div>
+        }
+      </div>
+      <!-- Column Toggle Menu -->
+      <mat-menu #columnMenu="matMenu">
+        @for (column of columns; track column.key) {
+        <button mat-menu-item (click)="toggleColumn(column.key)">
+          <mat-checkbox
+            [checked]="isColumnDisplayed(column.key)"
+            (click)="$event.stopPropagation()"
+            (change)="toggleColumn(column.key)"
+            (keydown.enter)="toggleColumn(column.key)"
+            (keydown.space)="toggleColumn(column.key)"
+            tabindex="0"
+          >
+            {{ column.label }}
+          </mat-checkbox>
+        </button>
+        }
+      </mat-menu>
+    </div>
+  </div>
+  }
+  <div
+    class="tbbe-body"
+    [ngClass]="getCustomHeightClass()"
+    [ngStyle]="getCustomHeightStyle()"
+  >
+    <table mat-table [dataSource]="dataSource" matSort>
+      <!-- Checkbox Column -->
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+          @if (!tbConfig.selectedOne) {
+          <mat-checkbox
+            (change)="masterToggle()"
+            [checked]="isAllSelected()"
+            [indeterminate]="selection.hasValue() && !isAllSelected()"
+          ></mat-checkbox>
+          } @if (tbConfig.selectedOne) {
+          <span>*</span>
+          }
+        </th>
+        <td mat-cell *matCellDef="let row">
+          <mat-checkbox
+            (change)="toggleRowSelection(row)"
+            [checked]="selection.isSelected(row)"
+          ></mat-checkbox>
+        </td>
+      </ng-container>
+      <!-- STT -->
+      <ng-container matColumnDef="stt">
+        <th mat-header-cell *matHeaderCellDef>TT</th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          {{ pageIndex * pageSize + i + 1 }}
+        </td>
+      </ng-container>
+
+      <!-- Dynamic Columns -->
+      @for (column of columns; track column.key) {
+      <ng-container [matColumnDef]="column.key">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          [disabled]="!tbConfig.sort"
+          [ngClass]="column.type !== 'number' ? '' : 'long-text-header-number'"
+        >
+          <div
+            class="long-text-header"
+            [matTooltip]="column.label"
+            [ngStyle]="{ width: column.width ? column.width : '110px' }"
+          >
+            {{ column.label }}
+          </div>
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let row; let i = index"
+          matTooltip="{{ column.tooltip ? row[column.key] : '' }}"
+          matTooltipPosition="above"
+          class="clamped-td"
+        >
+          <!-- Nếu là cột highlight -->
+          @if (column.highlight) {
+          <span
+            [ngClass]="getHighlightClass(row[column.key], column)"
+            [ngStyle]="{
+              width: column.highlightWidth || '100px',
+              height: column.highlightHeight || '25px',
+              display: 'inline-flex',
+              'align-items': 'center',
+              'justify-content': 'center',
+              'text-align': 'center',
+              'border-radius': '4px',
+              padding: '2px 6px'
+            }"
+          >
+            @switch (column.type) { @case ('text') {
+            <div style="white-space: pre-wrap; word-wrap: break-word;">{{ row[column.key] }}</div>
+            } @case ('number') {
+            <div
+              class="multiline-ellipsis"
+              style="text-align: right; margin-right: 35px"
+            >
+              {{ row[column.key] | number }}
+            </div>
+            } @case ('date') {
+            <div class="multiline-ellipsis">
+              {{
+                row[column.key]
+                  | date : (column.format ? column.format : "dd/MM/yyyy")
+              }}
+            </div>
+            } @case ('date-time-iso') {
+            <div
+              class="multiline-ellipsis"
+              [innerHTML]="
+                formatDateTimeISO(
+                  row[column.key],
+                  column.isFormatDateTime ? 'dd/MM/yyyy<br>HH:mm:ss' : ''
+                )
+              "
+            ></div>
+            } @case ('link') {
+            <div class="multiline-ellipsis">
+              {{ row[column.key] }}
+            </div>
+            } @default {
+            <div class="multiline-ellipsis">
+              {{ row[column.key] }}
+            </div>
+            } }
+          </span>
+          }
+
+          <!-- Nếu không phải cột highlight -->
+          @if (!column.highlight) { @switch (column.type) { @case ('text') {
+          <div style="white-space: pre-wrap; word-wrap: break-word;">
+            {{ row[column.key] }}
+          </div>
+          } @case ('number') {
+          <div class="multiline-ellipsis">
+            {{ row[column.key] | number }}
+          </div>
+          } @case ('date') {
+          <div class="multiline-ellipsis">
+            {{
+              row[column.key]
+                | date : (column.format ? column.format : "dd/MM/yyyy")
+            }}
+          </div>
+          } @case ('date-time-string') {
+          <div
+            class="multiline-ellipsis"
+            [innerHTML]="
+              formatDateTimeString(
+                row[column.key],
+                column.isFormatDateTime ? 'dd/MM/yyyy<br>HH:mm:ss' : ''
+              )
+            "
+          ></div>
+          } @case ('date-time-iso') {
+          <div
+            class="multiline-ellipsis"
+            [innerHTML]="
+              formatDateTimeISO(
+                row[column.key],
+                column.isFormatDateTime ? 'dd/MM/yyyy<br>HH:mm:ss' : ''
+              )
+            "
+          ></div>
+          } @case ('link') {
+          <button
+            type="button"
+            class="multiline-ellipsis cell-link"
+            (click)="handleLinkClick(row, column, $event)"
+            (keydown.enter)="handleLinkClick(row, column, $event)"
+            (keydown.space)="handleLinkClick(row, column, $event)"
+            tabindex="0"
+          >
+            {{ row[column.key] }}
+          </button>
+          } @case ('combobox') {
+          <div
+            class="multiline-ellipsis cell-link"
+            (click)="handleLinkClick(row, column, $event)"
+            (keydown.enter)="handleLinkClick(row, column, $event)"
+            (keydown.space)="handleLinkClick(row, column, $event)"
+          >
+            <select
+              (change)="onSelect($event, row, column.nameCode, i)"
+              (click)="$event.stopPropagation()"
+              (keydown.enter)="$event.stopPropagation()"
+              (keydown.space)="$event.stopPropagation()"
+              class="form-select-sm"
+              [disabled]="column.disabled ?? false"
+            >
+              <option [value]="">-- Chọn --</option>
+              <option
+                *ngFor="let opt of row[column.key]"
+                [value]="opt.code"
+                [selected]="opt.code === row[column.nameCode!]"
+              >
+                {{ opt.name }}
+              </option>
+            </select>
+          </div>
+          } @case ('date-input') {
+          <div
+            class="multiline-ellipsis cell-link"
+            (click)="handleLinkClick(row, column, $event)"
+            (keydown.enter)="handleLinkClick(row, column, $event)"
+            (keydown.space)="handleLinkClick(row, column, $event)"
+          >
+            <input
+              type="date"
+              [ngModel]="row[column.key] | date : 'yyyy-MM-dd'"
+              (ngModelChange)="row[column.key] = $event"
+              name="{{ column.key }}"
+              #numField1="ngModel"
+              [disabled]="column.disabled ?? false"
+              [ngStyle]="{
+                    width: '100%',
+                    height: '28px',
+                  }"
+            />
+          </div>
+          } @case ('input') {
+          <div class="multiline-ellipsis">
+            @switch (column.typeInput) { @case ('text') {
+            <input
+              type="text"
+              [disabled]="isDisable || column.disabled"
+              [(ngModel)]="row[column.key]"
+              [ngStyle]="{
+                width: '100%',
+                height: '28px'
+              }"
+            />
+            } @case("popup") {
+            <div class="d-flex gap-2">
+              <input
+                type="text"
+                [(ngModel)]="row[column.key]"
+                name="{{ column.key }}"
+                #numField1="ngModel"
+                [disabled]="column.disabled ?? false"
+                [ngStyle]="{
+                          width: '100%',
+                          height: '28px',
+                        }"
+              />
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-ellipsis"
+                style="white-space: nowrap"
+                (click)="handleClick(i)"
+              >
+                …
+              </button>
+            </div>
+            } @case ('number') {
+
+            <input
+              formatNumber
+              type="text"
+              class="no-spinner"
+              [disabled]="isDisable || column.disabled"
+              [(ngModel)]="row[column.key]"
+              [ngStyle]="{
+                width: '65%',
+                height: '28px',
+                'text-align': 'right'
+              }"
+              min="0"
+              step="any"
+               (ngModelChange)="changeInput()"
+            />
+            } @case ('date') {
+            <input
+              type="date"
+              [disabled]="isDisable || column.disabled"
+              [(ngModel)]="row[column.key]"
+              [ngStyle]="{
+                width: '100%',
+                height: '28px'
+              }"
+            />
+            } @default {
+            <input
+              type="text"
+              [disabled]="isDisable || column.disabled"
+              [(ngModel)]="row[column.key]"
+              [ngStyle]="{
+                width: '100%',
+                height: '28px'
+              }"
+            />
+            } }
+          </div>
+          } @case ('select') {
+          <div class="multiline-ellipsis">
+            <select
+              class="tbbe-select"
+              [(ngModel)]="row[column.key]"
+              (click)="$event.stopPropagation()"
+              (keydown.enter)="$event.stopPropagation()"
+              (keydown.space)="$event.stopPropagation()"
+              [disabled]="column.disabled ?? false"
+              tabindex="0"
+            >
+              <option value="">-- Chọn --</option>
+              @for (opt of column.selectOptions ?? []; track opt.value) {
+              <option [ngValue]="opt.value">
+                {{ opt.label }}
+              </option>
+              }
+            </select>
+          </div>
+          } @case ('textarea') {
+          <div>
+            <textarea
+              #textareaElem
+              [disabled]="isDisable || column.disabled"
+              [(ngModel)]="row[column.key]"
+              [rows]="column.rows || 3"
+              [ngStyle]="{
+                width: '100%',
+                resize: 'vertical',
+                overflow: (column.autoResize ?? true) ? 'hidden' : 'auto',
+                boxSizing: 'border-box'
+              }"
+              (input)="(column.autoResize ?? true) ? autoResizeTextarea($event) : null"
+              (ngModelChange)="(column.autoResize ?? true) ? resizeTextareaAfterChange(textareaElem) : null"
+            ></textarea>
+          </div>
+          } @default {
+          <div class="multiline-ellipsis">
+            {{ row[column.key] }}
+          </div>
+          } } }
+        </td>
+      </ng-container>
+      }
+
+      <!-- Actions -->
+      @if (actions.length > 0) {
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef class="text-center">Hành động</th>
+
+        <td mat-cell *matCellDef="let row">
+          @if (isActionVisible(row)) {
+          <!-- CASE 1: Hiển thị từng button riêng -->
+          <div class="action-group">
+            @if (!tbConfig.actionDropdown) { @for (action of actions; track
+            action) {
+            <button
+              type="button"
+              [ngClass]="getActionClass(action)"
+              (click)="action.onClick(row)"
+              class="btn-action"
+            >
+              <mat-icon class="action-icon">
+                {{ getActionIcon(action) }}
+              </mat-icon>
+            </button>
+            } }
+
+            <!-- CASE 2: Hiển thị 1 nút mở Dropdown -->
+            @else {
+            <button
+              mat-icon-button
+              [matMenuTriggerFor]="actionMenu"
+              class="btn-action"
+            >
+              <mat-icon>more_horiz</mat-icon>
+            </button>
+
+            <mat-menu #actionMenu="matMenu">
+              @for (action of actions; track action) {
+              <button mat-menu-item (click)="action.onClick(row)">
+                <mat-icon>{{ getActionIcon(action) }}</mat-icon>
+                <span>{{ action.label }}</span>
+              </button>
+              }
+            </mat-menu>
+            }
+          </div>
+          }
+        </td>
+      </ng-container>
+      }
+
+      <tr mat-header-row *matHeaderRowDef="getColumnNames()"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: getColumnNames()"
+        (click)="onRowClick(row, $event)"
+        (dblclick)="onRowDoubleClick(row)"
+        [class.highlighted]="row.isHighlighted"
+        [class.last-selected-row]="lastSelectedRow === row"
+        [class.row-active-hover]="tbConfig.rowActive"
+        (keydown.enter)="onRowClick(row, $event)"
+        (keydown.space)="onRowClick(row, $event)"
+        tabindex="0"
+      ></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td
+          class="mat-cell text-center my-10 no-data"
+          [attr.colspan]="getColumnNames().length"
+        >
+          Không có dữ liệu
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="tbbe-footer">
+    @if (isLoading) {
+    <mat-progress-bar mode="indeterminate" />
+    } @if (tbConfig.paginator) {
+    <div class="pagination-container border-top">
+      <div class="pagination-left">
+        @if (tbConfig.showTotalRecord) {
+        <span>Tổng cộng: {{ length }} bản ghi</span>
+        }
+      </div>
+
+      <div class="pagination-right">
+        <span>Items per page:</span>
+        <select
+          class="form-select form-select-sm pagination-select"
+          [(ngModel)]="pageSize"
+          (ngModelChange)="onPageSizeChangeWithModel($event)"
+        >
+          @for (size of pageSizeOptions; track size) {
+          <option [value]="size">
+            {{ size }}
+          </option>
+          }
+        </select>
+
+        <button mat-stroked-button class="pagination-btn" (click)="onViewAll()">
+          All
+        </button>
+
+        <span>
+          {{ pageIndex * pageSize + 1 }} -
+          {{ Math.min((pageIndex + 1) * pageSize, length) }} of {{ length }}
+        </span>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn btn btn-icon"
+          [disabled]="pageIndex === 0"
+          (click)="onPageIndexChange(0)"
+        >
+          <mat-icon>first_page</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn btn btn-icon"
+          [disabled]="pageIndex === 0"
+          (click)="onPageIndexChange(pageIndex - 1)"
+        >
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn btn btn-icon"
+          [disabled]="(pageIndex + 1) * pageSize >= length"
+          (click)="onPageIndexChange(pageIndex + 1)"
+        >
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn btn btn-icon"
+          [disabled]="(pageIndex + 1) * pageSize >= length"
+          (click)="onPageIndexChange(totalPages() - 1)"
+        >
+          <mat-icon>last_page</mat-icon>
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body m-2 card p-2">
+    <lib-tb-fe
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [pageSize]="pageSize"
+      (rowDoubleClick)="save($event)"
+    />
+  </div>
+  <div class="modal-footer">
+    <div>
+      <lib-btn
+        icon="arrow_back"
+        bgColorHex="#ffc107"
+        colorTextHex="black"
+        size="sm"
+        (clicked)="closeModal()"
+      >
+        Quay lại
+      </lib-btn>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.item input[type="text"],
+.item input[type="password"] {
+  flex: 1;
+  height: 32px;
+}
+
+.item input[type="button"] {
+  width: 8%;
+  flex: 0 0 auto;
+  padding: 0;
+}
+
+.label{
+  width: 150px !important;
+}

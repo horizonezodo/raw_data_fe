@@ -1,0 +1,58 @@
+.report-form-container {
+  background: #e9eef6;
+
+  .report-form-title {
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 12px;
+  }
+
+  .form-content {
+    // min-height: 400px;
+
+    .tabs {
+      .tab-header {
+        display: flex;
+        flex-wrap: wrap;
+        // border-bottom: 1px solid #e0e0e0;
+
+        .tab {
+          padding: 6px 12px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          background-color: #f1f1f2;
+          border: 1px solid #e0e0e0;
+
+          &:hover {
+            background-color: #dcefff;
+
+            &.disabled {
+              opacity: 0.5;
+              cursor: not-allowed;
+              pointer-events: auto;
+            }
+          }
+
+          &.active {
+            background-color: #00579e;
+            border: 1px solid #00579e;
+            color: white;
+          }
+
+          &.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: auto;
+            background-color: inherit;
+          }
+        }
+      }
+
+      .tab-content {
+        // overflow-y: scroll;
+        // max-height: 70vh;
+      }
+    }
+  }
+}

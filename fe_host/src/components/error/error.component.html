@@ -1,0 +1,45 @@
+<div class="error-container" [ngClass]="themeClass">
+  <div class="error-content">
+    <div class="offline-banner" *ngIf="isOffline">
+      <mat-icon>wifi_off</mat-icon>
+      <span>Mất kết nối mạng. Vui lòng kiểm tra Internet.</span>
+    </div>
+    <div class="error-icon">
+      <mat-icon class="error-icon-large">{{ iconName }}</mat-icon>
+    </div>
+
+    <div class="error-code">{{ errorCode }}</div>
+
+    <h1 class="error-title">{{ errorTitle }}</h1>
+
+    <p class="error-description" *ngIf="errorDescription">
+      {{ errorDescription }}
+    </p>
+
+    <p class="error-missing-path" *ngIf="errorCode === '404' && missingPath">
+      Đường dẫn
+      <span class="error-missing-path__value">{{ missingPath }}</span>
+      không tồn tại hoặc đã bị di chuyển.
+    </p>
+
+    <div class="error-actions">
+      <button class="error-btn error-btn--primary" (click)="onPrimary()" type="button">
+        <mat-icon>home</mat-icon>
+        <span>{{ primaryActionLabel }}</span>
+      </button>
+      <button class="error-btn error-btn--secondary" (click)="onSecondary()" type="button">
+        <mat-icon>arrow_back</mat-icon>
+        <span>{{ secondaryActionLabel }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating particles for animation -->
+  <div class="floating-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+</div>

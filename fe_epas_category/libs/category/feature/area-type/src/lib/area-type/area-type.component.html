@@ -1,0 +1,32 @@
+<!--<lib-card-flex [title]=title>-->
+<lib-title-flex [title]="title" [subtitle]="subTitle">
+  <div title-button>
+    <lib-custom-button-flex
+      [type]="'mat-raised'"
+      [text]="'Thêm mới'"
+      [tooltip]="'Thêm mới'"
+      [icon]="'add'"
+      [size]="'medium'"
+      [customColor]="'0067eb'"
+      (onClick)="openModal($event, 'add')"
+    />
+  </div>
+</lib-title-flex>
+<div class="border-top p-2 pb-0 card-table">
+  <div class="table-be-flex">
+    <lib-tb-be
+      [tbConfig]="tbConfig"
+      [dataTable]="ctgComAreaTypes"
+      [columns]="columns"
+      [actions]="actions"
+      [isLoading]="isLoading"
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [customHeightTable]="'table-not-search'"
+      (downloadExcel)="downloadExcel($event)"
+      (searchChanged)="onSearchChanged($event)"
+      (rowDoubleClick)="openModal($event, 'view')"
+    />
+  </div>
+</div>

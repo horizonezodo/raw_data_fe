@@ -1,0 +1,168 @@
+<!-- <lib-title-flex [title]="title">
+</lib-title-flex> -->
+<div *ngIf="!isEdit && !isView" class="d-flex align-items-center ">
+  <mat-icon color="primary">add</mat-icon>
+  <span class="cus-text text-dark fw-semibold">Thêm mới rule chia bài</span>
+</div>
+<div *ngIf="isEdit" class="d-flex align-items-center">
+  <mat-icon color="primary">edit</mat-icon>
+  <span class="cus-text text-dark fw-semibold">Sửa rule chia bài</span>
+</div>
+<div *ngIf="isView" class="d-flex align-items-center">
+  <mat-icon color="primary">visibility</mat-icon>
+  <span class="cus-text text-dark fw-semibold">Xem rule chia bài</span>
+</div>
+<mat-accordion multi>
+  <mat-expansion-panel [expanded]="true">
+    <mat-expansion-panel-header>
+      <mat-panel-title>Thông tin Rule</mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="mt-4"></div>
+    <form [formGroup]="formGroup">
+      <div class="row">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="label-input-row pb-2">
+              <label class="form-label">Mã Rule chia bài(*):</label>
+              <div class="d-flex flex-column w-100">
+                <input class="form-control-sm" id="ruleCode" formControlName="ruleCode" readonly
+                  [ngClass]="{'isDisable': this.isEdit || this.isView}">
+                <div class="text-danger mt-1"
+                  *ngIf="formGroup.get('ruleCode')?.touched && formGroup.get('ruleCode')?.invalid">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="label-input-row pb-2">
+              <label class="form-label">Tên Rule chia bài(*):</label>
+              <div class="d-flex flex-column w-100">
+                  <input class="form-control-sm" id="ruleName" formControlName="ruleName"
+                [ngClass]="{'isDisable': this.isEdit || this.isView}">
+                <div class="text-danger mt-1"
+                  *ngIf="formGroup.get('ruleName')?.touched && formGroup.get('ruleName')?.invalid">
+                </div>
+              </div>
+            </div>
+        </div>
+        
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="label-input-row">
+              <label class="form-label">Mã Rule cấp cha(*):</label>
+              <div class="d-flex flex-column w-100">
+                <select class="form-select form-select-sm" formControlName="parentCode">
+                  <option value="">-- Chọn loại nghiệp vụ --</option>
+                  <option *ngFor="let common of commonData" [value]="common.commonCode">
+                    {{ common.commonCode }} - {{ common.commonName }}
+                  </option>
+                </select>
+                <div class="text-danger mt-1"
+                  *ngIf="formGroup.get('parentCode')?.touched && formGroup.get('parentCode')?.invalid">
+                  <div *ngIf="formGroup.get('parentCode')?.errors?.['required']">Trường này là bắt buộc.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="label-input-row">
+              <label class="form-label">Chi nhánh(*):</label>
+              <div class="d-flex flex-column w-100" style="padding-left: 11px;">
+                <select class="form-select form-select-sm" formControlName="orgCode">
+                  <option value="">-- Chọn chi nhánh --</option>
+                  <option *ngFor="let org of organization" [value]="org.orgCode">
+                    {{org.orgCode}} - {{org.orgName }}
+                  </option>
+                </select>
+                <div class="text-danger mt-1"
+                  *ngIf="formGroup.get('parentCode')?.touched && formGroup.get('parentCode')?.invalid">
+                  <div *ngIf="formGroup.get('parentCode')?.errors?.['required']">Trường này là bắt buộc.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel [expanded]="true">
+    <mat-expansion-panel-header>
+      <mat-panel-title>Gán User thuộc Rule</mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="mg-top"></div>
+    <div class="grid-row">
+      <div class="grid-col g-l-5 g-md-5 g-sm-12" style="border: 1px solid #ccc;">
+        <div class="service-form-title">
+          {{ userNotInRuleTitle }}
+        </div>
+        <div class="table-responsive">
+          <lib-tb-fe
+            [dataTable]="userNotInRule"
+            [columns]="columnsNotInRule"
+            [tbConfig]="tbConfig"
+            [length]="totalUserNotInRule"
+            [pageIndex]="currentPageNotInRule"
+            [pageSize]="pageSizeNotInRule"
+            [customHeightTable]="'user-table-search'"
+            [isLoading]="isLoading"
+            (selectedChange)="onSelectedUserNotInRuleChange($event)"
+          />
+        </div>
+      </div>
+
+      <div class="grid-col g-l-2 g-md-2 g-sm-12 padding-left-10">
+        <div class="move-btn">
+          <button type="button" class="btn btn-sm btn-icon btn-light-primary me-3" (click)="moveToInRule()"
+            style="border: 1px solid #ccc;" [disabled]="isView" [ngClass]="{
+          'btn-primary': !isView,
+          'btn-light': isView && (userNotInRule.length === 0)
+        }">
+            &gt;
+          </button>
+
+          <button type="button" class="btn btn-sm btn-icon btn-light-primary me-3" style="border: 1px solid #ccc;"
+            (click)="moveToNotInRule()"[disabled]="isView" [ngClass]="{
+          'btn-primary': !isView ,
+          'btn-light': isView && (userInRule.length === 0)
+        }">
+            &lt;
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-col g-l-5 g-md-5 g-sm-12 padding-right-10" style="border: 1px solid #ccc;">
+        <div class="table-responsive">
+          <div class="service-form-title">
+            {{ userInRuleTitle }}
+          </div>
+          <lib-tb-fe
+            [dataTable]="userInRule"
+            [columns]="columnsInRule"
+            [tbConfig]="tbConfig"
+            [length]="totalUserInRule"
+            [pageIndex]="currentPageInRule"
+            [pageSize]="pageSizeInRule"
+            [customHeightTable]="'user-table-search'"
+            [isLoading]="isLoading"
+            (selectedChange)="onSelectedUserInRuleChange($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </mat-expansion-panel>
+</mat-accordion>
+
+
+<div mat-dialog-actions class="dialog-actions action gap-2">
+    <btn *ngIf="!isView" icon="save" colorTextHex="#fff" bgColorHex="#17a2b8" size="sm"  (onClick)="saveData(formGroup.value)">
+      Lưu
+    </btn>
+      <btn icon="arrow_back" bgColorHex="#ffc107" size="sm"  (onClick)="closeModal()">
+      Quay lại
+    </btn>
+</div>

@@ -1,0 +1,246 @@
+<div class="modal-container">
+  <div class="modal-header" style="border-bottom: 1px solid #ccc">
+    <lib-title-flex [title]="title"></lib-title-flex>
+  </div>
+
+  <div class="modal-body">
+    <mat-accordion multi>
+      <mat-expansion-panel
+        [expanded]="isFormExpanded"
+        (opened)="onFormOpened()">
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ title1 }}</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <form [formGroup]="form" style="margin-top: 8px">
+
+          <!-- ROW 1 -->
+          <div class="row">
+            <!-- Tổ chức -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Tổ chức" [required]="true">
+                <select
+                  formControlName="orgCode"
+                  [(ngModel)]="selectedOrgCode"
+                  [disabled]="isDisabledOrgName"
+                  [ngClass]="{
+                              'is-invalid': form.get('orgCode')?.invalid && form.get('orgCode')?.touched
+                            }"
+                >
+                  <option value="" disabled selected>-- Chọn tổ chức --</option>
+                  <option value="allOrg">Tất cả chi nhánh</option>
+
+                  @for (org of comInfOrg; track org.orgCode) {
+                    <option [value]="org.orgCode">{{ org.orgName }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+
+            <!-- Kiểu SLA -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Kiểu SLA">
+                <select
+                  formControlName="slaType"
+                  [disabled]="isDisabledSlaType"
+                  (change)="onSelectChangeSlaType()"
+                >
+                  <option value="" disabled selected>-- Chọn loại SLA --</option>
+                  @for (sla of slaTypes; track sla.code) {
+                    <option [value]="sla.code">{{ sla.name }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+
+          <!-- ROW 2 -->
+          <div class="row">
+            <!-- Quy trình nghiệp vụ -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Quy trình nghiệp vụ" [required]="true">
+                <select
+                  formControlName="processTypeCode"
+                  [disabled]="isDisabledProcess"
+                  (change)="getListTask()"
+                  [ngClass]="{
+                              'is-invalid': form.get('processTypeCode')?.invalid && form.get('processTypeCode')?.touched
+                            }"
+                >
+                  <option value="" disabled selected>-- Chọn quy trình nghiệp vụ --</option>
+
+                  @for (processType of comcfgProcessType; track processType.processTypeCode) {
+                    <option [value]="processType.processTypeCode">
+                      {{ processType.processTypeName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+
+            <!-- Đơn vị tính -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Đơn vị tính">
+                <select
+                  formControlName="unit"
+                  [disabled]="isDisabledUnit"
+                >
+                  <option value="" disabled selected>-- Chọn đơn vị tính --</option>
+
+                  @for (unit of comCommon; track unit.commonCode) {
+                    <option [value]="unit.commonCode">{{ unit.commonName }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+
+          <!-- ROW 3 -->
+          <div class="row">
+            <!-- Loại cảnh báo -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Loại cảnh báo" [required]="true">
+                <select
+                  formControlName="slaWarningType"
+                  [disabled]="isDisabledSlaWarningType"
+                  (change)="onSelectChangeSlaWarningType()"
+                  [ngClass]="{
+                              'is-invalid': form.get('slaWarningType')?.invalid && form.get('slaWarningType')?.touched
+                            }"
+                >
+                  <option value="" disabled selected>-- Chọn loại cảnh báo --</option>
+
+                  @for (type of slaWarningTypes; track type.code) {
+                    <option [value]="type.code">{{ type.name }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+
+            <!-- Thời gian tính SLA -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Thời gian tính SLA" [required]="true">
+                <input
+                  type="number"
+                  formControlName="slaMaxDuration"
+                  [ngClass]="{
+                              'is-invalid':
+                                form.get('slaMaxDuration')?.invalid &&
+                                form.get('slaMaxDuration')?.touched
+                            }"
+                />
+              </lib-form-field>
+            </div>
+          </div>
+
+          <!-- ROW 4 -->
+          <div class="row">
+            <!-- % cảnh báo -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Phần trăm cảnh báo (%)">
+                <input
+                  type="number"
+                  formControlName="slaWarningPercent"
+                  [readonly]="isReadOnly"
+                  [ngClass]="{
+                              'is-invalid':
+                                form.get('slaWarningPercent')?.invalid &&
+                                form.get('slaWarningPercent')?.touched
+                            }"
+                />
+              </lib-form-field>
+            </div>
+
+            <!-- Thời gian cảnh báo -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Thời gian cảnh báo">
+                <input
+                  type="number"
+                  formControlName="slaWarningDuration"
+                  [readonly]="isReadOnly"
+                  [ngClass]="{
+                              'is-invalid':
+                                (form.get('slaWarningDuration')?.invalid &&
+                                  form.get('slaWarningDuration')?.touched) ||
+                                (form.errors?.['slaDurationInvalid'] &&
+                                  form.get('slaWarningDuration')?.touched)
+                            }"
+                />
+              </lib-form-field>
+            </div>
+          </div>
+
+          <!-- ROW 5 -->
+          <div class="row">
+            <!-- Ngày hiệu lực -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Ngày hiệu lực" [required]="true">
+                <input
+                  type="date"
+                  formControlName="effectiveDate"
+                  [ngClass]="{
+                              'is-invalid':
+                                form.get('effectiveDate')?.invalid && form.get('effectiveDate')?.touched
+                            }"
+                />
+              </lib-form-field>
+            </div>
+
+            <!-- Trạng thái -->
+            <div class="col-md-6">
+              <lib-form-field [labelWidth]="'160px'" label="Trạng thái" [required]="true">
+                <select
+                  formControlName="isActive"
+                  [disabled]="isDisabledIsActive"
+                  [ngClass]="{
+                              'is-invalid':
+                                form.get('isActive')?.invalid &&
+                                form.get('isActive')?.touched
+                            }"
+                >
+                  <option value="" disabled selected>-- Chọn trạng thái --</option>
+
+                  @for (active of isActive; track active.code) {
+                    <option [value]="active.code">{{ active.name }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+
+        </form>
+      </mat-expansion-panel>
+    </mat-accordion>
+    <mat-accordion multi class="mt-4">
+      <mat-expansion-panel
+        [expanded]="isTaskExpanded"
+        (opened)="onTaskOpened()"
+        class="custom-panel no-padding-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Danh sách tác vụ</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div class="p-2 h-100">
+          <lib-tb-fe
+            #taskTable
+            [dataTable]="taskListData"
+            [columns]="columnFes"
+            [tbConfig]="optionFes"
+            [isLoading]="isLoading"
+            [pageIndex]="currentPage"
+            [pageSize]="pageSize"
+            [length]="taskListData.length"
+          />
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+  </div>
+  <div class="modal-footer p-2">
+    @if (!isView) {
+      <lib-btn customType="save" (clicked)="onSubmit()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal()">Quay lại</lib-btn>
+  </div>
+</div>
+

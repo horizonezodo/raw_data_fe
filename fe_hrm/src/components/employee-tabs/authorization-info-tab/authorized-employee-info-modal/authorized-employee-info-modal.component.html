@@ -1,0 +1,88 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form class="card p-2 m-2" [formGroup]="formGroup">
+      <div class="row">
+        <div class="col-md-8">
+          <lib-form-field
+            [labelWidth]="'180px'"
+            [label]="'Mã NV nhận ủy quyền'"
+            [control]="getControl('authFromEmployeeCode')"
+            required
+          >
+            <div class="d-flex gap-1">
+              <input type="text" formControlName="authFromEmployeeCode" readonly />
+              <button (click)="openChoseEmployee()" class="btn btn-sm btn-outline-secondary">
+                ...
+              </button>
+            </div>
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            [labelWidth]="'180px'"
+            [label]="'Thông tin chi tiết'"
+            [control]="getControl('employeeDetailInfo')"
+          >
+            <textarea formControlName="employeeDetailInfo" rows="4" readonly></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-1">
+          <lib-form-field
+            [labelWidth]="'180px'"
+            [label]="'Quyết định ủy quyền số'"
+            [control]="getControl('authDecisionNo')"
+            required
+          >
+            <input type="text" formControlName="authDecisionNo" maxlength="128" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-4 mb-1">
+          <lib-form-field
+            [labelWidth]="'180px'"
+            [label]="'Ngày hiệu lực'"
+            [control]="getControl('validFrom')"
+            required
+            labelRight
+          >
+            <input type="date" formControlName="validFrom" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-4 mb-1">
+          <lib-form-field
+            [labelWidth]="'180px'"
+            [label]="'Ngày hết hiệu lực'"
+            [control]="getControl('validTo')"
+            labelRight
+          >
+            <input type="date" formControlName="validTo" />
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            [labelWidth]="'180px'"
+            [label]="'Nội dung ủy quyền'"
+            [control]="getControl('authContent')"
+            required
+          >
+            <input type="text" formControlName="authContent" maxlength="512" />
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (clicked)="save()"> Lưu </lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="cancel()">Quay lại</lib-btn>
+  </div>
+</div>

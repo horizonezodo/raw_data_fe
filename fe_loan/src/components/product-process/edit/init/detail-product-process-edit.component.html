@@ -1,0 +1,29 @@
+<div class="modal-container">
+  <div class="modal-header">{{ isEdit ? 'Chỉnh sửa sản phẩm' : 'Xem thông tin sản phẩm' }}</div>
+  <div class="modal-body">
+    <lib-bpm-tabs
+      [bpmData]="bpmData"
+      [businessTabs]="visibleBusinessTabs"
+      [processFilesTemplate]="processFilesTemplate"
+      [downloadFileFn]="productBaseService.downloadFile.bind(productBaseService)"
+      [bpmActionConfig]="isEdit ? bpmActionConfig : undefined"
+      [mode]="isEdit ? 'edit' : 'view'"
+      [showAudit]="true"
+      [showActivityLog]="false"
+      (taskFilesChange)="taskProcessFiles = $event"
+      (deletedFileIdsChange)="deletedFileIds = $event"
+      (tabChange)="handleTabChange($event)"
+    >
+      <ng-template #businessTab0>
+        <app-general-info
+          #generalInfo
+          [formBasicInfo]="formBasicInfo"
+          [isView]="!isEdit"
+          [initialDetails]="currentDetails"
+          [taskProcessFiles]="taskProcessFiles"
+          (taskProcessFilesChange)="taskProcessFiles = $event"
+        />
+      </ng-template>
+    </lib-bpm-tabs>
+  </div>
+</div>

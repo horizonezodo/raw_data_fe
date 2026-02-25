@@ -1,0 +1,21 @@
+<lib-title-flex [title]="subtitle"></lib-title-flex>
+<div class="card p-4 card-table">
+
+    <table-be-flex
+        [data]="dataTable"
+        [columns]="columns"
+        [options]="options"
+        [isLoading]=isLoading
+        (searchItems)="onSearchAll($event)"
+        (rowClick)="onRowClick($event)">
+    </table-be-flex>
+  <div class="table-divider"></div>
+    <mat-paginator
+        [length]="totalItems"
+        [pageIndex]="currentPage"
+        [pageSizeOptions]="pageSizes"
+        showFirstLastButtons
+        [pageSize]="pageSize"
+        (page)="onPageChange($event)">
+    </mat-paginator>
+</div>

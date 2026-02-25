@@ -1,0 +1,272 @@
+<div content-body>
+  <lib-title-flex [title]="title" />
+  <div class="card p-4 card-table">
+    <div class="table-be-flex">
+       <form [formGroup]="form" class="advanced-search-form">
+      <div class="mat-accordion-header">
+        <mat-accordion multi>
+          <mat-expansion-panel class="custom-panel" [expanded]="true">
+            <mat-expansion-panel-header>
+              <div>
+                <mat-panel-title>Thông tin chung</mat-panel-title>
+              </div>
+            </mat-expansion-panel-header>
+           
+              <div class="container-fluid">
+                <div class="row mb-2 mt-2">
+                  <div class="col-md-6">
+                    <div class="row align-items-center">
+                      <label class="col-4 col-form-label col-form-label-sm"
+                        >Mã loại xếp hạng (*):</label
+                      >
+                      <div class="col-8">
+                        <input  
+                          class="form-control form-control-sm"
+                          formControlName="scoringTypeCode"
+                           [ngClass]="{
+                           'is-invalid':
+                            form.get('scoringTypeCode')?.invalid &&
+                            form.get('scoringTypeCode')?.touched
+                           }"  
+                          />
+                         <div
+                          *ngIf="
+                          form.get('scoringTypeCode')?.errors?.['required'] &&
+                          form.get('scoringTypeCode')?.touched
+                          "
+                          class="text-danger"
+                          >
+                          Mã loại xếp hạng là bắt buộc.
+                        </div>
+
+              <div
+                *ngIf="
+    !form.get('scoringTypeCode')?.errors?.['required'] &&
+    form.get('scoringTypeCode')?.errors?.['isExist'] &&
+    form.get('scoringTypeCode')?.touched
+  "
+                class="text-danger"
+              >
+                Mã loại xếp hạng đã tồn tại.
+              </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                 <div class="row mb-2">
+                  <div class="col-md-12">
+                    <div class="row align-items-center">
+                      <label class="col-2 col-form-label col-form-label-sm"
+                        >Tên loại xếp hạng (*):</label
+                      >
+                      <div class="col-10">
+                        <input  
+                          class="form-control form-control-sm"
+                          formControlName="scoringTypeName"
+                          [ngClass]="{
+                           'is-invalid':
+                            form.get('scoringTypeName')?.invalid &&
+                            form.get('scoringTypeName')?.touched
+                           }"  
+                        />
+                         <div
+                          *ngIf="
+                          form.get('scoringTypeName')?.errors?.['required'] &&
+                          form.get('scoringTypeName')?.touched
+                          "
+                          class="text-danger"
+                          >
+                          Tên loại xếp hạng là bắt buộc.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-2">
+                  <div class="col-md-12">
+                    <div class="row">
+                      <label class="col-2 col-form-label col-form-label-sm"
+                        >Mô tả:</label
+                      >
+                      <div class="col-10">
+                        <textarea
+                          class="form-control form-control-sm"
+                          formControlName="description"
+                          rows="3"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+           
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+      <div class="mat-accordion-header">
+        <mat-accordion multi>
+          <mat-expansion-panel class="custom-panel" [expanded]="true">
+            <mat-expansion-panel-header>
+              <mat-panel-title>Thông tin cấu hình</mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mt-3"></div>
+
+            <!-- Nội dung hiển thị khi mở -->
+             <div class="container-fluid">
+                <div class="row mb-2">
+                  <div class="col-md-12">
+                    <div class="row align-items-center">
+                      <label class="col-2 col-form-label col-form-label-sm"
+                        >SQL thu thập dữ liệu:</label
+                      >
+                      <div class="col-10">
+                        <input  
+                          class="form-control form-control-sm"
+                          formControlName="sqlDataCollection"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+<div class="row mb-2">
+  <div class="col-md-12">
+    <div class="row align-items-center">
+      <label class="col-2 col-form-label col-form-label-sm">
+        Mẫu biểu thu thập:
+      </label>
+      <div class="col-10 d-flex align-items-center">
+        
+        <!-- Input file -->
+        <input
+          *ngIf="!selectedFileTemplateCollectionCode"
+          type="file"
+          class="form-control form-control-sm dashed-border"
+        
+          accept=".xls, .xlsx, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          (change)="onFileSelected($event)"
+        />
+        
+        <input type="hidden" formControlName="templateCollectionCode" />
+
+        <!-- Hiển thị khi đã chọn file -->
+       <div class="position-relative w-100" *ngIf="selectedFileTemplateCollectionCode">
+  <input 
+    type="text" 
+    class="form-control pe-5 file-name-input dashed-border" 
+    [value]="selectedFileTemplateCollectionCode?.name" 
+    placeholder="Chưa chọn tệp" 
+    readonly
+    [disabled]="isView"
+  />
+  
+  <button *ngIf="!isView"
+    type="button" 
+    class="btn btn-sm btn-outline-danger position-absolute top-50 end-0 translate-middle-y me-1" 
+    (click)="removeFile()" 
+    style="border: none; background: transparent;"
+  >
+    <i class="bi bi-x-circle"></i>
+  </button>
+  
+</div>
+
+
+
+      </div>
+      <div class="col-md-12" *ngIf="isCheckFileTemplateCollection">
+        <label class="col-2"></label>
+        <small class="text-muted fst-italic" >
+    Chọn tập tin XLSX có kích thước tối đa 30KB.
+  </small>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+                <div class="row mb-2">
+                  <div class="col-md-12">
+                    <div class="row align-items-center">
+                      <label class="col-2 col-form-label col-form-label-sm"
+                        >SQL in chấm điểm:</label
+                      >
+                      <div class="col-10">
+                        <input
+                          class="form-control form-control-sm"
+                          formControlName="sqlCalcResult"/>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+<div class="row mb-2">
+  <div class="col-md-12">
+    <div class="row align-items-center">
+      <label class="col-2 col-form-label col-form-label-sm">
+        Mẫu biểu chấm điểm:
+      </label>
+      <div class="col-10 d-flex align-items-center">
+        
+        <!-- Input file -->
+        <input
+          *ngIf="!selectedFileTemplateResultCode"
+          type="file"
+          class="form-control form-control-sm dashed-border"
+          
+          accept=".xls, .xlsx, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          (change)="onFileSelected1($event)"
+        />
+        <input type="hidden" formControlName="templateResultCode" />
+
+        <!-- Hiển thị khi đã chọn file -->
+       <div class="position-relative w-100" *ngIf="selectedFileTemplateResultCode">
+  <input 
+    type="text" 
+    class="form-control pe-5 file-name-input dashed-border" 
+    [value]="selectedFileTemplateResultCode?.name" 
+    placeholder="Chưa chọn tệp" 
+    readonly
+    [disabled]="isView"
+  />
+  <button *ngIf="!isView"
+    type="button" 
+    class="btn btn-sm btn-outline-danger position-absolute top-50 end-0 translate-middle-y me-1" 
+    (click)="removeFile1()" 
+    style="border: none; background: transparent;"
+  >
+    <i class="bi bi-x-circle"></i>
+  </button>
+</div>
+
+
+      </div>
+        <div class="col-md-12" *ngIf="isCheckFileTemplateResult">
+        <label class="col-2"></label>
+         <small class="text-muted fst-italic">
+    Chọn tập tin XLSX có kích thước tối đa 30KB.
+  </small>
+  
+      </div>
+    </div>
+  </div>
+</div>
+
+              </div>
+           
+
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+       </form>
+    </div>
+  </div>
+</div>
+<div class="form-footer">
+  <btn *ngIf="!isView" class="w-80px" customType="save" (onClick)="onSubmit()">
+    Lưu
+  </btn>
+  <btn class="w-100px" customType="back" (onClick)="closeModal(false)">
+    Quay lại
+  </btn>
+</div>

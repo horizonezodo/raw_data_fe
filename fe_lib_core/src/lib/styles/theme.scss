@@ -1,0 +1,12 @@
+@use "@angular/material" as mat;
+@use "./variables.scss" as *;
+
+:root {
+  @include mat.checkbox-overrides(
+    (
+      selected-focus-icon-color: $primary,
+      selected-hover-icon-color: $primary,
+      selected-icon-color: $primary,
+    )
+  );
+}

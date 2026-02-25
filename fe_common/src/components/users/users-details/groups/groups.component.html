@@ -1,0 +1,18 @@
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Danh sách nhóm người dùng</span>
+  </div>
+  <div class="p-2 hv-60">
+    <lib-tb-fe
+      [tbConfig]="tbConfig"
+      [dataTable]="groupData"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [headerButtons]="headerButtons"
+      (selectedChange)="onSelectedChange($event)"
+    />
+  </div>
+</div>

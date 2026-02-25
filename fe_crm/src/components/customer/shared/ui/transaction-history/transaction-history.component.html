@@ -1,0 +1,17 @@
+<div class="card h-100">
+  <div class="card-header">
+    <div class="card-title">Lịch sử giao dịch</div>
+  </div>
+  <div class="card-body">
+    <lib-tb-fe
+      [dataTable]="histories || []"
+      [tbConfig]="tbConfig"
+      [columns]="columns"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      [length]="histories?.length || 0"
+      [isLoading]="false"
+    />
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="email-sender-config-container">
+  <div class="card m-4 p-4">
+    <lib-table-select
+      [data]="emailTemplate"
+      [columns]="columns"
+      [config]="config"
+      [actions]="actions"
+    >
+    </lib-table-select>
+
+    <mat-paginator
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizes"
+      showFirstLastButtons
+      (page)="onPageChange($event)"
+    >
+    </mat-paginator>
+  </div>
+</div>

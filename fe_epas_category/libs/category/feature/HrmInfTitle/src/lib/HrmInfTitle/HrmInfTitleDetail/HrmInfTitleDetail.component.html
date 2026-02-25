@@ -1,0 +1,235 @@
+<div class="form-header">{{ title }}</div>
+<form [formGroup]="formTitle" class="form-body">
+  <div class="m-3">
+    <div class="card-body">
+      <div class="row mt-4">
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mã chức danh (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+               
+                formControlName="titleCode"
+                class="form-control form-control-sm"
+                [ngClass]="{
+                  'is-invalid':
+                    formTitle.get('titleCode')?.invalid &&
+                    formTitle.get('titleCode')?.touched
+                }"
+              />
+              <div
+                *ngIf="
+    formTitle.get('titleCode')?.errors?.['required'] &&
+    formTitle.get('titleCode')?.touched
+  "
+                class="error-message"
+              >
+                Mã chức danh là bắt buộc.
+              </div>
+
+              <div
+                *ngIf="
+    !formTitle.get('titleCode')?.errors?.['required'] &&
+    formTitle.get('titleCode')?.errors?.['isExist'] &&
+    formTitle.get('titleCode')?.touched
+  "
+                class="error-message"
+              >
+                Mã chức danh đã tồn tại.
+              </div>
+              <!-- <div
+                  class="error-message"
+                  *ngIf="
+                    formTitle.get('titleCode')?.invalid &&
+                    formTitle.get('titleCode')?.touched
+                  "
+                >
+                  Mã chức danh là bắt buộc.
+                </div> -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-end">Tên chức danh (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="titleName"
+                class="form-control form-control-sm"
+              />
+              <div
+                class="error-message"
+                *ngIf="
+                  formTitle.get('titleName')?.invalid &&
+                  formTitle.get('titleName')?.touched
+                "
+              >
+                Tên chức danh là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mã đơn vị (*):</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="orgCode"
+              >
+                <option *ngFor="let x of lstOrganization" [value]="x.orgCode">
+                  {{ x.orgCode }} - {{ x.orgName }}
+                </option>
+              </select>
+
+              <div
+                class="error-message"
+                *ngIf="
+                  formTitle.get('orgCode')?.invalid &&
+                  formTitle.get('orgCode')?.touched
+                "
+              >
+                Mã đơn vị là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mã chức vụ (*):</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="positionCode"
+              >
+                <option *ngFor="let x of lstPosition" [value]="x.positionCode">
+                  {{ x.positionCode }} - {{ x.positionName }}
+                </option>
+              </select>
+
+              <div
+                class="error-message"
+                *ngIf="
+                  formTitle.get('positionCode')?.invalid &&
+                  formTitle.get('positionCode')?.touched
+                "
+              >
+                Mã chức vụ là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Trình độ:</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="educaionLevel"
+              >
+                <option *ngFor="let x of lstCommon" [value]="x.commonCode">
+                  {{ x.commonName }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Vai trò trong tổ chức:</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="investorRole"
+              >
+                <option *ngFor="let x of lstCommon2" [value]="x.commonCode">
+                  {{ x.commonName }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Trạng thái (*):</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="isDelete"
+              >
+                <option value="1">Hiệu lực</option>
+                <option value="0">Hết hiệu lực</option>
+              </select>
+              <div
+                class="error-message"
+                *ngIf="
+                  formTitle.get('isDelete')?.invalid &&
+                  formTitle.get('isDelete')?.touched
+                "
+              >
+                Trạng thái là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Chức năng nhiệm vụ:</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="functionTask"
+                class="form-control form-control-sm"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mô tả:</label>
+            <div class="control-container">
+              <textarea
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                class="form-control form-control-sm"
+                formControlName="description"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div class="form-footer d-flex gap-1">
+  <btn *ngIf="!isView" customType="save" (onClick)="onSubmit()"> Lưu</btn>
+  <btn customType="back" (onClick)="closeModal(false)"> Quay lại</btn>
+</div>

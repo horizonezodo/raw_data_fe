@@ -1,0 +1,15 @@
+<div class="h-100">
+  <app-sheet-process-layout
+    [inputBpmData]="bpmDataDetail()"
+    [title]="title"
+    mode="EDIT"
+    [taskId]="taskId"
+    [downloadFileFn]="downloadFileFn"
+    [selectedTabId]="selectedTab"
+    (tabChange)="selectedTab = $event"
+    (deletedFileIdsChange)="deletedFileIds = $event"
+    [(taskProcessFiles)]="taskProcessFiles"
+    [bpmActionConfig]="bpmActionConfig"
+  >
+  </app-sheet-process-layout>
+</div>

@@ -1,0 +1,145 @@
+<div [formGroup]="formGroup">
+  <div class="row">
+    <div class="col-md-3 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Số hộ nghèo'"
+        [control]="getControl('poorHouseholdBookNo')"
+      >
+        <input type="text" formControlName="poorHouseholdBookNo" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-9 d-flex align-items-center mb-1">
+      <div class="form-checkbox">
+        <label class="d-flex align-items-center">
+          <input type="checkbox" formControlName="isPoorHousehold" />
+          <span>Là hộ nghèo</span>
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-3 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Loại khách hàng'"
+        [control]="getControl('segmentType')"
+      >
+        <select formControlName="segmentType">
+          @for (item of segmentTypeList; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+    <div class="col-md-3 mb-1">
+      <lib-form-field
+        [labelWidth]="'160px'"
+        [label]="'Mã phân loại'"
+        [control]="getControl('segmentCode')"
+        labelRight
+      >
+        <select formControlName="segmentCode">
+          @for (item of segmentCodeList; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+    <div class="col-md-3 mb-1">
+      <lib-form-field
+        [labelWidth]="'160px'"
+        [label]="'Xếp hạng'"
+        [control]="getControl('segmentRankCode')"
+        labelRight
+      >
+        <select formControlName="segmentRankCode">
+          @for (item of segmentRankCodeList; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Nghề nghiệp'"
+        [control]="getControl('profession')"
+      >
+        <input type="text" formControlName="profession" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-3 mb-1">
+      <lib-form-field
+        [labelWidth]="'160px'"
+        [label]="'Chức vụ nơi công tác'"
+        [control]="getControl('jobTitle')"
+        labelRight
+      >
+        <input type="text" formControlName="jobTitle" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-3 mb-1">
+      <lib-form-field
+        [labelWidth]="'160px'"
+        [label]="'Thời gian công tác'"
+        [control]="getControl('workTimeValue')"
+        labelRight
+      >
+        <div class="d-flex align-items-center gap-2">
+          <input min="1" class="w-50" type="number" formControlName="workTimeValue" />
+          <select class="w-50" formControlName="workTimeUnit">
+            <option value="WORK_MONTHS">Tháng</option>
+            <option value="WORK_YEARS">Năm</option>
+          </select>
+        </div>
+      </lib-form-field>
+    </div>
+    <div class="col-md-3 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Loại HĐLĐ'"
+        [control]="getControl('contractType')"
+        labelRight
+      >
+        <input type="text" formControlName="contractType" />
+      </lib-form-field>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Nơi công tác'"
+        [control]="getControl('workplace')"
+      >
+        <input type="text" formControlName="workplace" />
+      </lib-form-field>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 mb-1">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Địa chỉ công tác'"
+        [control]="getControl('workAddress')"
+      >
+        <input type="text" formControlName="workAddress" />
+      </lib-form-field>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <lib-form-field
+        [labelWidth]="'140px'"
+        [label]="'Ghi chú'"
+        [control]="getControl('description')"
+      >
+        <lib-textarea formControlName="description" [rows]="3" />
+      </lib-form-field>
+    </div>
+  </div>
+</div>

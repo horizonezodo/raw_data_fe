@@ -1,0 +1,99 @@
+<lib-side-bar-flex>
+  <div sidebar-header>
+    <form [formGroup]="sidebarFormGroup">
+      <select
+        class="form-select form-select-sm form-profile"
+        formControlName="orgCode"
+        (change)="onOrgCodeChange($event)"
+      >
+        <option [value]="''">Tất cả chi nhánh</option>
+        <option
+          *ngFor="let branch of organizations"
+          [value]="branch.orgCode"
+        >
+          {{ branch.orgName }}
+        </option>
+      </select>
+    </form>
+  </div>
+  <div sidebar-body>
+    <div
+      style="margin-top: 8px; max-height: calc(100vh - 200px); overflow-y: auto"
+    >
+      <div class="d-flex items-center justify-content-between">
+        <!-- Loại khu vực -->
+        <mat-checkbox
+          color="primary"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+          [checked]="isAllSelected()"
+          (change)="toggleSelectAll($event.checked)"
+        >
+          <b>Phân hệ</b>
+        </mat-checkbox>
+        <button
+          mat-icon-button
+          (click)="isExpandBusModule()"
+          class="no-style-btn"
+        >
+          <mat-icon>
+            {{
+              busModulesExpanded
+                ? 'keyboard_arrow_up'
+                : 'keyboard_arrow_down'
+            }}
+          </mat-icon>
+        </button>
+      </div>
+      <div *ngIf="busModulesExpanded" style="margin-left: 16px">
+        <div *ngFor="let busModule of busModules">
+          <mat-checkbox
+            color="primary"
+            [checked]="moduleCodes.includes(busModule.moduleCode!)"
+            (change)="
+              onBusModuleCheckboxChange(busModule.moduleCode!, $event.checked)
+            "
+            >{{ busModule.moduleName }}
+          </mat-checkbox>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div content-body>
+    <lib-title-flex [title]="title" [subtitle]="subTitle">
+  <div title-button>
+    <div class="lib-title-button">
+      <btn customType="add" (onClick)="openModal(undefined, 'add')">
+        Thêm mới
+      </btn>
+    </div>
+  </div>
+</lib-title-flex>
+<div class="border-top p-2 pb-0 card-table">
+  <div class="table-be-flex">
+    <lib-tb-be
+      [tbConfig]="tbConfig"
+      [dataTable]="ctgCfgInterestRate"
+      [columns]="columns"
+      [actions]="actions"
+      [isLoading]="isLoading"
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [customHeightTable]="'table-not-search'"
+      (downloadExcel)="downloadExcel($event)"
+      (searchChanged)="onSearchChanged($event)"
+      (rowDoubleClick)="openModal($event, 'view')"
+    />
+  </div>
+</div>
+  </div>
+</lib-side-bar-flex>
+
+  
+

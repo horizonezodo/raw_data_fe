@@ -1,0 +1,304 @@
+<div class="form-header">{{ title }}</div>
+<form [formGroup]="formCreditInst" class="form-body">
+  <div class="m-3">
+    <div class="card-body">
+      <div class="row mt-4">
+        <div class="col-md-4 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mã tổ chức (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+                formControlName="creditInstCode"
+                class="form-control form-control-sm"
+                [ngClass]="{
+                  'is-invalid':
+                    formCreditInst.get('creditInstCode')?.invalid &&
+                    formCreditInst.get('creditInstCode')?.touched
+                }"
+              />
+              <div
+                *ngIf="
+    formCreditInst.get('creditInstCode')?.errors?.['required'] &&
+    formCreditInst.get('creditInstCode')?.touched
+  "
+                class="error-message"
+              >
+                Mã tổ chức là bắt buộc.
+              </div>
+
+              <div
+                *ngIf="
+    !formCreditInst.get('creditInstCode')?.errors?.['required'] &&
+    formCreditInst.get('creditInstCode')?.errors?.['isExist'] &&
+    formCreditInst.get('creditInstCode')?.touched
+  "
+                class="error-message"
+              >
+                Mã tổ chức đã tồn tại.
+              </div>
+              <!-- <div
+                class="error-message"
+                *ngIf="
+                  formCreditInst.get('creditInstCode')?.invalid &&
+                  formCreditInst.get('creditInstCode')?.touched
+                "
+              >
+                Mã tổ chức là bắt buộc.
+              </div> -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8 d-flex flex-column">
+          <div class="item">
+            <label class="label text-end">Tên tổ chức (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="creditInstName"
+                class="form-control form-control-sm"
+              />
+              <div
+                class="error-message"
+                *ngIf="
+                  formCreditInst.get('creditInstName')?.invalid &&
+                  formCreditInst.get('creditInstName')?.touched
+                "
+              >
+                Tên tổ chức là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Địa chỉ (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="address"
+                class="form-control form-control-sm"
+              />
+              <div
+                class="error-message"
+                *ngIf="
+                  formCreditInst.get('address')?.invalid &&
+                  formCreditInst.get('address')?.touched
+                "
+              >
+                Địa chỉ là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 d-flex flex-column">
+          <div class="item">
+            <label class="label text-end">Trạng thái (*):</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="isDelete"
+              >
+                <option value="1">Hiệu lực</option>
+                <option value="0">Hết hiệu lực</option>
+              </select>
+              <div
+                class="error-message"
+                *ngIf="
+                  formCreditInst.get('isDelete')?.invalid &&
+                  formCreditInst.get('isDelete')?.touched
+                "
+              >
+                Địa chỉ là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Tên viết tắt:</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="creditInstShortName"
+                class="form-control form-control-sm"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 d-flex flex-column">
+          <div class="item">
+            <label class="label text-end">Số điện thoại:</label>
+            <div class="control-container">
+              <input
+                type="tel"
+                inputmode="numeric"
+                pattern="[0-9]{0,15}"
+                maxlength="15"
+                formControlName="phoneNumber"
+                class="form-control form-control-sm text-end"
+                [ngClass]="{ disabled: isView }"
+                [ngClass]="{
+                  'is-invalid':
+                    formCreditInst.get('phoneNumber')?.invalid &&
+                    formCreditInst.get('phoneNumber')?.touched
+                }"
+                (input)="onPhoneInput($event, 'phoneNumber')"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 d-flex flex-column">
+          <div class="item">
+            <label class="label text-end">Email:</label>
+            <div class="control-container">
+              <input
+                type="email"
+                [ngClass]="{ disabled: isView }"
+                formControlName="email"
+                class="form-control form-control-sm"
+              />
+              <!-- <div
+                  class="error-message"
+                  *ngIf="
+                    formCreditInst.get('email')?.invalid &&
+                    formCreditInst.get('email')?.touched
+                  "
+                >
+                  Email là bắt buộc.
+                </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Số giấy phép:</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="licenseNo"
+                class="form-control form-control-sm"
+              />
+              <!-- <div
+                  class="error-message"
+                  *ngIf="
+                    formCreditInst.get('licenseNo')?.invalid &&
+                    formCreditInst.get('licenseNo')?.touched
+                  "
+                >
+                  Số giấy phép là bắt buộc.
+                </div> -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 d-flex flex-column">
+          <div class="item">
+            <label class="label text-end">Ngày cấp:</label>
+            <div class="control-container">
+              <input
+                type="date"
+                [ngClass]="{ disabled: isView }"
+                formControlName="licenseDate"
+                class="form-control form-control-sm"
+              />
+              <!-- <div
+                  class="error-message"
+                  *ngIf="
+                    formCreditInst.get('licenseDate')?.invalid &&
+                    formCreditInst.get('licenseDate')?.touched
+                  "
+                >
+                  Ngày cấp là bắt buộc.
+                </div> -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 d-flex flex-column">
+          <div class="item">
+            <label class="label text-end">Mã số thuế:</label>
+            <div class="control-container">
+              <input
+                type="tel"
+                inputmode="numeric"
+                pattern="[0-9]{0,15}"
+                maxlength="15"
+                [ngClass]="{ disabled: isView }"
+                formControlName="taxCode"
+                class="form-control form-control-sm text-end"
+                (input)="onPhoneInput($event, 'taxCode')"
+              />
+              <!-- <div
+                  class="error-message"
+                  *ngIf="
+                    formCreditInst.get('taxtCode')?.invalid &&
+                    formCreditInst.get('taxtCode')?.touched
+                  "
+                >
+                  Mã số thuế là bắt buộc.
+                </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Website:</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="website"
+                class="form-control form-control-sm"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Ghi chú:</label>
+            <div class="control-container">
+              <textarea
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                class="form-control form-control-sm"
+                formControlName="description"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- </mat-expansion-panel>
+    </mat-accordion> -->
+  </div>
+</form>
+
+<div class="form-footer d-flex gap-1">
+  <btn *ngIf="!isView" customType="save" (onClick)="onSubmit()"> Lưu</btn>
+  <btn customType="back" (onClick)="closeModal(false)"> Quay lại</btn>
+</div>

@@ -1,0 +1,174 @@
+<div class="smd-form-container">
+  <div class="smd-form-title">
+    {{ title }}
+  </div>
+  <form [formGroup]="formGroup">
+    <div class="form-content">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Menu ID(*):</label>
+            <div class="col-md-8">
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="menuId"
+              />
+              <div
+                *ngIf="
+                  formGroup.get('menuId')?.invalid &&
+                  formGroup.get('menuId')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small *ngIf="formGroup.get('menuId')?.errors?.['required']">
+                  Menu ID là bắt buộc.
+                </small>
+                <small *ngIf="formGroup.get('menuId')?.errors?.['maxlength']">
+                  Menu ID không được vượt quá 128 ký tự.
+                </small>
+                <small *ngIf="formGroup.get('menuId')?.errors?.['pattern']"
+                  >Menu ID không đúng định dạng (chỉ gồm chữ, số, dấu chấm, dấu
+                  gạch dưới).</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="currMenuName" class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm text-md-end"
+              >Menu cha:</label
+            >
+            <div class="col-md-8">
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                [value]="currMenuName"
+                disabled
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Tên Menu(*):</label>
+        <div class="col-md-10">
+          <input
+            type="text"
+            class="form-control form-control-sm"
+            formControlName="menuName"
+          />
+          <div
+            *ngIf="
+              formGroup.get('menuName')?.invalid &&
+              formGroup.get('menuName')?.touched
+            "
+            class="text-danger mt-1"
+          >
+            <small *ngIf="formGroup.get('menuName')?.errors?.['required']">
+              Tên Menu là bắt buộc.
+            </small>
+            <small *ngIf="formGroup.get('menuName')?.errors?.['maxlength']">
+              Tên Menu không được vượt quá 256 ký tự.
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Thứ tự:</label>
+            <div class="col-md-8">
+              <input
+                type="number"
+                class="form-control form-control-sm"
+                formControlName="sortNumber"
+                min="0"
+              />
+              <div
+                *ngIf="
+                  formGroup.get('sortNumber')?.invalid &&
+                  formGroup.get('sortNumber')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small *ngIf="formGroup.get('sortNumber')?.errors?.['min']">
+                  Thứ tự phải lớn hơn hoặc bằng 0.
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm text-md-end">Icon:</label>
+            <div class="col-md-8">
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="icon"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Đường dẫn(*):</label>
+        <div class="col-md-10">
+          <input
+            class="form-control form-control-sm"
+            formControlName="menuUrl"
+          />
+          <div
+            *ngIf="
+              formGroup.get('menuUrl')?.invalid &&
+              formGroup.get('menuUrl')?.touched
+            "
+            class="text-danger mt-1"
+          >
+            <small *ngIf="formGroup.get('menuUrl')?.errors?.['required']">
+              Đường dẫn là bắt buộc.
+            </small>
+            <small *ngIf="formGroup.get('menuUrl')?.errors?.['maxlength']">
+              Đường dẫn không được vượt quá 256 ký tự.
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Mô tả:</label>
+        <div class="col-md-10">
+          <textarea
+            class="form-control form-control-sm"
+            rows="3"
+            formControlName="description"
+          ></textarea>
+          <div
+            *ngIf="
+              formGroup.get('description')?.invalid &&
+              formGroup.get('description')?.touched
+            "
+            class="text-danger mt-1"
+          >
+            <small *ngIf="formGroup.get('description')?.errors?.['maxlength']">
+              Mô tả không được vượt quá 512 ký tự.
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="form-footer">
+    <btn *ngIf="isAdd || isEdit" customType="save" (onClick)="onSubmit()">
+      Lưu
+    </btn>
+    <btn customType="back" (onClick)="closeModal(false)"> Quay lại </btn>
+  </div>
+</div>

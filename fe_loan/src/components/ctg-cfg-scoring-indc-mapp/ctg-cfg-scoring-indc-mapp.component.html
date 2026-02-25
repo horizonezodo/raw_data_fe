@@ -1,0 +1,25 @@
+<lib-title-flex [title]="title">
+  <div title-button>
+    <div class="lib-title-button d-flex gap-1 justify-content-center">
+      <lib-btn customType="save" icon="save" (clicked)="onSave()">Lưu kết hợp</lib-btn>
+      <lib-btn customType="delete" icon="delete" (clicked)="onDelete()">Xóa mapping</lib-btn>
+    </div>
+  </div>
+</lib-title-flex>
+<div class="p-2 pb-0 card-table gap-2 d-flex" style="width: 81vw">
+  <div class="card p-1 col-md-4 md-4">
+    <lib-scoring-type (rowSelected)="onRowSelected($event)"></lib-scoring-type>
+  </div>
+  <div class="card p-1 col-md-4 md-4">
+    <lib-scoring-indc-group
+      [selectedRow]="selectedRow"
+      (rowGroupSelected)="onGroupRowSelected($event)"
+    ></lib-scoring-indc-group>
+  </div>
+  <div class="card p-1 col-md-4 md-4">
+    <lib-scoring-indc
+      [selectedGroupRow]="selectedGroupRow"
+      (listChanged)="onListReceived($event)"
+    ></lib-scoring-indc>
+  </div>
+</div>

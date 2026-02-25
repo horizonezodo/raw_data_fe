@@ -1,0 +1,123 @@
+<form [formGroup]="formGroup">
+  <ng-container *ngIf="!isView && !isEdit">
+    <h3 mat-dialog-title class="dialog-title">Tạo mới xã | phường</h3>
+  </ng-container>
+  <ng-container *ngIf="isView">
+    <h3 mat-dialog-title class="dialog-title">Chi tiết xã | phường</h3>
+  </ng-container>
+  <ng-container *ngIf=isEdit>
+    <h3 mat-dialog-title class="dialog-title">Cập nhật xã | phường</h3>
+  </ng-container>
+  <div mat-dialog-content class="grid wide">
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="countryCode" class="custom-label required">Mã quốc gia:
+        </label>
+        <mat-form-field  appearance="outline" id="countryCode" class="form-field small-input">
+          <mat-select formControlName="countryCode">
+            <mat-option *ngFor="let countryCode of countryCodes" [value]="countryCode">
+              {{countryCode}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('countryCode')"
+          [label]="'Mã quốc gia'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="provinceCode" class="custom-label required">Mã tỉnh thành:
+        </label>
+        <mat-form-field  appearance="outline" id="provinceCode" class="form-field small-input">
+          <mat-select formControlName="provinceCode">
+            <mat-option *ngFor="let provinceCode of provinceCodes" [value]="provinceCode">
+              {{provinceCode}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('provinceCode')"
+          [label]="'Mã tỉnh thành'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="districtCode" class="custom-label required">Mã quận | huyện:
+        </label>
+        <mat-form-field  appearance="outline" id="districtCode" class="form-field small-input">
+          <mat-select formControlName="districtCode">
+            <mat-option *ngFor="let districtCode of districtCodes" [value]="districtCode">
+              {{districtCode}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('districtCode')"
+          [label]="'Mã quận | huyện'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="wardCode" class="custom-label required">Mã xã | phường:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="wardCode" formControlName="wardCode">
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('wardCode')"
+          [label]="'Mã xã | phường'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="wardName" class="custom-label required">Tên xã | phường:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="wardName" formControlName="wardName">
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('wardName')"
+          [label]="'Tên xã | phường'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="shortName" class="custom-label">Tên viết tắt:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="shortName" formControlName="shortName">
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('shortName')"
+          [label]="'Tên viết tắt'">
+        </errors-flex>
+      </div>
+    </div>
+  </div>
+</form>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Đóng'"
+    [tooltip]="'Đóng'"
+    [icon]="'close'"
+    [size]="'medium'"
+    (onClick)="closeModal()"
+  ></button-flex>
+  <ng-container *ngIf="!isView">
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Lưu thông tin'"
+      [tooltip]="'Lưu thông tin'"
+      [icon]="'save'"
+      [size]="'medium'"
+      [color]="'primary'"
+      (onClick)="saveData(formGroup.value)"
+      [disabled]= false
+    ></button-flex>
+  </ng-container>
+</div>
+

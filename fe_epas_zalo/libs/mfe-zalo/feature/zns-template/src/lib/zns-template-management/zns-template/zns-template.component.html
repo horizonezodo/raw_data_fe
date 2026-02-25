@@ -1,0 +1,115 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"> </lib-title-flex>
+<div class="m-4">
+  <div class="mat-accordion-header">
+    <mat-accordion multi>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <div class="search-title">
+            <mat-icon>search</mat-icon>
+            <mat-panel-title>Điều kiện tìm kiếm</mat-panel-title>
+          </div>
+        </mat-expansion-panel-header>
+        <form [formGroup]="formSearch">
+          <div class="grid wide">
+            <div class="form-container">
+              <div class="form-col">
+                <div class="form-row">
+                  <label>Loại nội dung mẫu:</label>
+                  <select
+                    class="form-input form-input-icon"
+                    formControlName="maLoaiMau"
+                  >
+                    <option
+                      *ngFor="let maLoaiMau of listNoiDungMau"
+                      [value]="maLoaiMau.value"
+                    >
+                      {{ maLoaiMau.name }}
+                    </option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label>Trạng thái mẫu:</label>
+                  <select
+                    class="form-input form-input-icon"
+                    formControlName="tthaiZns"
+                  >
+                    <option
+                      *ngFor="let tthaiZns of listTrangThaiMau"
+                      [value]="tthaiZns.value"
+                    >
+                      {{ tthaiZns.name }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-col">
+                <div class="form-row">
+                  <label>Trạng thái nghiệp vụ:</label>
+                  <select
+                    class="form-input form-input-icon"
+                    formControlName="tthaiNvu"
+                  >
+                    <option
+                      *ngFor="let tthaiNvu of listTrangThaiNVu"
+                      [value]="tthaiNvu.value"
+                    >
+                      {{ tthaiNvu.name }}
+                    </option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label>Tên đơn vị:</label>
+                  <ng-select
+                    [items]="listTenDonVi"
+                    bindLabel="name"
+                    bindValue="value"
+                    class="form-select zns-template"
+                    [searchable]="true"
+                    [clearable]="false"
+                    formControlName="maDvi"
+                    (change)="onMaDviChange($event)"
+                  >
+                  </ng-select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="search-action">
+          <button-flex
+            [type]="'mat-raised'"
+            [text]="'Tìm kiếm'"
+            [tooltip]="'Tìm kiếm'"
+            [icon]="'search'"
+            [size]="'medium'"
+            [color]="'primary'"
+            (onClick)="onSearch()"
+          />
+          <button-flex
+            [type]="'mat-raised'"
+            [text]="'Làm mới'"
+            [tooltip]="'Làm mới'"
+            [icon]="'refresh'"
+            [size]="'medium'"
+            [color]="'accent'"
+            (onClick)="onRefresh()"
+          />
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <table-be-flex
+    [data]="data"
+    [columns]="columns"
+    [options]="options"
+    [pageSize]="pageSize"
+    [isLoading]="isLoading"
+    [totalItems]="totalItems"
+    (addClick)="openModal()"
+    (searchItems)="onSearchAll($event)"
+    (pageChange)="onPageChange($event)"
+    (downloadExcel)="downloadExcel($event)"
+    (syncData)="openSyncDataModal()"
+  />
+</div>

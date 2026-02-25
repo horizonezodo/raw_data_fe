@@ -1,0 +1,92 @@
+.item {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 9px;
+
+  .label {
+    margin-top: 7px;
+    width: 130px;
+    font-size: 13px;
+    font-weight: 500;
+    // white-space: nowrap;
+    flex-shrink: 0;
+    text-align: end;
+  }
+
+  .control-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .error-message {
+    color: #d9534f;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+}
+
+.form-footer{
+    justify-content: end;
+    padding-right: 10px;
+    padding-bottom: 5px;
+    border-top: none;
+}
+
+@media (max-width: 1400px) {
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .label {
+      width: auto !important;
+      text-align: start !important;
+    }
+
+    .form-control,
+    .form-select {
+      width: 100%;
+    }
+  }
+}
+
+.disabled {
+    pointer-events: none;
+    background-color: #e9ecef; 
+  color: #8b8888;
+  border: 1px solid #cccccc; 
+ 
+  }
+
+  .form-header{
+    height: 32px;
+    font-size: 16px;
+    font-weight: 500;
+    border-bottom: 1px solid #ebe1e1;
+    margin-top: 10px;
+    padding-left: 10px;
+  }
+
+  .card-body{
+    border: 1px solid #ebe1e1;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+  }
+
+  .form-body {
+  overflow-y: auto;
+  max-height: calc(100vh - 180px);
+  padding-right: 8px;
+}
+
+@media (max-width: 768px) {
+  .form-body {
+    max-height: calc(100vh - 120px);
+  }
+}

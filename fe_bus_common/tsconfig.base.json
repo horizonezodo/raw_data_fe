@@ -1,0 +1,100 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": ".",
+    "outDir": "./dist/out-tsc",
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "noImplicitReturns": false,
+    "noFallthroughCasesInSwitch": true,
+    "sourceMap": true,
+    "declaration": false,
+    "downlevelIteration": true,
+    "experimentalDecorators": true,
+    "moduleResolution": "node",
+    "importHelpers": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "es2022",
+    "module": "es2022",
+    "lib": ["es2018", "dom"],
+    "paths": {
+      "@dash-board": [
+        "apps/dashboard/src/app/pages/dashboard/dashboard.module"
+      ],
+      "@env/*": ["apps/dashboard/src/environments/*"],
+      "@menu-management": [
+        "apps/dashboard/src/app/modules/management-menu/management-menu.module"
+      ],
+      "@mf-app/shared/assets": ["libs/shared/assets/src/index.ts"],
+      "@mfe/service-common": ["libs/shared/data-access/src/index.ts"],
+      "admin/data-access": ["libs/dashboard/data-access/src/index.ts"],
+      "auth": ["libs/dashboard/feature/auth/src/index.ts"],
+      "bpmn-modeler": ["libs/shared/ui/bpmn-modeler/src/index.ts"],
+      "btn": ["libs/shared/ui/btn/src/index.ts"],
+      "bus-common/btn": ["libs/shared/ui/btn/src/index.ts"],
+      "bus-common/table-select": ["libs/shared/ui/table-select/src/index.ts"],
+      "button-flex": ["libs/shared/ui/button-flex/src/index.ts"],
+      "card-flex": ["libs/shared/ui/card-flex/src/index.ts"],
+      "confirm-dialog": ["libs/shared/ui/confirm-dialog/src/index.ts"],
+      "constants": ["libs/mfe-bus-common/constants/src/index.ts"],
+      "core": ["libs/shared/core/src/index.ts"],
+      "custom-paginator": [
+        "libs/mfe-bus-common/ui/custom-paginator/src/index.ts"
+      ],
+      "dashboard-constants": ["libs/dashboard/constants/src/index.ts"],
+      "dashboard-reports": [
+        "libs/mfe-bus-common/feature/dashboard-reports/src/index.ts"
+      ],
+      "data-access": ["libs/mfe-bus-common/data-access/src/index.ts"],
+      "date-flex": ["libs/shared/ui/date-flex/src/index.ts"],
+      "environment": ["libs/dashboard/environments/src/index.ts"],
+      "environments": ["libs/mfe-bus-common/environments/src/index.ts"],
+      "errors-dialog": ["libs/shared/ui/errors-dialog/src/index.ts"],
+      "errors-flex": ["libs/shared/ui/errors-flex/src/index.ts"],
+      "feature": ["libs/mfe-bus-common/feature/src/index.ts"],
+      "layout-sidebar-dynamic": [
+        "libs/shared/ui/layout-sidebar-dynamic/src/index.ts"
+      ],
+      "menu-tree-select": ["libs/shared/ui/menu-tree-select/src/index.ts"],
+      "mfe-bus-common/Module": [
+        "apps/mfe-bus-common/src/app/remote-entry/entry.module.ts"
+      ],
+      "option": ["libs/mfe-bus-common/feature/option/src/index.ts"],
+      "process-monitor": [
+        "libs/mfe-bus-common/feature/process-monitor/src/index.ts"
+      ],
+      "regex": ["libs/shared/common/src/index.ts"],
+      "report-extraction": [
+        "libs/mfe-bus-common/feature/report-extraction/src/index.ts"
+      ],
+      "report-group": ["libs/mfe-bus-common/feature/report-group/src/index.ts"],
+      "report-param-base": [
+        "libs/mfe-bus-common/feature/report-param-base/src/index.ts"
+      ],
+      "report-templates": [
+        "libs/mfe-bus-common/feature/report-templates/src/index.ts"
+      ],
+      "side-bar-flex": ["libs/shared/ui/side-bar-flex/src/index.ts"],
+      "tab-flex": ["libs/shared/ui/tab-flex/src/index.ts"],
+      "table-be": ["libs/shared/ui/table-be/src/index.ts"],
+      "table-be-flex": ["libs/shared/ui/table-be-flex/src/index.ts"],
+      "table-flex": ["libs/shared/ui/table-flex/src/index.ts"],
+      "tb-be": ["libs/shared/ui/tb-be/src/index.ts"],
+      "tb-fe": ["libs/shared/ui/tb-fe/src/index.ts"],
+      "title-filter-date": ["libs/shared/ui/title-filter-date/src/index.ts"],
+      "title-flex": ["libs/shared/ui/title-flex/src/index.ts"],
+      "tree-dynamic": ["libs/shared/ui/tree-dynamic/src/index.ts"],
+      "tree-flex": ["libs/shared/ui/tree-flex/src/index.ts"]
+    },
+    "rootDir": "."
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "exclude": ["node_modules", "tmp"]
+}

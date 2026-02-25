@@ -1,0 +1,32 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle">
+  <div title-button>
+    <div class="lib-button-group">
+      <btn icon="add" colorTextHex="#fff" bgColorHex="#007bff" size="sm" (onClick)="openModal()">
+        Thêm mới
+      </btn>
+    </div>
+
+  </div>
+</lib-title-flex>
+<div class="card pa-4 card-table">
+  <div class="table-be-flex">
+    <div class="mat-accordion-header">
+      <mat-accordion multi>
+       
+      </mat-accordion>
+    </div>
+
+  <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="ruleData"
+        [columns]="columns"
+        [actions]="actions"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        [pageIndex]="currentPage"
+        [pageSize]="pageSize"
+        [customHeightTable]="'table-not-search'"
+        (downloadExcel)="downloadExcel($event)"
+        (searchChanged)="onSearchData($event)"
+      />
+</div>

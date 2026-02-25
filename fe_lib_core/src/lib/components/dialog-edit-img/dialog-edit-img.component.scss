@@ -1,0 +1,237 @@
+.dei-dialog-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 90vh;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+// Header
+.dei-dialog-header {
+  padding: 10px 16px;
+  background: #4c5fd4;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+// Body
+.dei-dialog-body {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background: #f8fafc;
+}
+
+// Upload Area
+.dei-upload-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  border: 3px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: inherit;
+
+  &:hover {
+    border-color: #667eea;
+    background: #f8fafc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .dei-upload-content {
+    text-align: center;
+    padding: 40px;
+
+    .dei-upload-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    p {
+      margin: 0 0 24px 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .dei-file-requirements {
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      text-align: left;
+
+      p {
+        margin: 0 0 4px 0;
+        font-size: 13px;
+        color: #475569;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        strong {
+          color: #1e293b;
+        }
+      }
+    }
+  }
+}
+
+// Error Message
+.dei-error-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #991b1b;
+  margin-bottom: 16px;
+
+  .dei-error-icon {
+    color: #991b1b;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+// Loading State
+.dei-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #64748b;
+
+  .dei-loading-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    animation: dei-spin 1s linear infinite;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+@keyframes dei-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Cropper Container
+.dei-cropper-container {
+  background: #ffffff;
+  border-radius: 12px;
+
+  ::ng-deep {
+    .ngx-icr-container {
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .ngx-icr-overlay {
+      border-radius: 8px;
+    }
+  }
+
+  // Controls
+  .dei-controls {
+    padding: 10px;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+
+      &:hover:not(:disabled) {
+        background-color: rgba(0, 0, 0, 0.04);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #667eea;
+        outline-offset: 2px;
+      }
+
+      &:disabled,
+      &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .dei-size-info {
+    font-size: small;
+    text-align: center;
+
+    .dei-size-limit {
+      font-size: small;
+    }
+  }
+}
+
+// Footer
+.dei-dialog-footer {
+  padding: 10px 16px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

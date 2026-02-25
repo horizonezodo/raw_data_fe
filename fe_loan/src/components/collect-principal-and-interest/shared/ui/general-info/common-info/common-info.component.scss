@@ -1,0 +1,52 @@
+/* container của 2 panel */
+.panel-container {
+  display: flex;
+  align-items: stretch; /* làm 2 khung cao bằng nhau */
+}
+
+/* left panel chiếm phần lớn */
+.left-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* đường kẻ dọc bên phải ngăn cách với right-panel */
+  border-right: 1px solid #ccc;
+}
+
+/* right panel nhỏ hơn */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bỏ border của mat-expansion-panel */
+.left-panel,
+.bottom-panel,
+.right-panel {
+  ::ng-deep mat-expansion-panel {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent;
+  }
+}
+
+/* mat-expansion-panel phải giãn chiều cao */
+.left-panel mat-expansion-panel,
+.right-panel mat-expansion-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* content của expansion panel giãn ra */
+::ng-deep mat-expansion-panel .mat-expansion-panel-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* nội dung bên trong panel giãn đều */
+.box-wrapper {
+  flex: 1;
+}

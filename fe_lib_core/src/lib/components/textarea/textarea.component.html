@@ -1,0 +1,14 @@
+<div class="textarea-wrapper">
+  <textarea class="textarea-input" [class.error]="isOverLimit" [placeholder]="placeholder" [rows]="rows"
+    [disabled]="disabled" [readonly]="readonly" [required]="required" [maxLength]="maxLength || undefined"
+    [value]="value" (input)="onInput($event)" (blur)="onBlur()"></textarea>
+  <div class="char-counter">
+    <span [class.near-limit]="isNearLimit && !isOverLimit" [class.over-limit]="isOverLimit">
+      @if (maxLength) {
+      {{ currentLength }} / {{ maxLength }}
+      } @else {
+      {{ currentLength }}
+      }
+    </span>
+  </div>
+</div>

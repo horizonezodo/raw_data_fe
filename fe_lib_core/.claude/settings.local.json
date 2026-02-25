@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/marella/material-icons/main/_data/codepoints.json\" -o \"d:\\\\gitlab\\\\epas\\\\a\\\\fe_lib_core\\\\temp-codepoints.json\")",
+      "Bash(node generate-icons.js)"
+    ]
+  }
+}

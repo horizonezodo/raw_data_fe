@@ -1,0 +1,29 @@
+<h3 mat-dialog-title class="dialog-title">Danh sách Role Assign</h3>
+<div mat-dialog-content class="grid wide">
+  <table-flex
+    [data]=roleData
+    [columns]=columns
+    [options]="options"
+    [isLoading]=isLoading>
+  </table-flex>
+</div>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Cancel'"
+    [tooltip]="'Cancel'"
+    [icon]="'close'"
+    [size]="'medium'"
+    (onClick)="closeModal()"
+  ></button-flex>
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Assign'"
+    [tooltip]="'Assign'"
+    [icon]="'save'"
+    [size]="'medium'"
+    [color]="'primary'"
+    (onClick)="assign()"
+  ></button-flex>
+</div>
+

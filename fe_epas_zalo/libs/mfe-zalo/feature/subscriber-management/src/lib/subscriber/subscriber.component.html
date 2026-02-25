@@ -1,0 +1,108 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle">
+</lib-title-flex>
+    <div class="mat-accordion-header mx-4">
+    <mat-accordion multi>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <div class="search-title">
+                    <mat-icon>search</mat-icon>
+                    <mat-panel-title>Điều kiện tìm kiếm</mat-panel-title>
+                </div>
+            </mat-expansion-panel-header>
+            <form [formGroup]="formSearch">
+                <div class="grid wide">
+                    <div class="grid-row">
+                        <div class="grid-col g-l-6 g-md-6 g-sm-12">
+                            <div class="label-input-row">
+                                <label class="form-label">Gói dịch vụ:</label>
+                                <select class="form-select form-select-sm" formControlName="maGoiDvu">
+                                    <option *ngFor="let tenGoiDvu of listTenGoiDvu" [value]="tenGoiDvu.value">
+                                        {{ tenGoiDvu.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid-col g-l-6 g-md-6 g-sm-12">
+                            <div class="label-input-row">
+                                <label class="form-label">Trạng thái:</label>
+                                <select class="form-select form-select-sm" formControlName="tthaiNvu">
+                                    <option *ngFor="let tthai of listTThaiNvu" [value]="tthai.value">
+                                        {{ tthai.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-row">
+                        <div class="grid-col g-l-6 g-md-6 g-sm-12">
+                            <div class="label-input-row ">
+                                <label class="form-label">Từ ngày đăng ký:</label>
+                                <input type="date" class="form-control form-control-sm"
+                                       formControlName="tuNgayDky"/>
+                            </div>
+                        </div>
+                        <div class="grid-col g-l-6 g-md-6 g-sm-12">
+                            <div class="label-input-row ">
+                                <label class="form-label">Đến ngày đăng ký</label>
+                                <input type="date" class="form-control form-control-sm"
+                                       formControlName="denNgayDky"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-row">
+                        <div class="grid-col g-l-6 g-md-6 g-sm-12">
+                            <div class="label-input-row ">
+                                <label class="form-label">Từ ngày đến hạn:</label>
+                                <input type="date" class="form-control form-control-sm"
+                                       formControlName="tuNgayHetHluc"/>
+                            </div>
+                        </div>
+                        <div class="grid-col g-l-6 g-md-6 g-sm-12">
+                            <div class="label-input-row ">
+                                <label class="form-label">Đến ngày đến hạn:</label>
+                                <input type="date" class="form-control form-control-sm"
+                                       formControlName="ngayHetHluc"/>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+            <div class="search-action">
+                <button-flex
+                        [type]="'mat-raised'"
+                        [text]="'Tìm kiếm'"
+                        [tooltip]="'Tìm kiếm'"
+                        [icon]="'search'"
+                        [size]="'medium'"
+                        [color]="'primary'"
+                        (onClick)="onSearch()"
+                ></button-flex>
+                <button-flex
+                        [type]="'mat-raised'"
+                        [text]="'Làm mới'"
+                        [tooltip]="'Làm mới'"
+                        [icon]="'refresh'"
+                        [size]="'medium'"
+                        [color]="'accent'"
+                        (onClick)="onRefresh()"
+                ></button-flex>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+</div>
+<div class="card mx-4 p-4">
+    <table-be-flex
+        [data]=data
+        [columns]=columns
+        [options]="options"
+        [isLoading]=isLoading
+        (addClick)="openModal()"
+        (searchItems)="onSearchAll($event)"
+        (downloadExcel)="downloadExcel($event) "
+        [pageSize]="pageSize"
+        [totalItems]="totalItems"
+        (pageChange)="onPageChange($event)">
+</table-be-flex>
+</div>

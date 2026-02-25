@@ -1,0 +1,22 @@
+<div class="modal-container">
+  <div class="modal-header">Chọn quyền truy cập</div>
+  <div class="modal-body">
+    <div class="card m-2 p-2">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="roleData"
+        [columns]="columns"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        [pageIndex]="currentPage"
+        [pageSize]="pageSize"
+        (searchChanged)="onSearchChanged($event)"
+        (selectedChange)="onSelectedChange($event)"
+      />
+    </div>
+  </div>
+  <div class="modal-footer">
+    <lib-btn customType="save" (clicked)="assign()">Chọn</lib-btn>
+    <lib-btn customType="back" (clicked)="closeModal()">Quay lại</lib-btn>
+  </div>
+</div>

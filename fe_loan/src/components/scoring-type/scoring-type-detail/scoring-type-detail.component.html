@@ -1,0 +1,206 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="form" class="p-2">
+      <div class="mat-accordion-header">
+        <mat-accordion>
+          <mat-expansion-panel class="custom-panel" [expanded]="true">
+            <mat-expansion-panel-header>
+              <div>
+                <mat-panel-title>Thông tin chung</mat-panel-title>
+              </div>
+            </mat-expansion-panel-header>
+
+            <div class="container-fluid">
+              <div class="row mb-2 mt-2">
+                <div class="col-md-6">
+                  <lib-form-field
+                    label="Mã loại xếp hạng"
+                    for="scoringTypeCode"
+                    labelWidth="170px"
+                    [control]="getControl('scoringTypeCode')"
+                    required
+                  >
+                    <input type="text" id="scoringTypeCode" formControlName="scoringTypeCode" />
+                  </lib-form-field>
+                </div>
+              </div>
+
+              <div class="row mb-2">
+                <div class="col-md-12">
+                  <lib-form-field
+                    label="Tên loại xếp hạng"
+                    for="scoringTypeName"
+                    labelWidth="170px"
+                    [control]="getControl('scoringTypeName')"
+                    required
+                  >
+                    <input type="text" id="scoringTypeName" formControlName="scoringTypeName" />
+                  </lib-form-field>
+                </div>
+              </div>
+
+              <div class="row mb-2">
+                <div class="col-md-12">
+                  <lib-form-field
+                    label="Mô tả "
+                    for="description"
+                    labelWidth="170px"
+                    [control]="getControl('description')"
+                  >
+                    <textarea
+                      id="description"
+                      [ngClass]="{ disabled: isView }"
+                      formControlName="description"
+                      rows="3"
+                    ></textarea>
+                  </lib-form-field>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+          <mat-expansion-panel class="custom-panel">
+            <mat-expansion-panel-header>
+              <mat-panel-title>Thông tin cấu hình</mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="mt-3"></div>
+
+            <div class="container-fluid">
+              <div class="row mb-2">
+                <div class="col-md-12">
+                  <lib-form-field
+                    label="SQL thu thập dữ liệu"
+                    for="sqlDataCollection"
+                    labelWidth="170px"
+                    [control]="getControl('sqlDataCollection')"
+                    required
+                  >
+                    <input type="text" id="sqlDataCollection" formControlName="sqlDataCollection" />
+                  </lib-form-field>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-md-12">
+                  <lib-form-field
+                    label="Mẫu biểu thu thập"
+                    for="templateCollectionCode"
+                    labelWidth="170px"
+                    [control]="getControl('templateCollectionCode')"
+                    required
+                  >
+                    <div class="col-12 d-flex align-items-center">
+                      <input
+                        *ngIf="!selectedFileTemplateCollectionCode"
+                        type="file"
+                        class="form-control form-control-sm dashed-border"
+                        accept=".xls, .xlsx, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                        (change)="onFileSelected($event)"
+                      />
+
+                      <input type="hidden" formControlName="templateCollectionCode" />
+
+                      <div
+                        class="position-relative w-100"
+                        *ngIf="selectedFileTemplateCollectionCode"
+                      >
+                        <input
+                          type="text"
+                          class="form-control pe-5 file-name-input dashed-border"
+                          [value]="selectedFileTemplateCollectionCode.name"
+                          placeholder="Chưa chọn tệp"
+                          readonly
+                          [disabled]="isView"
+                        />
+
+                        <button
+                          *ngIf="!isView"
+                          type="button"
+                          class="btn btn-sm btn-outline-danger position-absolute top-50 end-0 translate-middle-y me-1"
+                          (click)="removeFile()"
+                          style="border: none; background: transparent"
+                        >
+                          <i class="bi bi-x-circle"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-md-12" *ngIf="isCheckFileTemplateCollection">
+                      <small class="text-muted fst-italic">
+                        Chọn tập tin XLSX có kích thước tối đa 30KB.
+                      </small>
+                    </div>
+                  </lib-form-field>
+                </div>
+              </div>
+
+              <div class="row mb-2">
+                <div class="col-md-12">
+                  <lib-form-field
+                    label="SQL in chấm điểm"
+                    for="sqlCalcResult"
+                    labelWidth="170px"
+                    [control]="getControl('sqlCalcResult')"
+                  >
+                    <input type="text" id="sqlCalcResult" formControlName="sqlCalcResult" />
+                  </lib-form-field>
+                </div>
+              </div>
+
+              <div class="row mb-2">
+                <div class="col-md-12">
+                  <lib-form-field
+                    label="Mẫu biểu chấm điểm"
+                    for="templateResultCode"
+                    labelWidth="170px"
+                    [control]="getControl('templateResultCode')"
+                  >
+                    <div class="col-12 d-flex align-items-center">
+                      <input
+                        *ngIf="!selectedFileTemplateResultCode"
+                        type="file"
+                        class="form-control form-control-sm dashed-border"
+                        accept=".xls, .xlsx, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                        (change)="onFileSelected1($event)"
+                      />
+                      <input type="hidden" formControlName="templateResultCode" />
+
+                      <div class="position-relative w-100" *ngIf="selectedFileTemplateResultCode">
+                        <input
+                          type="text"
+                          class="form-control pe-5 file-name-input dashed-border"
+                          [value]="selectedFileTemplateResultCode.name"
+                          placeholder="Chưa chọn tệp"
+                          readonly
+                          [disabled]="isView"
+                        />
+                        <button
+                          *ngIf="!isView"
+                          type="button"
+                          class="btn btn-sm btn-outline-danger position-absolute top-50 end-0 translate-middle-y me-1"
+                          (click)="removeFile1()"
+                          style="border: none; background: transparent"
+                        >
+                          <i class="bi bi-x-circle"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-md-12" *ngIf="isCheckFileTemplateResult">
+                      <small class="text-muted fst-italic">
+                        Chọn tập tin XLSX có kích thước tối đa 30KB.
+                      </small>
+                    </div>
+                  </lib-form-field>
+                </div>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <lib-btn *ngIf="!isView" class="w-80px" customType="save" (clicked)="onSubmit()"> Lưu </lib-btn>
+    <lib-btn class="w-100px" customType="back" (clicked)="closeModal(false)"> Quay lại </lib-btn>
+  </div>
+</div>

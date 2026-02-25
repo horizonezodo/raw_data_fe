@@ -1,0 +1,171 @@
+<div class="pc-form-container">
+  <div class="pc-form-title">
+    {{ title }}
+  </div>
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="form-container">
+    <div class="card p-4">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm"
+              >Mã tham số nguồn (*):</label
+            >
+            <div class="col-md-8">
+              <ng-select
+                [items]="listParamResource"
+                bindLabel="parameterName"
+                bindValue="parameterCode"
+                formControlName="sourceParamCode"
+                [searchable]="true"
+                [clearable]="true"
+              />
+              <div
+                *ngIf="
+                  formGroup.get('sourceParamCode')?.invalid &&
+                  formGroup.get('sourceParamCode')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small>Mã tham số nguồn là bắt buộc.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm text-md-end"
+              >Giá trị tham số nguồn:</label
+            >
+            <div class="col-md-8">
+              <ng-select
+                [items]="listResource"
+                bindLabel="name"
+                bindValue="code"
+                formControlName="sourceParamValue"
+                [searchable]="true"
+                [clearable]="true"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm"
+              >Mã tham số đích (*):</label
+            >
+            <div class="col-md-8">
+              <ng-select
+                [items]="listParamResource"
+                bindLabel="parameterName"
+                bindValue="parameterCode"
+                formControlName="targetParamCode"
+                [searchable]="true"
+                [clearable]="true"
+              />
+              <div
+                *ngIf="
+                  formGroup.get('targetParamCode')?.invalid &&
+                  formGroup.get('targetParamCode')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small>Mã tham số đích là bắt buộc.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm text-md-end"
+              >Loại điều kiện (*):</label
+            >
+            <div class="col-md-8">
+              <select
+                class="form-select form-select-sm"
+                formControlName="conditionType"
+              >
+                <option
+                  *ngFor="let item of listConditionType"
+                  [value]="item.commonName"
+                >
+                  {{ item.commonName }}
+                </option>
+              </select>
+              <div
+                *ngIf="
+                  formGroup.get('conditionType')?.invalid &&
+                  formGroup.get('conditionType')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small>Loại điều kiện là bắt buộc.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Thứ tự sắp xếp:</label>
+            <div class="col-md-8">
+              <input
+                type="number"
+                class="form-control form-control-sm text-end"
+                formControlName="sortNumber"
+                inputmode="numeric"
+                pattern="^[1-9][0-9]*$"
+                (keypress)="allowOnlyPositiveIntegers($event)"
+                min="1"
+                step="1"
+              />
+              <div
+                *ngIf="
+                  formGroup.get('sortNumber')?.invalid &&
+                  formGroup.get('sortNumber')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small *ngIf="formGroup.get('sortNumber')?.errors?.['min']"
+                  >Thứ tự sắp xếp không được nhỏ hơn 1.</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Mô tả:</label>
+        <div class="col-md-10">
+          <textarea
+            class="form-control form-control-sm"
+            rows="3"
+            formControlName="description"
+          ></textarea>
+          <div
+            *ngIf="
+              formGroup.get('description')?.invalid &&
+              formGroup.get('description')?.touched
+            "
+            class="text-danger mt-1"
+          >
+            <small *ngIf="formGroup.get('description')?.errors?.['maxlength']"
+              >Mô tả không được vượt quá 512 ký tự.</small
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="form-footer">
+    <btn *ngIf="!isView" customType="save" (onClick)="onSubmit()"> Lưu </btn>
+    <btn customType="back" (onClick)="closeModal(false)"> Quay lại </btn>
+  </div>
+</div>

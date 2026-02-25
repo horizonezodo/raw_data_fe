@@ -1,0 +1,21 @@
+<lib-layout-sidebar-dynamic [isSidebarOpen]="isSidebarOpen">
+  <div sidebar-header>
+    <span class="sub-title">Loại báo cáo</span>
+  </div>
+
+  <div sidebar-body>
+    <lib-menu-tree-select
+      [treeData]="menuTreeData"
+      parentKey="reportType"
+      childListKey="listGroupCode"
+      (selectionChange)="onSelectionChange($event)"
+    />
+  </div>
+
+  <div content-body>
+    <lib-list-report
+      [menuTreeSelectionData]="menuTreeSelectionData"
+      (reloadMenu)="onReloadMenu()"
+    />
+  </div>
+</lib-layout-sidebar-dynamic>

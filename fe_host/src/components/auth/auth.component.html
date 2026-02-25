@@ -1,0 +1,46 @@
+<div class="auth-container">
+  <!-- Left side with automation image (hidden on small screens) -->
+  <div class="auth-image-section">
+    <div class="image-wrapper">
+      <img src="/images/Login_AnhNen_3.jpg" alt="Automation System" />
+    </div>
+  </div>
+
+  <!-- Right side with form -->
+  <div class="auth-form-section">
+    <div class="auth-header">
+      <img
+        [src]="urlLogoLogin | transformImage | async"
+        alt="Auth Logo"
+        class="logo"
+        loading="lazy"
+      />
+      <h1
+        class="system-title"
+        [innerHTML]="systemName"
+        [attr.aria-label]="systemNameText">
+      </h1>
+
+    </div>
+
+    <!-- Form Container -->
+    <router-outlet></router-outlet>
+
+    <!-- Footer -->
+    <div class="auth-footer">
+      <div class="footer-item">
+        <mat-icon class="icon">phone</mat-icon>
+        <span
+          >Hỗ trợ: <strong>{{ supportPhone }}</strong></span
+        >
+      </div>
+
+      <div class="footer-item">
+        <mat-icon class="icon">email</mat-icon>
+        <span
+          >Email: <strong>{{ supportEmail }}</strong></span
+        >
+      </div>
+    </div>
+  </div>
+</div>

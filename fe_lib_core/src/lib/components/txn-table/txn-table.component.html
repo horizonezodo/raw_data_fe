@@ -1,0 +1,281 @@
+@if (config.showHeader !== false) {
+  <div class="txn-table-header-bar d-flex align-items-center">
+    @if (config.showSearch !== false) {
+      <div class="container-form-search flex-half">
+        <input
+          type="text"
+          class="input-form-search"
+          [placeholder]="config.searchPlaceholder || 'Tìm kiếm...'"
+          (keyup)="onSearch($event)"
+          [value]="keywordSearch"
+        />
+        @if (keywordSearch !== "") {
+          <mat-icon
+            class="icon-search"
+            (click)="clearSearch()"
+            (keydown.enter)="clearSearch()"
+            (keydown.space)="clearSearch()"
+          >
+            close
+          </mat-icon>
+        } @else {
+          <mat-icon class="icon-search">search</mat-icon>
+        }
+      </div>
+    }
+    <div class="right-header flex-half d-flex justify-content-end">
+      <div class="button-group me-2">
+        @for (button of headerButtons; track button.label) {
+          @if (isButtonVisible(button)) {
+            <lib-btn
+              [customType]="button.customType"
+              [icon]="button.icon"
+              [bgColorHex]="button.bgColorHex"
+              [colorTextHex]="button.colorTextHex"
+              [disabled]="isButtonDisabled(button)"
+              [matTooltip]="button.tooltip"
+              (clicked)="onHeaderButtonClick(button, $event)"
+              class="header-btn"
+            >
+              {{ button.label }}
+            </lib-btn>
+          }
+        }
+        @if (config.showDownloadExcel !== false) {
+          <div class="btn-download-excel">
+            <mat-icon
+              (click)="onExportExcel()"
+              (keydown.enter)="onExportExcel()"
+              (keydown.space)="onExportExcel()"
+              >cloud_download
+            </mat-icon>
+          </div>
+        }
+        @if (config.showViewColumn !== false) {
+          <div class="btn-view-column">
+            <mat-icon [matMenuTriggerFor]="columnMenu">view_column</mat-icon>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+@if (config.showViewColumn !== false) {
+  <mat-menu #columnMenu="matMenu">
+    @for (column of columns; track column.key) {
+      @if (column.key !== "check" && column.key !== "tt") {
+        <button mat-menu-item (click)="toggleColumn(column.key)">
+          <mat-checkbox
+            [checked]="isColumnDisplayed(column.key)"
+            (click)="$event.stopPropagation()"
+            (change)="toggleColumn(column.key)"
+            (keydown.enter)="$event.stopPropagation()"
+            (keydown.space)="$event.stopPropagation()"
+          >
+            {{ column.label }}
+          </mat-checkbox>
+        </button>
+      }
+    }
+  </mat-menu>
+}
+
+<div class="txn-table-wrapper" [style.height]="config.height">
+  <div class="txn-table-header">
+    <table class="table table-sm mb-0 txn-table-grid">
+      <thead class="table-header-custom">
+        <tr class="text-uppercase fw-semibold text-secondary small">
+          @if (config.showSelection !== false && isColumnDisplayed("check")) {
+            <th class="col-check text-center">
+              <mat-checkbox
+                color="primary"
+                [checked]="allSelected"
+                [indeterminate]="someSelected"
+                (change)="toggleAllSelection($event.checked)"
+              ></mat-checkbox>
+            </th>
+          }
+          @if (config.showRowNumber !== false && isColumnDisplayed("tt")) {
+            <th class="col-tt text-center">TT</th>
+          }
+          @for (column of columns; track column.key) {
+            @if (isColumnDisplayed(column.key)) {
+              <th
+                [class]="getColumnClass(column)"
+                [style.width]="column.width"
+                [style.min-width]="column.minWidth"
+              >
+                {{ column.label }}
+              </th>
+            }
+          }
+          @if (showActionsColumn) {
+            <th
+              [class]="getColumnClass(actionsColumn)"
+              [style.width]="actionsColumn.width"
+              [style.min-width]="actionsColumn.minWidth"
+            >
+              {{ actionsColumn.label }}
+            </th>
+          }
+        </tr>
+      </thead>
+    </table>
+  </div>
+  <div class="txn-table-body">
+    <table class="table table-sm mb-0 txn-table-grid">
+      <thead class="visually-hidden">
+        <tr>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (
+          row of data;
+          track row[config.rowIdentifierKey || "code"] || $index;
+          let idx = $index
+        ) {
+          <tr
+            class="align-middle"
+            [class.row-selected]="isSelected(row)"
+            (dblclick)="onRowDoubleClick(row)"
+          >
+            @if (config.showSelection !== false && isColumnDisplayed("check")) {
+              <td class="col-check text-center">
+                @if (isRowSelectionVisible(row)) {
+                  <mat-checkbox
+                    color="primary"
+                    [checked]="isSelected(row)"
+                    (change)="toggleItemSelection(row, $event.checked)"
+                  ></mat-checkbox>
+                }
+              </td>
+            }
+            @if (config.showRowNumber !== false && isColumnDisplayed("tt")) {
+              <td class="col-tt text-center fw-semibold text-secondary">
+                {{ pageIndex * pageSize + idx + 1 }}
+              </td>
+            }
+            @for (column of columns; track column.key) {
+              @if (isColumnDisplayed(column.key)) {
+                <td
+                  [class]="getCellClass(column)"
+                  [style.width]="column.width"
+                  [style.min-width]="column.minWidth"
+                >
+                  @if (getCellTemplate(column)) {
+                    <ng-container
+                      [ngTemplateOutlet]="getCellTemplate(column)!"
+                      [ngTemplateOutletContext]="{
+                        $implicit: row,
+                        col: column,
+                        index: idx,
+                      }"
+                    ></ng-container>
+                  } @else {
+                    <span>{{ getCellValue(row, column) }}</span>
+                  }
+                </td>
+              }
+            }
+            @if (showActionsColumn) {
+              <td
+                [class]="getCellClass(actionsColumn)"
+                [style.width]="actionsColumn.width"
+                [style.min-width]="actionsColumn.minWidth"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="getActionsTemplate()!"
+                  [ngTemplateOutletContext]="{
+                    $implicit: row,
+                    col: actionsColumn,
+                    index: idx,
+                  }"
+                ></ng-container>
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td
+              [attr.colspan]="visibleColumnsCount"
+              class="text-center py-5 text-muted"
+            >
+              Không có dữ liệu
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (config.showPagination !== false) {
+    <div class="pagination-container border-top">
+      <div class="pagination-left">
+        <span>Tổng cộng: {{ totalRecords }} bản ghi</span>
+      </div>
+
+      <div class="pagination-right">
+        <span>Items per page:</span>
+        <select
+          class="pagination-select form-select"
+          [(ngModel)]="pageSize"
+          (ngModelChange)="onPageSizeChange($event)"
+        >
+          @for (size of internalPageSizeOptions; track size) {
+            <option [value]="size">
+              {{ size }}
+            </option>
+          }
+        </select>
+
+        <button mat-stroked-button class="pagination-btn" (click)="onViewAll()">
+          All
+        </button>
+
+        <span>
+          {{ pageIndex * pageSize + 1 }} -
+          {{ Math.min((pageIndex + 1) * pageSize, totalRecords) }} of
+          {{ totalRecords }}
+        </span>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn btn btn-icon"
+          [disabled]="pageIndex === 0"
+          (click)="onPageIndexChange(0)"
+        >
+          <mat-icon>first_page</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn btn btn-icon"
+          [disabled]="pageIndex === 0"
+          (click)="onPageIndexChange(pageIndex - 1)"
+        >
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn btn btn-icon"
+          [disabled]="(pageIndex + 1) * pageSize >= totalRecords"
+          (click)="onPageIndexChange(pageIndex + 1)"
+        >
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn btn btn-icon"
+          [disabled]="(pageIndex + 1) * pageSize >= totalRecords"
+          (click)="onPageIndexChange(totalPages() - 1)"
+        >
+          <mat-icon>last_page</mat-icon>
+        </button>
+      </div>
+    </div>
+  }
+</div>

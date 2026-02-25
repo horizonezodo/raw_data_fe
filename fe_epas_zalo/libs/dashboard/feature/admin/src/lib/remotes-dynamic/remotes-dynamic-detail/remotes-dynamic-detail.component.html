@@ -1,0 +1,81 @@
+<form [formGroup]="formGroup">
+  <ng-container *ngIf="!isEdit">
+    <h3 mat-dialog-title class="dialog-title">Thêm mới Remote-MFE</h3>
+  </ng-container>
+  <ng-container *ngIf=isEdit>
+    <h3 mat-dialog-title class="dialog-title">Cập nhật Remote-MFE</h3>
+  </ng-container>
+
+  <div mat-dialog-content class="grid wide">
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="remoteName" class="custom-label required">Remote name:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="remoteName" formControlName="remoteName" >
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('remoteName')"
+          [label]="'Tên remote'">
+        </errors-flex>
+      </div>
+    </div>
+      <div class="grid-row">
+          <div class="grid-col g-l-12 g-md-12 g-sm-12">
+              <label for="remotePath" class="custom-label required">Remote path:</label>
+              <mat-form-field appearance="outline" class="form-field small-input">
+                  <input matInput id="remotePath" formControlName="remotePath" >
+              </mat-form-field>
+              <errors-flex
+                      [control]="getControl('remotePath')"
+                      [label]="'Tên path'">
+              </errors-flex>
+          </div>
+      </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="remoteUrl" class="custom-label required">Remote Url:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="remoteUrl" formControlName="remoteUrl" >
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('remoteUrl')"
+          [label]="'remote url'">
+        </errors-flex>
+      </div>
+    </div>
+  </div>
+</form>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Cancel'"
+    [tooltip]="'Cancel'"
+    [icon]="'close'"
+    [size]="'medium'"
+    (onClick)="closeModal()"
+  ></button-flex>
+  <ng-container *ngIf="!isEdit">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Thêm mới'"
+    [tooltip]="'Thêm mới'"
+    [icon]="'save'"
+    [size]="'medium'"
+    [color]="'primary'"
+    (onClick)="onAdd(formGroup.value)"
+    [disabled]=formGroup.invalid
+  ></button-flex>
+  </ng-container>
+  <ng-container *ngIf="isEdit">
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Cập nhật'"
+      [tooltip]="'Cập nhật'"
+      [icon]="'save'"
+      [size]="'medium'"
+      [color]="'primary'"
+      (onClick)="onUpdate(formGroup.value)"
+      [disabled]=formGroup.invalid
+    ></button-flex>
+  </ng-container>
+</div>

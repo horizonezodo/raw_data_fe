@@ -1,0 +1,62 @@
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Thông tin gói dịch vụ</div>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="formData">
+      <div class="row">
+        <!-- Mã gói dịch vụ -->
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Mã gói dịch vụ: (*)</label>
+            <div class="col-md-8">
+              <input type="text" class="form-control form-control-sm" formControlName="maGoiDvu"
+                (compositionstart)="isComposing = true" (compositionend)="onCompositionEnd($event)" />
+              <div *ngIf="formData.get('maGoiDvu')?.invalid && formData.get('maGoiDvu')?.touched"
+                class="text-danger mt-1">
+                <small *ngIf="formData.get('maGoiDvu')?.errors?.['required']">Mã dịch vụ là bắt buộc.</small>
+                <small *ngIf="formData.get('maGoiDvu')?.errors?.['maxlength']">Mã dịch vụ không được vượt quá 32 ký
+                  tự.</small>
+                <small *ngIf="formData.get('maGoiDvu')?.errors?.['pattern']">Mã dịch vụ chưa đúng định dạng.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trạng thái -->
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Trạng thái:</label>
+            <div class="col-md-8">
+              <select class="form-select form-select-sm" formControlName="tThaiNvu">
+                <option *ngFor="let tt of listTThai" [value]="tt.value">
+                  {{ tt.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tên gói dịch vụ -->
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Tên gói dịch vụ (*):</label>
+        <div class="col-md-10">
+          <input type="text" class="form-control form-control-sm" formControlName="tenGoiDvu" />
+          <div *ngIf="formData.get('tenGoiDvu')?.hasError('required') && formData.get('tenGoiDvu')?.touched"
+            class="text-danger small mt-2">
+            Tên gói dịch vụ không được để trống.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mô tả -->
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Mô tả:</label>
+        <div class="col-md-10">
+          <textarea class="form-control form-control-sm" rows="4" formControlName="moTa"></textarea>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

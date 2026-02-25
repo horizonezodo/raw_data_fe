@@ -1,0 +1,272 @@
+<div class="tbbe-wrap">
+  <ng-container *ngIf="tbConfig.showHeader">
+    <div class="tbbe-header">
+      <ng-container *ngIf="tbConfig.search">
+        <div class="container-form-search w-50">
+          <input
+            type="text"
+            class="input-form-search"
+            placeholder="Tìm kiếm..."
+            (keyup)="search($event)"
+            [value]="value"
+          />
+          <mat-icon
+            class="icon-search"
+            *ngIf="value !== ''; else elseBlock"
+            (click)="clearInput()"
+          >
+            close
+          </mat-icon>
+          <ng-template #elseBlock>
+            <mat-icon class="icon-search">search</mat-icon>
+          </ng-template>
+        </div>
+      </ng-container>
+      <div class="right-header">
+        <div class="button-group">
+          <!-- Dynamic Header Buttons -->
+          <ng-container *ngFor="let button of headerButtons">
+            <ng-container *ngIf="isButtonVisible(button)">
+              <btn
+                [customType]="button.customType || ''"
+                [icon]="button.icon || ''"
+                [bgColorHex]="button.bgColorHex || ''"
+                [colorTextHex]="button.colorTextHex || ''"
+                [disabled]="isButtonDisabled(button)"
+                [matTooltip]="button.tooltip || ''"
+                (onClick)="onHeaderButtonClick(button, $event)"
+                class="header-btn"
+              >
+                {{ button.label }}
+              </btn>
+            </ng-container>
+          </ng-container>
+
+          <ng-container *ngIf="tbConfig.downloadExcel">
+            <div class="btn-download-excel">
+              <mat-icon (click)="exportExcel()">cloud_download</mat-icon>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="tbConfig.viewColumn">
+            <div class="btn-view-column">
+              <mat-icon [matMenuTriggerFor]="columnMenu">view_column</mat-icon>
+            </div>
+          </ng-container>
+        </div>
+        <!-- Column Toggle Menu -->
+        <mat-menu #columnMenu="matMenu">
+          <button
+            mat-menu-item
+            *ngFor="let column of columns"
+            (click)="toggleColumn(column.key)"
+          >
+            <mat-checkbox
+              [checked]="isColumnDisplayed(column.key)"
+              (click)="$event.stopPropagation()"
+              (change)="toggleColumn(column.key)"
+            >
+              {{ column.label }}
+            </mat-checkbox>
+          </button>
+        </mat-menu>
+      </div>
+    </div>
+  </ng-container>
+  <div class="tbbe-body" [ngClass]="customHeightTable">
+    <table mat-table [dataSource]="dataSource" matSort>
+      <!-- Checkbox Column -->
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+          <mat-checkbox
+            *ngIf="!tbConfig.selectedOne"
+            (change)="masterToggle()"
+            [checked]="isAllSelected()"
+            [indeterminate]="selection.hasValue() && !isAllSelected()"
+          ></mat-checkbox>
+          <span *ngIf="tbConfig.selectedOne">Chọn</span>
+        </th>
+        <td mat-cell *matCellDef="let row">
+          <mat-checkbox
+            (change)="toggleRowSelection(row)"
+            [checked]="selection.isSelected(row)"
+          ></mat-checkbox>
+        </td>
+      </ng-container>
+      <!-- STT -->
+      <ng-container matColumnDef="stt">
+        <th mat-header-cell *matHeaderCellDef>TT</th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          {{ pageIndex * pageSize + i + 1 }}
+        </td>
+      </ng-container>
+
+      <!-- Dynamic Columns -->
+      <ng-container *ngFor="let column of columns" [matColumnDef]="column.key">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          [style.text-align]="'left'"
+        >
+          <div
+            class="long-text-header"
+            [matTooltip]="column.label"
+            [ngStyle]="{
+              width: column.width ? column.width : '110px',
+              'text-align': 'left'
+            }"
+          >
+            {{ column.label }}
+          </div>
+        </th>
+
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [style.text-align]="'left'"
+          [style.max-width]="column.maxWidth"
+          [style.overflow]="'hidden'"
+          [style.text-overflow]="'ellipsis'"
+          [style.white-space]="'nowrap'"
+          matTooltip="{{ column.tooltip ? row[column.key] : '' }}"
+          matTooltipPosition="above"
+        >
+          <ng-container [ngSwitch]="column.type">
+            <span
+              *ngSwitchCase="'text'"
+              [ngStyle]="getTextStyle(row[column.key])"
+              >{{ row[column.key] }}</span
+            >
+            <span *ngSwitchCase="'number'">{{ row[column.key] | number }}</span>
+            <span *ngSwitchCase="'date'">{{ row[column.key] | date }}</span>
+            <span *ngSwitchCase="'link'">{{ row[column.key] }}</span>
+            <span *ngSwitchCase="'dateFormat'" class="pre-line">{{
+              row[column.key]
+            }}</span>
+            <span *ngSwitchDefault>{{ row[column.key] }}</span>
+            <span *ngSwitchCase="'button'">
+              <button
+                mat-button
+                [ngStyle]="getButtonStyle(row[column.key])"
+                style="width: 100%; height: 30px"
+              >
+                {{ row[column.key] }}
+              </button>
+            </span>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container *ngIf="actions.length > 0" matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef class="text-center">Hành động</th>
+        <td mat-cell *matCellDef="let row">
+          <div class="action-group">
+            <button
+              type="button"
+              *ngFor="let action of actions"
+              [ngClass]="getActionClass(action)"
+              (click)="action.onClick(row)"
+              class="btn-action"
+            >
+              <mat-icon class="action-icon"
+                >{{ getActionIcon(action) }}
+              </mat-icon>
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="getColumnNames()"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: getColumnNames()"
+        (click)="onRowClick(row)"
+        (dblclick)="onRowDoubleClick(row)"
+        [class.highlighted]="row.isHighlighted"
+      ></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td
+          class="mat-cell text-center my-8 no-data"
+          [attr.colspan]="getColumnNames().length"
+        >
+          Không có dữ liệu
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="table-divider"></div>
+  <div class="tbbe-footer">
+    <mat-progress-bar mode="indeterminate" *ngIf="isLoading" />
+    <div *ngIf="tbConfig.paginator" class="pagination-container border-top">
+      <div class="pagination-left">
+        <span *ngIf="tbConfig.showTotalRecord"
+          >Tổng cộng: {{ length }} bản ghi</span
+        >
+      </div>
+
+      <div class="pagination-right">
+        <span>Items per page:</span>
+        <select
+          class="form-select form-select-sm pagination-select"
+          [(ngModel)]="pageSize"
+          (ngModelChange)="onPageSizeChangeWithModel($event)"
+        >
+          <option *ngFor="let size of pageSizeOptions" [value]="size">
+            {{ size }}
+          </option>
+        </select>
+
+        <button
+          mat-stroked-button
+          color="primary"
+          class="pagination-btn"
+          (click)="onViewAll()"
+        >
+          All
+        </button>
+
+        <span>
+          {{ pageIndex * pageSize + 1 }} -
+          {{ Math.min((pageIndex + 1) * pageSize, length) }} of {{ length }}
+        </span>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn"
+          [disabled]="pageIndex === 0"
+          (click)="onPageIndexChange(0)"
+        >
+          <mat-icon>first_page</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn"
+          [disabled]="pageIndex === 0"
+          (click)="onPageIndexChange(pageIndex - 1)"
+        >
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn"
+          [disabled]="(pageIndex + 1) * pageSize >= length"
+          (click)="onPageIndexChange(pageIndex + 1)"
+        >
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          class="pagination-icon-btn"
+          [disabled]="(pageIndex + 1) * pageSize >= length"
+          (click)="onPageIndexChange(totalPages() - 1)"
+        >
+          <mat-icon>last_page</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

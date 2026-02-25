@@ -1,0 +1,53 @@
+.py-3 {
+  padding-top: 0.5rem !important;
+}
+
+.title-flex{
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  width: 100%;
+  height: 50px;
+  padding-top: 4px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #434349;
+  background-color: rgba(255, 255, 255, 0.87);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgb(191, 191, 224);
+
+
+}
+
+
+
+.mat-elevation-z8 {
+  margin-left: 15px;
+  margin-right: 15px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background-color: #fff;
+}
+
+
+
+.title {
+  font-size: 16px;
+  color: #000;
+  margin-left: 18px;
+}
+
+.divider {
+  height: 16px;
+  width: 1px;
+  background-color: #ddd;
+  margin: 0 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #9a9a9a;
+}
+.mat-mdc-form-field {
+  padding-left: 2px;
+}

@@ -1,0 +1,29 @@
+<div class="service-package-form-container">
+  <div class="service-package-form-title">
+    {{ isAdd ? 'Thêm mới gói dịch vụ' : 'Cập nhật gói dịch vụ' }}
+  </div>
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-content">
+      <div class="tabs">
+        <div class="tab-header">
+          <div class="tab" [class.active]="selectedTab === 0" (click)="selectTab(0)">Thông tin chung</div>
+          <div class="tab" [class.active]="selectedTab === 1" (click)="selectTab(1)">Mapping dịch vụ</div>
+        </div>
+        <div class="tab-content">
+          <lib-service-package-info *ngIf="formInfo && selectedTab === 0" [formData]="formInfo" [listTThai]="listTThai">
+          </lib-service-package-info>
+          <lib-service-mapping *ngIf="formMapping && selectedTab === 1" [formData]="formMapping">
+          </lib-service-mapping>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="form-footer">
+    <btn class="w-80px" icon="save" color="success" (onClick)="onSubmit()">
+      Lưu
+    </btn>
+    <btn class="w-80px" icon="cancel" color="secondary" (onClick)="closeModal(false)">
+      Đóng
+    </btn>
+  </div>
+</div>

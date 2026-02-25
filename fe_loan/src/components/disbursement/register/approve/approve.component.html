@@ -1,0 +1,32 @@
+<div class="modal-container">
+  <div class="modal-body">
+    <lib-bpm-tabs
+      [title]="subtitle"
+      [bpmData]="bpmData"
+      [businessTabs]="visibleBusinessTabs"
+      [mode]="'edit'"
+      [showAudit]="false"
+      [showActivityLog]="true"
+      (taskFilesChange)="taskProcessFiles = $event"
+      (tabChange)="handleTabChange($event)"
+    >
+      <lib-btn modal-footer-custom customType="add" icon="print" (clicked)="onPrint()">
+        In phiếu kế toán
+      </lib-btn>
+      <lib-btn modal-footer-custom bgColorHex="#0e4b8d" icon="print" (clicked)="onPrint()">
+        In bảng kê
+      </lib-btn>
+      <ng-template #businessTab0>
+        <app-general-info
+          [action]="'init'"
+          [type]="'register'"
+          [auditMode]="false"
+          [isApprove]="true"
+          [formBasicInfo]="formBasicInfo"
+          [taskProcessFiles]="taskProcessFiles"
+          (taskProcessFilesChange)="taskProcessFiles = $event"
+        />
+      </ng-template>
+    </lib-bpm-tabs>
+  </div>
+</div>

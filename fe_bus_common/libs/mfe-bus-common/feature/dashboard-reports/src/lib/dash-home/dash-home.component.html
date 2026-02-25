@@ -1,0 +1,18 @@
+<div>
+  <lib-title-flex
+    *ngIf="reportInfo?.dataSourceType !== 'CORE'"
+    [title]="title"
+    [subtitle]="subtitle"
+  />
+  <ng-container *ngIf="reportInfo?.dataSourceType === 'CORE'">
+    <lib-core-report [report]="reportInfo" />
+  </ng-container>
+
+  <ng-container *ngIf="reportInfo?.dataSourceType === 'TABLEAU'">
+    <lib-tableau-report [report]="reportInfo" />
+  </ng-container>
+
+  <ng-container *ngIf="reportInfo?.dataSourceType === 'MSBI'">
+    <lib-power-bi-report [report]="reportInfo" />
+  </ng-container>
+</div>

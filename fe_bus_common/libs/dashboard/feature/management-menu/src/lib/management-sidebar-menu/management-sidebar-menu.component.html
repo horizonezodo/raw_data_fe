@@ -1,0 +1,106 @@
+<div class="w-100 min-h-100 bg-white d-flex flex-column">
+  <div class="d-flex justify-content-between">
+    <lib-title-flex [title]="title" [subtitle]="subtitle" />
+    <div class="d-flex gap-2 mt-7 me-4">
+      <btn customType="add" tooltip="Thêm menu root" (onClick)="onAdd()">
+        Thêm mới
+      </btn>
+      <btn customType="save" tooltip="Lưu menu" (onClick)="saveMenu()"
+        >Lưu thay đổi
+      </btn>
+    </div>
+  </div>
+  <div class="border-top p-4 flex-grow-1">
+    <div class="menu-control">
+      <div
+        class="menu-main-content-wrapper"
+        cdkDropList
+        #dropTargetIds="cdkDropList"
+        [cdkDropListData]="nodes"
+        [id]="'main'"
+        (cdkDropListDropped)="drop($event)"
+        [cdkDropListSortingDisabled]="true"
+      >
+        <div
+          class="menu-items bg-light"
+          *ngFor="let node of nodes"
+          cdkDrag
+          [cdkDragData]="node?.menuId"
+          (cdkDragMoved)="dragMoved($event)"
+        >
+          <ng-container
+            *ngTemplateOutlet="tmplNode; context: { node: node }"
+          ></ng-container>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #tmplNode let-node="node">
+      <div
+        class="node-item menu-items-list"
+        [attr.data-id]="node.menuId"
+        [attr.id]="'node-' + node.menuId"
+      >
+        <div class="item mb-3 py-3 px-4 rounded node-title menu-link">
+          <div
+            class="d-flex align-items-center"
+            (click)="node.isExpanded = !node.isExpanded"
+          >
+            <i
+              class="fa"
+              [ngClass]="
+                node?.children?.length
+                  ? node.isExpanded
+                    ? 'fa-chevron-down'
+                    : 'fa-chevron-right'
+                  : 'invisible'
+              "
+            ></i>
+            &nbsp;&nbsp;&nbsp;
+            <span *ngIf="node.icon" class="d-flex align-items-center me-3">
+              <mat-icon>{{ node.icon }}</mat-icon>
+            </span>
+
+            <span class="lh-1 fs-6">{{ node.menuName }}</span>
+            <span class="divider"></span>
+            <span class="lh-1 fs-6">
+              Thứ tự: {{ node.sortNumber ? node.sortNumber : 0 }}</span
+            >
+          </div>
+          <div class="d-flex gap-2">
+            <btn customType="add" (onClick)="onAdd(node)"> Thêm menu con </btn>
+            <btn customType="add" icon="edit" (onClick)="onEdit(node)"> Sửa </btn>
+            <btn customType="cancel" icon="delete" (onClick)="openConfirmDelete(node)">
+              Xoá
+            </btn>
+          </div>
+        </div>
+        <div
+          *ngIf="node.isExpanded && node?.children?.length"
+          class="node-children"
+          cdkDropList
+          [cdkDropListData]="node?.children"
+          [id]="node.menuId"
+          [cdkDropListConnectedTo]="[dropTargetIds]"
+          (cdkDropListDropped)="drop($event)"
+          [cdkDropListSortingDisabled]="true"
+        >
+          <div
+            *ngFor="let child of node?.children"
+            cdkDrag
+            [cdkDragData]="child.menuId"
+            (cdkDragMoved)="dragMoved($event)"
+          >
+            <ng-container
+              *ngTemplateOutlet="tmplNode; context: { node: child }"
+            ></ng-container>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <div *ngIf="nodes.length === 0">
+      <p>Danh mục menu trống.</p>
+    </div>
+  </div>
+</div>

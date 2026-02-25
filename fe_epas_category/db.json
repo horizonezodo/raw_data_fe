@@ -1,0 +1,398 @@
+{
+  "address": [
+    {
+      "id": "1",
+      "city": "Hà Nội"
+    },
+    {
+      "id": "2",
+      "city": "Đà Nẵng"
+    },
+    {
+      "id": "3",
+      "city": "Hồ Chí Minh"
+    },
+    {
+      "id": "4",
+      "city": "Quảng Ninh"
+    },
+    {
+      "id": "5",
+      "city": "Hải Phòng"
+    }
+  ],
+  "employees": [
+    {
+      "firstName": "Michael1",
+      "lastName": "Williams",
+      "email": "michael.williams5@example.com",
+      "phone": "123156000",
+      "dob": "2024-09-21",
+      "gender": "male",
+      "address": "Quảng Ninh",
+      "active": false,
+      "id": "5"
+    },
+    {
+      "firstName": "Sarah1",
+      "lastName": "Brown",
+      "email": "sarah.brown6@example.com",
+      "phone": "4444444444",
+      "dob": "2024-09-21",
+      "gender": "female",
+      "address": "Hồ Chí Minh",
+      "active": true,
+      "id": "6"
+    },
+    {
+      "firstName": "David1",
+      "lastName": "Jones",
+      "email": "david.jones7@example.com",
+      "phone": "5555555555",
+      "dob": "2024-09-21",
+      "gender": "male",
+      "address": "Hà Nội",
+      "active": true,
+      "id": "7"
+    },
+    {
+      "firstName": "Jessica2",
+      "lastName": "Garcia",
+      "email": "jessica.garcia8@example.com",
+      "phone": "6666666666",
+      "dob": "2024-09-21",
+      "gender": "male",
+      "address": "Hà Nội",
+      "active": true,
+      "id": "8"
+    },
+    {
+      "firstName": "Daniel1",
+      "lastName": "Martinez",
+      "email": "daniel.martinez9@example.com",
+      "phone": "7777777777",
+      "dob": "2024-09-21",
+      "gender": "female",
+      "address": "Hà Nội",
+      "active": true,
+      "id": "9"
+    },
+    {
+      "id": "10",
+      "firstName": "Laura",
+      "lastName": "Hernandez",
+      "email": "laura.hernandez10@example.com",
+      "phone": "8888888888",
+      "dob": "2024-09-21",
+      "gender": "female",
+      "active": true,
+      "address": "Hồ Chí Minh"
+    },
+    {
+      "firstName": "James",
+      "lastName": "Lopez1",
+      "email": "james.lopez11@example.com",
+      "phone": "9999999999",
+      "dob": "2024-09-21",
+      "gender": "male",
+      "address": "Hồ Chí Minh",
+      "active": false,
+      "id": "11"
+    }
+  ],
+  "menu": [
+    {
+      "title": "Dash Board",
+      "routerLink": "",
+      "icon": "element-11",
+      "sortNumber": "1",
+      "parentId": null,
+      "id": "category"
+    },
+    {
+      "title": "SubSubCategory 1",
+      "routerLink": "/category/subcategory1/subsubcategory1",
+      "icon": "facebook",
+      "sortNumber": "1",
+      "parentId": "subcategory1",
+      "id": "subsubcategory1"
+    },
+    {
+      "id": "subsubcategory3",
+      "title": "SubSubCategory 3",
+      "routerLink": "/category/subcategory2/subsubcategory3",
+      "parentId": "subcategory2"
+    },
+    {
+      "title": "Page",
+      "routerLink": "/",
+      "icon": "element-plus",
+      "id": "pages"
+    },
+    {
+      "id": "profile",
+      "title": "Profile",
+      "parentId": "pages"
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "routerLink": "/crafted/pages/profile/overview",
+      "parentId": "profile"
+    },
+    {
+      "title": "Quản trị Menu",
+      "routerLink": "/management-menu",
+      "icon": "gear",
+      "sortNumber": "1",
+      "parentId": "category",
+      "id": "4230"
+    },
+    {
+      "title": "sub_3.1.2",
+      "routerLink": "/test",
+      "icon": "document",
+      "parentId": "7fca",
+      "id": "962a"
+    },
+    {
+      "id": "dcd6",
+      "title": "Mangament Menu",
+      "routerLink": "management-menu",
+      "icon": "document"
+    },
+    {
+      "id": "dd60",
+      "title": "a",
+      "routerLink": "b",
+      "icon": "document"
+    },
+    {
+      "title": "a",
+      "routerLink": "v",
+      "icon": "document",
+      "id": "da2d"
+    },
+    {
+      "id": "fbf0",
+      "title": "a.1",
+      "routerLink": "/test",
+      "icon": "document",
+      "parentId": "da2d"
+    },
+    {
+      "title": "b1",
+      "routerLink": "b",
+      "icon": "document",
+      "id": "1a3b"
+    },
+    {
+      "title": "Danh mục",
+      "routerLink": "/category",
+      "icon": "row-horizontal",
+      "sortNumber": "2",
+      "parentId": null,
+      "id": "d552"
+    },
+    {
+      "title": "Employee",
+      "routerLink": "/category/employee/a",
+      "icon": "facebook",
+      "sortNumber": "100",
+      "parentId": "d552",
+      "id": "2848"
+    },
+    {
+      "title": "b1",
+      "routerLink": "a",
+      "icon": "youtube",
+      "parentId": "58df",
+      "id": "9c03"
+    },
+    {
+      "id": "99ee",
+      "title": "a",
+      "routerLink": "",
+      "icon": "",
+      "sortNumber": "",
+      "parentId": "58df"
+    },
+    {
+      "id": "b954",
+      "title": "b3",
+      "routerLink": "dfgdf",
+      "icon": "folder-added",
+      "sortNumber": "3",
+      "parentId": "9c03"
+    },
+    {
+      "id": "53b0",
+      "title": "Quốc gia",
+      "routerLink": "/category/address/countries",
+      "icon": "abstract-28",
+      "sortNumber": "1",
+      "parentId": "d552"
+    },
+    {
+      "id": "f0ff",
+      "title": "Institutions",
+      "routerLink": "/category/address/institutions",
+      "icon": "element-5",
+      "sortNumber": "5",
+      "parentId": "d552"
+    },
+    {
+      "title": "Tỉnh thành",
+      "routerLink": "/category/address/provinces",
+      "icon": "element-6",
+      "sortNumber": "2",
+      "parentId": "d552",
+      "id": "158c"
+    },
+    {
+      "title": "Quận | Huyện",
+      "routerLink": "/category/address/districts",
+      "icon": "element-7",
+      "sortNumber": "3",
+      "parentId": "d552",
+      "id": "08fd"
+    },
+    {
+      "id": "6ee6",
+      "title": "Xã | phường",
+      "routerLink": "/category/address/wards",
+      "icon": "element-5",
+      "sortNumber": "4",
+      "parentId": "d552"
+    },
+    {
+      "title": "category",
+      "routerLink": "/category",
+      "icon": "facebook",
+      "sortNumber": "1",
+      "parentId": null,
+      "id": "9878"
+    },
+    {
+      "id": "0003",
+      "title": "calculation",
+      "routerLink": "/calculation",
+      "icon": "facebook",
+      "sortNumber": "3",
+      "parentId": null
+    },
+    {
+      "title": "demo",
+      "routerLink": "/demo",
+      "icon": "youtube",
+      "sortNumber": "1",
+      "parentId": "0003",
+      "id": "188c"
+    },
+    {
+      "title": "title",
+      "routerLink": "/calculation/demo/title",
+      "icon": "slack",
+      "sortNumber": "1",
+      "parentId": "188c",
+      "id": "0ffe"
+    },
+    {
+      "title": "Quy trình",
+      "routerLink": "/category",
+      "icon": "folder-added",
+      "sortNumber": "5",
+      "parentId": null,
+      "id": "0e46"
+    },
+    {
+      "title": "Danh sách tác vụ thực hiện",
+      "routerLink": "/category/orders",
+      "icon": "document",
+      "sortNumber": "2",
+      "parentId": "0e46",
+      "id": "9bd6"
+    },
+    {
+      "title": "Danh sách tác vụ hoàn thành",
+      "routerLink": "/category/orders/history-task",
+      "icon": "document",
+      "sortNumber": "3",
+      "parentId": "0e46",
+      "id": "c762"
+    },
+    {
+      "title": "Start quy trình",
+      "routerLink": "/category/orders/start-process",
+      "icon": "arrows-loop",
+      "sortNumber": "1",
+      "parentId": "0e46",
+      "id": "1f41"
+    },
+    {
+      "title": "quản lý file quy trình",
+      "routerLink": "/category/bpmn",
+      "icon": "slack",
+      "sortNumber": "4",
+      "parentId": "0e46",
+      "id": "8e14"
+    },
+    {
+      "id": "8d4e",
+      "title": "Quản lý luồng quy trình hoạt động",
+      "routerLink": "/category/bpmn/process",
+      "icon": "facebook",
+      "sortNumber": "5",
+      "parentId": "0e46"
+    },
+    {
+      "title": "Quản trị người dùng",
+      "routerLink": "/admin/users",
+      "icon": "gear",
+      "sortNumber": "2",
+      "parentId": "category",
+      "id": "ec4a"
+    },
+    {
+      "id": "cee3",
+      "title": "Users",
+      "routerLink": "/admin/users",
+      "icon": "user",
+      "sortNumber": "1",
+      "parentId": "ec4a"
+    },
+    {
+      "title": "Roles",
+      "routerLink": "/admin/roles",
+      "icon": "slack",
+      "sortNumber": "2",
+      "parentId": "ec4a",
+      "id": "9e95"
+    },
+    {
+      "title": "Groups",
+      "routerLink": "/admin/groups",
+      "icon": "tiktok",
+      "sortNumber": "3",
+      "parentId": "ec4a",
+      "id": "2bd6"
+    }
+  ],
+  "remotes": [
+    {
+      "path": "category",
+      "remoteName": "category",
+      "id": "1ea7"
+    },
+    {
+      "path": "calculation",
+      "remoteName": "calculation",
+      "id": "c8c2"
+    }
+  ],
+  "remotes-dynamic": {
+    "category": "http://localhost:4202",
+    "remote-dynamic": "http://localhost:4206",
+    "calculation": "http://localhost:4203/remoteEntry.mjs"
+  }
+}

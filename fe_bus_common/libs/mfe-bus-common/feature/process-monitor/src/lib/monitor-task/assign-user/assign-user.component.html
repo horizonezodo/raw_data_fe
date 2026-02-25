@@ -1,0 +1,19 @@
+<lib-title-flex [title]="title"></lib-title-flex>
+<div class="d-flex">
+  <div class="lrt-container flex-grow-1">
+    <lib-list-user [dataTable]="userInfos" [lstUser]="userInfoLeft" [isMoveRight]="isMoveRight"
+      (moveRight)="handleMoveRight($event)"></lib-list-user>
+  </div>
+  <div class="lrt-container d-flex flex-column justify-content-center align-content-center" style="gap: 0.5rem">
+    <btn icon="arrow_forward_ios" (onClick)="onMoveRight()" size="md" bgColorHex="#D3D3D3" colorTextHex="#1E90FF" />
+    <btn icon="arrow_back_ios" (onClick)="onMoveLeft()" size="md" bgColorHex="#D3D3D3" colorTextHex="#1E90FF" />
+  </div>
+  <div class="lrt-container flex-grow-1">
+    <lib-user-belong-role [inputUserDto]="userInfoRight" (moveLeft)="handleMoveLeft($event)" [isMoveLeft]="isMoveLeft"
+      [isAssign]="isAssign" (assignUsers)="handleAssignTask($event)"></lib-user-belong-role>
+  </div>
+</div>
+<div mat-dialog-actions class="dialog-actions action gap-1">
+  <btn customType="save" (onClick)="onSave()">Lưu</btn>
+  <btn customType="back" (onClick)="closeModal()">Quay lại</btn>
+</div>

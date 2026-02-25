@@ -1,0 +1,7 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"></lib-title-flex>
+
+<div class="card m-4">
+  <table-flex [data]="data" [columns]="columns" [options]="options" [isLoading]="isLoading" (addClick)="onAddClick()"
+  (downloadExcel)="downloadExcel($event)" (deleteAll)="onDeleteAll($event)" [subPaginatorTexts]="subPaginatorTexts">
+</table-flex>
+</div>

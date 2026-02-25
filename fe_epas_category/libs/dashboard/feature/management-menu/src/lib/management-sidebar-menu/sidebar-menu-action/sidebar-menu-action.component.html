@@ -1,0 +1,29 @@
+<div mat-dialog-actions class="sidebar-action">
+  <button-flex
+    [size]="'medium'"
+    [text]="'Add child'"
+    [tooltip]="'Thêm sub menu'"
+    [color]="'primary'"
+    [icon]="'add'"
+    (onClick)="openAddDialog()"
+  >
+  </button-flex>
+  <button-flex
+    [size]="'medium'"
+    [text]="'Edit'"
+    [tooltip]="'sửa menu'"
+    [color]="'primary'"
+    [icon]="'edit'"
+    (onClick)="openEditDialog()"
+  >
+  </button-flex>
+  <button-flex
+    [size]="'medium'"
+    [text]="'Delete'"
+    [tooltip]="'Xóa menu'"
+    [color]="'warn'"
+    [icon]="'delete'"
+    (onClick)="openConfirmDelete()"
+  >
+  </button-flex>
+</div>

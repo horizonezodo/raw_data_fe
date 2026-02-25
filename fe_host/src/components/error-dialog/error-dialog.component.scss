@@ -1,0 +1,94 @@
+.errors-dialog-card {
+  min-width: 500px;
+}
+
+.errors-dialog-header {
+  color: white;
+  background-color: #a84a4a;
+  padding: 12px 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.errors-dialog-body {
+  padding: 24px;
+  font-size: 15px;
+  color: #333;
+}
+
+.error-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+
+  mat-icon {
+    color: #a84a4a;
+    font-size: 24px;
+    height: 24px;
+    width: 24px;
+  }
+}
+
+.error-content-container {
+  display: flex;
+  margin-left: 10px;
+  margin-bottom: 24px;
+
+  .vertical-line {
+    width: 1px;
+    background-color: #dadce0;
+    margin-right: 16px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+
+  .message-text {
+    flex: 1;
+    color: #5f6368;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+}
+
+.trace-code-box {
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #f1f3f4;
+
+  .label {
+    font-weight: 600;
+    color: #3c4043;
+  }
+
+  .request-id {
+    color: #5f6368;
+    font-weight: 400;
+    flex: 1;
+    word-break: break-all;
+  }
+
+  .copy-btn {
+    color: #4285f4;
+    transition: color 0.2s;
+    &:hover {
+      color: #1a73e8;
+    }
+    mat-icon {
+      font-size: 20px;
+      height: 20px;
+      width: 20px;
+    }
+  }
+}
+
+.errors-dialog-footer {
+  padding: 12px 16px;
+  background-color: #fff;
+  border-top: 1px solid #f1f3f4;
+}

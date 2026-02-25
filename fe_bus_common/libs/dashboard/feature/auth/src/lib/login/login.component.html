@@ -1,0 +1,60 @@
+<form class="form w-100" [formGroup]="loginForm" novalidate="novalidate" id="kt_login_signin_form"
+  (ngSubmit)="submit()">
+  <!-- Username -->
+  <div class="fv-row mb-8">
+    <label class="form-label fs-6">
+      Tên đăng nhập <span class="text-danger">*</span>
+    </label>
+    <input class="form-control"
+      [ngClass]="{'is-invalid': loginForm.get('username')?.touched && loginForm.get('username')?.invalid}" type="text"
+      name="username" formControlName="username" placeholder="Nhập tên người dùng hoặc email" autocomplete="off" />
+    <div class="invalid-feedback"
+      *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.errors?.['required']">
+      Vui lòng nhập tên đăng nhập
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="fv-row mb-6">
+    <label class="form-label fs-6">
+      Mật khẩu <span class="text-danger">*</span>
+    </label>
+    <input class="form-control"
+      [ngClass]="{'is-invalid': loginForm.get('password')?.touched && loginForm.get('password')?.invalid}"
+      type="password" name="password" formControlName="password" placeholder="Nhập mật khẩu" autocomplete="off" />
+    <div class="invalid-feedback"
+      *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']">
+      Vui lòng nhập mật khẩu
+    </div>
+    <div class="text-end mt-2">
+      <a routerLink="/auth/forgot-password">Quên mật khẩu?</a>
+    </div>
+  </div>
+
+
+  <!-- Captcha -->
+  <lib-captcha [inputControl]="captchaControl" (captchaValidated)="onCaptchaValidated($event)">
+  </lib-captcha>
+
+  <!-- Remember me -->
+  <div class="fv-row mb-10">
+    <label class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" />
+      <span class="form-check-label fw-semibold text-gray-700">
+        Lưu thông tin
+      </span>
+    </label>
+  </div>
+
+  <!-- Submit -->
+  <div class="d-grid mb-8">
+    <button type="submit" id="kt_sign_in_submit" class="btn btn-primary py-3" [disabled]="isLoading">
+      <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+      <span *ngIf="!isLoading">Đăng nhập</span>
+    </button>
+  </div>
+
+</form>
+<iframe id="tokenFrame" style="display: none;" src="https://tableau-dev.ngvgroup.vn/token"></iframe>
+
+

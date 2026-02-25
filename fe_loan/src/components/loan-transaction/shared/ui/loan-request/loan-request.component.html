@@ -1,0 +1,29 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <lib-tab-flex [tabs]="tabs" [selectedTabId]="selectedTab" (tabChange)="handleTabChange($event)">
+      <div class="p-2">
+        @if (selectedTab === 0) {
+          <div class="card">
+            <app-loan-common-data></app-loan-common-data>
+          </div>
+        }
+        @if (selectedTab === 1) {
+          <div class="card p-2">
+            <app-mortgage-contract></app-mortgage-contract>
+          </div>
+        }
+      </div>
+    </lib-tab-flex>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (clicked)="onSubmit()"> Lưu</lib-btn>
+    }
+    <lib-btn icon="arrow_back" bgColorHex="#ffc107" size="sm" (clicked)="closeModal()">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

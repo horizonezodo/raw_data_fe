@@ -1,0 +1,23 @@
+<div class="modal-container">
+  <div class="modal-header">{{ headerText }}</div>
+  <div class="modal-body">
+    <div class="p-2">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="tableData"
+        [columns]="columns"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        [pageIndex]="pageIndex"
+        [pageSize]="pageSize"
+        (searchChanged)="onSearchChange($event)"
+        (rowClick)="onRowClick($event)"
+        (rowDoubleClick)="onRowDoubleClick($event)"
+      ></lib-tb-be>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <lib-btn color="success" icon="check" (clicked)="onSave()">Lưu</lib-btn>
+    <lib-btn customType="back" (clicked)="onCancel()">Quay lại</lib-btn>
+  </div>
+</div>

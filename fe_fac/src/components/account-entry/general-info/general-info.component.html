@@ -1,0 +1,122 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+
+    <div class="card p-2 m-2">
+      <div class="card-header">
+        <div class="card-title">Thông tin chung</div>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="formGroup" class="p-2">
+          <div class="row mb-2">
+            <div class="col-md-4 d-flex flex-column">
+              <lib-form-field
+                label="Mã nghiệp vụ"
+                [labelWidth]="'140px'"
+                for="processTypeCode"
+                [control]="getControl('processTypeCode')"
+                [errorMap]="{
+                  required: 'Mã nghiệp vụ là bắt buộc',
+                }"
+                required>
+                <select class="processTypeCode" formControlName="processTypeCode">
+                  @for (p of listProcessTypeCode; track p.processTypeCode) {
+                    <option [value]="p.processTypeCode">
+                      {{ p.processTypeCode }} - {{ p.processTypeName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+            <div [ngClass]="isAdd ? 'col-md-4 d-flex flex-column' : 'col-md-8 d-flex flex-column'">
+              <lib-form-field
+                label="Chi nhánh"
+                for="orgCode"
+                [labelRight]="true"
+                [labelWidth]="'120px'"
+                [control]="getControl('orgCode')"
+                [errorMap]="{
+                  required: 'Chi nhánh là bắt buộc',
+                }"
+                required>
+                <select class="orgCode" formControlName="orgCode">
+                  @for (o of lstOrganization; track o.orgCode) {
+                    <option [value]="o.orgCode">
+                      {{ o.orgCode }} - {{ o.orgName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+            @if (isAdd) {
+              <div class="col-md-4 d-flex align-items-center">
+                <input type="checkbox" id="isApplyAll" formControlName="isApplyAll">
+                <label for="isApplyAll" class="form-check-label">Áp dụng cho toàn bộ chi nhánh</label>
+              </div>
+            }
+          </div>
+          <div class="row">
+            <div class="col-md-4 d-flex flex-column">
+              <lib-form-field
+                label="Phân hệ nghiệp vụ"
+                for="moduleName"
+                [labelWidth]="'140px'"
+                [control]="getControl('moduleName')"
+                [errorMap]="{
+                  required: 'Phân hệ nghiệp vụ là bắt buộc',
+                }"
+                required>
+                <input type="text" id="moduleName" formControlName="moduleName" />
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 d-flex flex-column">
+              <lib-form-field
+                label="Trạng thái"
+                for="isActive"
+                [labelWidth]="'120px'"
+                [labelRight]="true"
+                [control]="getControl('isActive')"
+              >
+                <select id="isActive" formControlName="isActive">
+                  <option [ngValue]="1">Hiệu lực</option>
+                  <option [ngValue]="0">Hết hiệu lực</option>
+                </select>
+              </lib-form-field>
+            </div>
+            <div class="col-md-4 d-flex flex-column">
+              <lib-form-field
+                label="Người cập nhật"
+                for="modifiedBy"
+                [control]="getControl('modifiedBy')">
+                <input type="text" id="modifiedBy" formControlName="modifiedBy" />
+              </lib-form-field>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card p-2 m-2">
+      <div class="card-header">
+        <div class="card-title">Thông tin phát sinh</div>
+      </div>
+      <div class="card p-2 m-2">
+        <div>
+          <app-account-entry-add
+            [listResponseCreate]="listResponseCreate"
+            [moduleCodeSelect]="moduleCodeSelect"
+            (clickFromChild)="create()"
+          >
+          </app-account-entry-add>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    @if (isAdd || isEdit) {
+      <lib-btn onKeyDown="" customType="save" (click)="create()">Lưu</lib-btn>
+    }
+    <lib-btn onKeyDown="" customType="back" (click)="closeModal(true)"> Quay lại</lib-btn>
+  </div>
+</div>

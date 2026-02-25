@@ -1,0 +1,35 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="form" class="card p-2 m-2">
+      <div class="row mb-2">
+        <lib-form-field
+          label="Tên quyền"
+          for="roleName"
+          [control]="getControl('roleName')"
+          required
+        >
+          <input type="text" id="roleName" formControlName="roleName" />
+        </lib-form-field>
+      </div>
+      <div class="row">
+        <lib-form-field label="Mô tả" for="description" [control]="getControl('description')">
+          <lib-textarea
+            id="description"
+            formControlName="description"
+            [rows]="5"
+            [maxLength]="512"
+          ></lib-textarea>
+        </lib-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    @if (dialogData.action !== Action.VIEW) {
+      <lib-btn customType="save" (clicked)="saveData()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal()">Quay lại</lib-btn>
+  </div>
+</div>

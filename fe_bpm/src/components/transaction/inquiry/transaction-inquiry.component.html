@@ -1,0 +1,125 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"></lib-title-flex>
+<div class="body-content card m-2 d-flex flex-column flex-grow-1 min-h-0">
+  <div class="border-bottom p-2">
+    <div class="fw-semibold small ms-1 mb-2">Thông tin tìm kiếm</div>
+    <form [formGroup]="filterForm">
+      <div class="row">
+        <div class="col-md-3">
+          <lib-form-field label="Từ ngày" [labelWidth]="'80px'">
+            <input type="date" formControlName="fromDate" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-3">
+          <lib-form-field label="Đến ngày" [labelWidth]="'80px'" labelRight>
+            <input type="date" formControlName="toDate" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-3">
+          <lib-form-field label="Trạng thái GD" [labelWidth]="'120px'" labelRight>
+            <select formControlName="businessStatus">
+              <option value="ALL">Tất cả</option>
+              <option value="COMPLETE">Hoàn thành</option>
+              <option value="ACTIVE">Đang thực hiện</option>
+              <option value="CANCEL">Hủy</option>
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="col-md-3">
+          <lib-form-field label="Trạng thái SLA" [labelWidth]="'120px'" labelRight>
+            <select formControlName="slaStatus">
+              <option value="ALL">Tất cả</option>
+              <option value="WITHIN_DEADLINE">Trong hạn</option>
+              <option value="APPROACH">Gần đến hạn</option>
+              <option value="OVER">Quá hạn</option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="flex-grow-1 min-h-0">
+    <lib-layout-sidebar-dynamic class="h-100 d-flex flex-column layout-dynamic-wrapper">
+      <div sidebar-header>
+        <select class="form-select form-select-sm select-header" [formControl]="orgCodeControl">
+          <option [value]="''">Tất cả đơn vị</option>
+          @for (org of orgs; track org.orgCode) {
+            <option [value]="org.orgCode">{{ org.orgName }}</option>
+          }
+        </select>
+      </div>
+      <div sidebar-body class="sidebar-body">
+        <lib-menu-tree-select
+          [treeData]="treeData"
+          [initializeAllChecked]="true"
+          (selectionChange)="onTreeSelectionChange($event)"
+        ></lib-menu-tree-select>
+      </div>
+      <div content-body class="d-flex flex-column flex-grow-1 min-h-0 content-body">
+        <lib-title-flex title="Danh sách tác vụ" />
+        <div class="flex-grow-1 d-flex flex-column gap-1 p-2">
+          <lib-txn-table
+            [config]="txnTableConfig"
+            [columns]="txnTableColumns"
+            [data]="tasks"
+            [totalRecords]="length"
+            [headerButtons]="headerButtons"
+            [cellTemplates]="cellTemplates"
+            (pageChange)="onPageChange($event)"
+            (searchChange)="onSearchChange($event)"
+            (exportExcel)="onExportExcel()"
+          >
+            <!-- Custom cell templates -->
+            <ng-template #info let-row>
+              <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                <span class="chip chip-code">#{{ row.processInstanceCode }}</span>
+                <span class="text-muted small">{{ row.createDate | date: 'dd/MM/yyyy' }}</span>
+              </div>
+              <div
+                class="fw-semibold task-title"
+                (click)="onRowClick(row)"
+                (keydown.enter)="onRowClick(row)"
+                tabindex="0"
+              >
+                {{ row.processTypeName }}
+              </div>
+              <div class="small text-muted">{{ row.txnContent }}</div>
+            </ng-template>
+
+            <ng-template #businessStatus let-row>
+              <div class="small text-muted">
+                {{ businessStatusLabel(row.businessStatus) }}
+              </div>
+            </ng-template>
+
+            <ng-template #slaProcessDeadline let-row>
+              <div class="small text-muted">
+                {{ row.slaProcessDeadline | date: 'HH:mm dd/MM/yyyy' }}
+              </div>
+            </ng-template>
+
+            <ng-template #modifiedDate let-row>
+              <span class="small" [ngClass]="statusClassText(row.slaStatus)">
+                {{ row.modifiedDate | date: 'HH:mm dd/MM/yyyy' }}
+              </span>
+            </ng-template>
+
+            <ng-template #slaStatusLabel let-row>
+              <span class="chip sla-chip" [ngClass]="statusClass(row.slaStatus)">
+                <span class="sla-dot"></span>
+                {{ statusLabel(row.slaStatus) }}
+              </span>
+            </ng-template>
+
+            <ng-template #creator let-row>
+              <div class="d-flex justify-content-center align-items-center">
+                <div class="chip" [matTooltip]="row.createdBy">
+                  {{ row.createdBy }}
+                </div>
+              </div>
+            </ng-template>
+          </lib-txn-table>
+        </div>
+      </div>
+    </lib-layout-sidebar-dynamic>
+  </div>
+</div>

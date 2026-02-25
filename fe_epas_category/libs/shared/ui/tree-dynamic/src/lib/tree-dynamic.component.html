@@ -1,0 +1,37 @@
+<ul class="tree-view">
+  <li *ngFor="let parent of treeData">
+    <div class="item parent ps-1" (click)="toggleParent(parent)">
+      <mat-icon class="icon" *ngIf="displayType === 'arrow'">
+        {{ parent.expanded ? 'expand_more' : 'chevron_right' }}
+      </mat-icon>
+
+      <mat-checkbox
+        *ngIf="displayType === 'checkbox'"
+        [(ngModel)]="parent.selected"
+        (click)="$event.stopPropagation()"
+      >
+      </mat-checkbox>
+      <span class="parent-name">{{ parent.name }}</span>
+    </div>
+
+    <ul *ngIf="displayType === 'arrow' ? parent.expanded : true">
+      <li *ngFor="let child of parent.children">
+        <span
+          class="ms-8 item"
+          [class.active]="activeChild === child"
+          (click)="viewChild(child)"
+        >
+          <mat-checkbox
+            *ngIf="displayType === 'checkbox'"
+            [(ngModel)]="child.selected"
+            (click)="$event.stopPropagation()"
+            (change)="toggleChildSelection(child, parent)"
+          >
+          </mat-checkbox>
+
+          {{ child.name }}
+        </span>
+      </li>
+    </ul>
+  </li>
+</ul>

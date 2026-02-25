@@ -1,0 +1,123 @@
+<div [formGroup]="formGroup">
+  <div class="row">
+    <div class="col-md-12 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Tên tắt doanh nghiệp'"
+        [control]="getControl('corpShortName')"
+      >
+        <input type="text" formControlName="corpShortName" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Số đăng ký kinh doanh'"
+        [control]="getControl('businessLicenseNo')"
+        [errorMap]="{ required: 'Số đăng ký kinh doanh là bắt buộc.' }"
+        required
+      >
+        <input type="text" formControlName="businessLicenseNo" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Ngày cấp'"
+        [control]="getControl('businessLicenseDate')"
+        [errorMap]="{ required: 'Ngày cấp là bắt buộc.' }"
+        required
+        labelRight
+      >
+        <input type="date" formControlName="businessLicenseDate" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Cơ quan ban hành'"
+        [control]="getControl('issuedBy')"
+        [errorMap]="{ required: 'Cơ quan ban hành là bắt buộc.' }"
+        required
+        labelRight
+      >
+        <input type="text" formControlName="issuedBy" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Ngày thành lập'"
+        [control]="getControl('establishedDate')"
+      >
+        <input type="date" formControlName="establishedDate" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-8 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Website'"
+        [control]="getControl('website')"
+        labelRight
+      >
+        <input type="text" formControlName="website" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Người đại diện'"
+        [control]="getControl('legalRepName')"
+        [errorMap]="{ required: 'Người đại diện là bắt buộc.' }"
+        required
+      >
+        <input type="text" formControlName="legalRepName" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Chức vụ'"
+        [control]="getControl('legalRepTitle')"
+        [errorMap]="{ required: 'Chức vụ là bắt buộc.' }"
+        required
+        labelRight
+      >
+        <input type="text" formControlName="legalRepTitle" />
+      </lib-form-field>
+    </div>
+    <div class="col-md-4 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Số định danh'"
+        [control]="getControl('legalRepIdNo')"
+        [errorMap]="{ required: 'Số định danh là bắt buộc.' }"
+        required
+        labelRight
+      >
+        <input type="number" formControlName="legalRepIdNo" pattern="[0-9]*" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 mb-1">
+      <lib-form-field
+        [labelWidth]="'170px'"
+        [label]="'Ngành kinh doanh'"
+        [control]="getControl('industryDetail')"
+      >
+        <lib-textarea formControlName="industryDetail" [rows]="3" />
+      </lib-form-field>
+    </div>
+  </div>
+</div>

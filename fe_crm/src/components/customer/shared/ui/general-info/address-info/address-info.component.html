@@ -1,0 +1,87 @@
+<div *ngFor="let addressForm of addressForms; let i = index" class="address-item mb-3">
+  <div class="card p-2" [formGroup]="addressForm">
+    <div class="row">
+      <div class="col-md-4">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Mã tỉnh'"
+          [control]="getControl(i, 'provinceCode')"
+          [errorMap]="{ required: 'Mã tỉnh là bắt buộc.' }"
+          required
+        >
+          <select formControlName="provinceCode">
+            <option *ngFor="let province of provinces" [value]="province.provinceCode">
+              {{ province.provinceName }}
+            </option>
+          </select>
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-4">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Mã phường xã'"
+          [control]="getControl(i, 'wardCode')"
+          [errorMap]="{ required: 'Mã phường xã là bắt buộc.' }"
+          required
+          labelRight
+        >
+          <select formControlName="wardCode">
+            <option *ngFor="let ward of getWards(i)" [value]="ward.wardCode">
+              {{ ward.wardName }}
+            </option>
+          </select>
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-4 d-flex align-items-center">
+        <div class="form-checkbox">
+          <label class="d-flex align-items-center">
+            <input
+              type="checkbox"
+              formControlName="isMainAddress"
+              (change)="onMainAddressChange(i, $event)"
+            />
+            <span>Địa chỉ chính</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <lib-form-field
+          [labelWidth]="'140px'"
+          [label]="'Địa chỉ chi tiết'"
+          [control]="getControl(i, 'detailAddress')"
+          [errorMap]="{ required: 'Địa chỉ chi tiết là bắt buộc.' }"
+          required
+        >
+          <input type="text" formControlName="detailAddress" />
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+
+  <div class="address-actions">
+    <button
+      type="button"
+      class="icon-action icon-add"
+      aria-label="Thêm địa chỉ mới"
+      (click)="addAddress()"
+      [disabled]="isDisabled"
+    >
+      <mat-icon aria-hidden="true">add</mat-icon>
+    </button>
+
+    <button
+      type="button"
+      class="icon-action icon-delete"
+      aria-label="Xóa địa chỉ"
+      (click)="removeAddress(i)"
+      [disabled]="addressForms.length === 1 || isDisabled"
+    >
+      <mat-icon aria-hidden="true">delete</mat-icon>
+    </button>
+  </div>
+</div>

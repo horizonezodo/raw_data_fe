@@ -1,0 +1,46 @@
+<ul class="mtv-tree-view">
+  @for (node of treeData; track node.key) {
+  <ng-container
+    [ngTemplateOutlet]="treeNode"
+    [ngTemplateOutletContext]="{ $implicit: node, level: 0 }"
+  />
+  }
+</ul>
+
+<ng-template #treeNode let-node let-level="level">
+  <ul class="mtv-tree-branch">
+    <li [attr.aria-expanded]="hasChildren(node) ? node.expanded : null">
+      <div
+        class="mtv-tree-node"
+        [class.mtv-tree-node-parent]="hasChildren(node)"
+        [class.leaf]="!hasChildren(node)"
+        [class.active]="hasChildren(node) ? isParentActive(node) : isNodeSelected(node)"
+        [style.padding-left.px]="level * 16"
+        (click)="hasChildren(node) ? handleNodeClick(node) : onChildClick(node)"
+        (keydown.enter)="hasChildren(node) ? handleNodeClick(node) : onChildClick(node)"
+        (keydown.space)="hasChildren(node) ? handleNodeClick(node) : onChildClick(node)"
+      >
+        @if (hasChildren(node)) {
+          <mat-icon class="mtv-tree-icon" aria-hidden="true">
+            {{ node.expanded ? 'expand_more' : 'chevron_right' }}
+          </mat-icon>
+        } @else {
+          <span class="mtv-tree-icon-placeholder"></span>
+        }
+
+        <span class="mtv-tree-node-label">
+          {{ node.name }}
+        </span>
+      </div>
+
+      @if (node.children?.length && node.expanded) {
+        @for (child of node.children; track child.key) {
+          <ng-container
+            [ngTemplateOutlet]="treeNode"
+            [ngTemplateOutletContext]="{ $implicit: child, level: level + 1 }"
+          />
+        }
+      }
+    </li>
+  </ul>
+</ng-template>

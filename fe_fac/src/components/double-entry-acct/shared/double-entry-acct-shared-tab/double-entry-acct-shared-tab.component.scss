@@ -1,0 +1,68 @@
+.card-custom {
+  position: relative;
+  border: none;
+  border-radius: 0;
+}
+
+.card-custom::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.5rem;
+  top: -3rem; /* KÉO DÀI VIỀN XUỐNG */
+  width: 1px;
+  background-color: #ccc;
+}
+
+.col-md-4-5 {
+  flex: 0 0 37.5%;
+  max-width: 37.5%;
+}
+
+.mat-expansion-panel-header {
+  display: flex;
+}
+
+.mat-expansion-panel-header-title {
+  color: inherit;
+  flex: 1 1 auto;
+}
+
+.mat-expansion-panel-header-description {
+  flex: 0 0 19.5%;
+  max-width: 25%;
+  text-align: right;
+
+  white-space: nowrap;
+  color: inherit;
+  opacity: 1;
+}
+
+.col-9-25 {
+  flex: 0 0 auto;
+  width: 77%;
+}
+
+.col-2-75 {
+  flex: 0 0 auto;
+  width: 23%;
+}
+
+.row-custom-padding > * {
+  padding-left: 1rem;
+  padding-right: 0;
+}
+
+.row-control-custom-padding > * {
+  padding-left: 0.65rem;
+  padding-right: 0;
+}
+
+.col-3-375 {
+  flex: 0 0 28.7%;
+  max-width: 28.7%;
+}
+
+
+
+

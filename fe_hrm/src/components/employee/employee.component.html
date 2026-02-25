@@ -1,0 +1,133 @@
+<lib-layout-sidebar-dynamic class="h-100">
+  <div sidebar-header>
+    <form [formGroup]="sidebarFormGroup">
+      <select
+        class="form-select form-select-sm"
+        formControlName="orgCode"
+        (change)="onOrgCodeChange()"
+      >
+        <option value="">Tất cả chi nhánh</option>
+        @for (branch of listBranch; track branch.value) {
+          <option [value]="branch.value">
+            {{ branch.name }}
+          </option>
+        }
+      </select>
+    </form>
+  </div>
+
+  <div sidebar-body class="h-100">
+    <div class="d-flex items-center justify-content-between">
+      <mat-checkbox
+        color="primary"
+        [checked]="isAllOrgUnitsChecked()"
+        (change)="toggleAllOrgUnits($event.checked)"
+        class="sidebar-checkbox"
+      >
+        <b>Phòng ban</b>
+      </mat-checkbox>
+      <button mat-icon-button (click)="toggleOrgUnitsExpand()">
+        <mat-icon>
+          {{ orgUnitsExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
+      </button>
+    </div>
+    @if (orgUnitsExpanded) {
+      <div class="sidebar-children">
+        @for (unit of listOrgUnits; track unit.value) {
+          <mat-checkbox
+            color="primary"
+            [checked]="checkedOrgUnits[unit.value]"
+            (change)="onOrgUnitCheckboxChange(unit.value, $event.checked)"
+            class="sidebar-checkbox-item"
+          >
+            {{ unit.label }}
+          </mat-checkbox>
+        }
+      </div>
+    }
+
+    <div class="d-flex items-center justify-content-between">
+      <mat-checkbox
+        color="primary"
+        [checked]="isAllEmployeeTypesChecked()"
+        (change)="toggleAllEmployeeTypes($event.checked)"
+        class="sidebar-checkbox"
+      >
+        <b>Loại nhân viên</b>
+      </mat-checkbox>
+      <button mat-icon-button (click)="toggleEmployeeTypesExpand()">
+        <mat-icon>
+          {{ employeeTypesExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
+      </button>
+    </div>
+    @if (employeeTypesExpanded) {
+      <div class="sidebar-children">
+        @for (type of listEmployeeTypes; track type.value) {
+          <mat-checkbox
+            color="primary"
+            [checked]="checkedEmployeeTypes[type.value]"
+            (change)="onEmployeeTypeCheckboxChange(type.value, $event.checked)"
+            class="sidebar-checkbox-item"
+          >
+            {{ type.label }}
+          </mat-checkbox>
+        }
+      </div>
+    }
+
+    <div class="d-flex items-center justify-content-between">
+      <mat-checkbox
+        color="primary"
+        [checked]="isAllWorkingStatusChecked()"
+        (change)="toggleAllWorkingStatus($event.checked)"
+        class="sidebar-checkbox"
+      >
+        <b>Trạng thái làm việc</b>
+      </mat-checkbox>
+      <button mat-icon-button (click)="toggleWorkingStatusExpand()">
+        <mat-icon>
+          {{ workingStatusExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
+      </button>
+    </div>
+    @if (workingStatusExpanded) {
+      <div class="sidebar-children">
+        @for (status of listWorkingStatus; track status.value) {
+          <mat-checkbox
+            color="primary"
+            [checked]="checkedWorkingStatus[status.value]"
+            (change)="onWorkingStatusCheckboxChange(status.value, $event.checked)"
+            class="sidebar-checkbox-item"
+          >
+            {{ status.label }}
+          </mat-checkbox>
+        }
+      </div>
+    }
+  </div>
+
+  <div content-body class="h-100 d-flex flex-column">
+    <lib-title-flex [title]="title" [subtitle]="subTitle">
+      <lib-btn title-button customType="add" (clicked)="onAdd()"> Thêm mới </lib-btn>
+      <lib-btn title-button customType="add" icon="edit" (clicked)="onEdit()"> Sửa </lib-btn>
+    </lib-title-flex>
+
+    <div class="h-100 p-2 pt-0">
+      <lib-tb-be
+        #table
+        [tbConfig]="tbConfig"
+        [dataTable]="dataTable"
+        [columns]="columns"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        [pageIndex]="currentPage"
+        [pageSize]="pageSize"
+        (selectedChange)="onSelectedChange($event)"
+        (searchChanged)="onSearchChanged($event)"
+        (downloadExcel)="downloadExcel($event)"
+      />
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

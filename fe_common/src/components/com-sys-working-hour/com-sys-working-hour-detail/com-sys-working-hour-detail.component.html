@@ -1,0 +1,182 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <div class="modal-body">
+    <div class="card-body p-2">
+      <form [formGroup]="formGroup" class="card">
+        <div class="row">
+          <div class="col-md-8 mb-2">
+            <lib-form-field
+              label="Chi nhánh"
+              [labelWidth]="'150px'"
+              [control]="getControl('orgCode')"
+            >
+              <select formControlName="orgCode">
+                @for (item of organizations; track item.orgCode) {
+                  <option [value]="item.orgCode">
+                    {{ item.orgName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Thứ trong tuần"
+              [labelWidth]="'150px'"
+              [control]="getControl('dayOfWeek')"
+              [labelRight]="true"
+            >
+              <select formControlName="dayOfWeek">
+                @for (item of dayOfWeeks; track item.value) {
+                  <option [value]="item.value">
+                    {{ item.label }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Mã ca"
+              [labelWidth]="'150px'"
+              [control]="getControl('shiftCode')"
+            >
+              <select formControlName="shiftCode">
+                @for (item of shiftCodes; track item.commonCode) {
+                  <option [value]="item.commonCode">
+                    {{ item.commonName }}
+                  </option>
+                }
+              </select>
+              <!-- <input type="text" formControlName="shiftCode" /> -->
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Có làm việc"
+              [labelWidth]="'150px'"
+              [control]="getControl('isWorkingDay')"
+              [labelRight]="true"
+              required
+            >
+              <select formControlName="isWorkingDay">
+                @for (item of arrWorkingDay; track item.value) {
+                  <option [value]="item.value">
+                    {{ item.label }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Khung giờ làm việc"
+              [labelWidth]="'150px'"
+              [control]="getControl('workingType')"
+              required
+            >
+              <select formControlName="workingType">
+                @for (item of workingTypes; track item.commonCode) {
+                  <option [value]="item.commonCode">
+                    {{ item.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Thời gian bắt đầu"
+              [labelWidth]="'150px'"
+              [control]="getControl('startTime')"
+              required
+            >
+              <input [type]="isDisabled('startTime') ? 'text' : 'time'" formControlName="startTime" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Thời gian kết thúc"
+              [labelWidth]="'150px'"
+              [control]="getControl('endTime')"
+              [labelRight]="true"
+              required
+            >
+              <input [type]="isDisabled('endTime') ? 'text' : 'time'" formControlName="endTime" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Ngày hiệu lực"
+              [labelWidth]="'150px'"
+              [control]="getControl('effectiveDate')"
+              [labelRight]="true"
+              required
+            >
+              <input [type]="isDisabled('effectiveDate') ? 'text' : 'time'" formControlName="effectiveDate" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Bắt đầu nghỉ giữa ca"
+              [labelWidth]="'150px'"
+              [control]="getControl('breakStartTime')"
+              [errorMap]="getErrorMessage('breakStartTime')"
+            >
+              <input [type]="isDisabled('breakStartTime') ? 'text' : 'time'" formControlName="breakStartTime" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Kết thúc nghỉ giữa ca"
+              [labelWidth]="'150px'"
+              [control]="getControl('breakEndTime')"
+              [labelRight]="true"
+              [errorMap]="getErrorMessage('breakEndTime')"
+            >
+              <input [type]="isDisabled('breakEndTime') ? 'text' : 'time'" formControlName="breakEndTime" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-4 mb-2">
+            <lib-form-field
+              label="Ngày hết hiệu lực"
+              [labelWidth]="'150px'"
+              [control]="getControl('expiryDate')"
+              [labelRight]="true"
+            >
+              <input [type]="isDisabled('expiryDate') ? 'text' : 'time'" formControlName="expiryDate" />
+            </lib-form-field>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-footer p-2">
+    <ng-container>
+      @if (isEdit) {
+        <lib-btn customType="save" (clicked)="update()">Lưu</lib-btn>
+      }
+    </ng-container>
+    <lib-btn customType="back" (clicked)="close(false)">Quay lại</lib-btn>
+  </div>
+</div>

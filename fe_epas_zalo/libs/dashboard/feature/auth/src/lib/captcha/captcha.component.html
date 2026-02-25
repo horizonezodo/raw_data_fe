@@ -1,0 +1,15 @@
+<div class="fv-row">
+  <label class="form-label fs-6">
+    Captcha <span class="text-danger">*</span>
+  </label>
+  <div class="d-flex gap-3">
+    <input class="form-control" type="text" [formControl]="inputControl"
+      placeholder="Nhập mã captcha" />
+    <div class="d-flex align-items-center gap-2 border">
+      <span class="px-3 py-3">{{captchaCode}}</span>
+      <button type="button" class="btn btn-icon btn-light" (click)="refreshCaptcha()">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </div>
+  </div>
+</div>

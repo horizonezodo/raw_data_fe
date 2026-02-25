@@ -1,0 +1,38 @@
+<lib-bpm-tabs
+  title="Khởi tạo Đăng ký khách hàng"
+  [bpmData]="bpmData"
+  [businessTabs]="visibleBusinessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="bpmClientService.downloadFile"
+  [mode]="'edit'"
+  [bpmActionConfig]="bpmActionConfig"
+  [showAudit]="false"
+  [showActivityLog]="false"
+  (taskFilesChange)="taskProcessFiles = $event"
+  (tabChange)="handleTabChange($event)"
+>
+  <!-- Custom action using content projection -->
+  <lib-btn modal-footer-custom customType="add" icon="print" (clicked)="onPrint()">
+    Đơn đăng ký khách hàng
+  </lib-btn>
+
+  <ng-template #businessTab0>
+    <app-general-info
+      [formGroup]="mainFormGroup"
+      [customerType]="customerType"
+      [action]="'init'"
+      [type]="'register'"
+      [commonData]="commonData"
+      [taskProcessFiles]="taskProcessFiles"
+      (taskProcessFilesChange)="taskProcessFiles = $event"
+    />
+  </ng-template>
+
+  <ng-template #businessTab1>
+    <app-cust-reln
+      [customerRelations]="customerRelations"
+      [action]="'init'"
+      (customerRelationsChange)="customerRelations = $event"
+    />
+  </ng-template>
+</lib-bpm-tabs>

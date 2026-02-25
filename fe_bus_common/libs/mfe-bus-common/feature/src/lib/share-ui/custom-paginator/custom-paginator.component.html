@@ -1,0 +1,41 @@
+<div class="pagination-bar">
+
+  <span *ngIf="showTotal" class="me-auto">Tổng cộng: {{ length || 0 }} bản ghi</span>
+  <span *ngIf="!showTotal" class="me-auto"></span>
+
+  <span>Items per page:</span>
+
+  <select class="form-select form-select-sm pagination-select" [(ngModel)]="pageSize"
+    (change)="onPageChange({ pageIndex: 0, pageSize: pageSize })">
+    <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+  </select>
+
+  <button mat-stroked-button color="primary" class="pagination-btn" (click)="onViewAll()">All</button>
+
+  <span>
+    {{ length > 0 ? (pageIndex * pageSize + 1) : 0 }} - {{ length > 0 ? Math.min((pageIndex + 1) * pageSize, length) : 0
+    }} of {{ length }}
+  </span>
+
+
+  <button mat-icon-button class="pagination-icon-btn" [disabled]="pageIndex === 0"
+    (click)="onPageChange({ pageIndex: 0, pageSize: pageSize })">
+    <mat-icon>first_page</mat-icon>
+  </button>
+
+  <button mat-icon-button class="pagination-icon-btn" [disabled]="pageIndex === 0"
+    (click)="onPageChange({ pageIndex: pageIndex - 1, pageSize: pageSize })">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+
+  <button mat-icon-button class="pagination-icon-btn" [disabled]="(pageIndex + 1) * pageSize >= length"
+    (click)="onPageChange({ pageIndex: pageIndex + 1, pageSize: pageSize })">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+
+  <button mat-icon-button class="pagination-icon-btn" [disabled]="(pageIndex + 1) * pageSize >= length"
+    (click)="onPageChange({ pageIndex: totalPages() - 1, pageSize: pageSize })">
+    <mat-icon>last_page</mat-icon>
+  </button>
+
+</div>

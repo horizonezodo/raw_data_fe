@@ -1,0 +1,18 @@
+<div class="header-content">
+  <lib-title-flex [title]="title"> </lib-title-flex>
+</div>
+<div class="px-2 body-content" [class.view-mode]="isView">
+  <lib-tb-fe
+    #childTable
+    [tbConfig]="tbConfig"
+    [dataTable]="dataTable"
+    [columns]="columns"
+    [actions]="action !== 'view' ? actions : []"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    (buttonInputClicked)="openModal($event)"
+    
+  />
+</div>

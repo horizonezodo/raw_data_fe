@@ -1,0 +1,141 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body card m-2 p-2">
+    <form [formGroup]="coPayerForm">
+      <!-- Tên -->
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Tên người đồng vay"
+            [control]="getControl('fullName')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="fullName" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- Giới tính + Ngày sinh -->
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field label="Giới tính" [control]="getControl('gender')" [labelWidth]="'140px'">
+            <select formControlName="gender">
+              <option value="">-- Chọn --</option>
+              @for (item of listGender; track item.commonCode) {
+                <option [value]="item.commonCode">{{ item.commonName }}</option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field
+            label="Ngày sinh"
+            [control]="getControl('dateOfBirth')"
+            [labelWidth]="'140px'"
+          >
+            <input type="date" formControlName="dateOfBirth" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- CCCD + Ngày cấp -->
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Số CCCD"
+            [control]="getControl('identityNo')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="identityNo" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field
+            label="Ngày cấp"
+            [control]="getControl('identityIssueDate')"
+            [labelWidth]="'140px'"
+          >
+            <input type="date" formControlName="identityIssueDate" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- Nơi cấp -->
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Nơi cấp"
+            [control]="getControl('identityIssuePlace')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="identityIssuePlace" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- SĐT + Quan hệ -->
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Số điện thoại"
+            [control]="getControl('phoneNumber')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="phoneNumber" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field
+            label="Quan hệ với người vay"
+            [control]="getControl('relationship')"
+            [labelWidth]="'140px'"
+          >
+            <select formControlName="relationship">
+              <option value="">-- Chọn --</option>
+              @for (item of listRelationship; track item.commonCode) {
+                <option [value]="item.commonCode">{{ item.commonName }}</option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- Địa chỉ -->
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Địa chỉ thường trú"
+            [control]="getControl('permanentAddress')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="permanentAddress" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Địa chỉ hiện tại"
+            [control]="getControl('currentAddress')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="currentAddress" />
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-footer p-2 gap-2">
+    @if (!isView) {
+      <lib-btn customType="save" (clicked)="onSubmit()"> Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal()"> Quay lại</lib-btn>
+  </div>
+</div>

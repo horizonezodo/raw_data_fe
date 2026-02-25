@@ -1,0 +1,91 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle">
+</lib-title-flex>
+<div class="card p-4 card-table">
+  <div class="table-be-flex">
+    <div class="mat-accordion-header">
+      <mat-accordion multi>
+        <mat-expansion-panel class="custom-panel">
+          <mat-expansion-panel-header>
+            <div>
+              <mat-panel-title> Tìm kiếm nâng cao </mat-panel-title>
+            </div>
+          </mat-expansion-panel-header>
+          <form [formGroup]="formGroup" class="advanced-search-form">
+            <div class="grid wide">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="item">
+                    <label class="label text-start">Mã phương án:</label>
+                    <input class="form-control form-control-sm" [placeholder]="'Nhập mã phương án'"
+                      formControlName="processInstanceCode" />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="item">
+                    <label class="label text-start">Mã code mail:</label>
+                    <input class="form-control form-control-sm" [placeholder]="'Nhập mã code mail'"
+                      formControlName="mailTemplateCode" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="item">
+                    <label class="label text-start">Trạng thái:</label>
+                    <select class="form-select form-select-sm" formControlName="mailStatus">
+                      <option [ngValue]="''">Tất cả</option>
+                      <option *ngFor="let status of mailStatuses" [ngValue]="status.value">
+                        {{ status.label }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="item">
+                    <label class="label text-start">Tiêu đề:</label>
+                    <input class="form-control form-control-sm" [placeholder]="'Nhập tiêu đề'"
+                      formControlName="mailSubject" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="item">
+                    <label class="label text-start">Từ ngày thực hiện:</label>
+                    <input class="form-control form-control-sm" formControlName="fromDate" type="date" />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="item">
+                    <label class="label text-start">Đến ngày thực thi:</label>
+                    <input class="form-control form-control-sm" formControlName="toDate" type="date" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div class="search-action">
+            <button-flex [type]="'mat-raised'" [text]="'Tìm kiếm'" [tooltip]="'Tìm kiếm'" [icon]="'search'"
+              [size]="'medium'" [color]="'primary'" (onClick)="onSearch()"></button-flex>
+            <button-flex [type]="'mat-raised'" [text]="'Làm mới'" [tooltip]="'Làm mới'" [icon]="'refresh'"
+              [size]="'medium'" [color]="'accent'" (click)="onRefresh()"></button-flex>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+
+    <lib-table-be [data]="emailLog" [columns]="columns" [options]="options" [isLoading]="isLoading"
+      [selectPageIndex]="currentPage" [selectPageSize]="pageSize" (searchItems)="onSearchAll($event)"
+      (downloadExcel)="downloadExcel($event)" (rowDoubleClick)="onRowDoubleClick($event)">
+    </lib-table-be>
+    <div class="table-divider"></div>
+    <div style="margin-top: 10px;">
+      <lib-custom-paginator [length]="totalItems" [pageIndex]="currentPage" [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizes" (pageChange)="onPageChange($event)" (viewAll)="onViewAll()">
+      </lib-custom-paginator>
+    </div>
+  </div>
+</div>

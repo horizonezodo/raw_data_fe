@@ -1,0 +1,50 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <lib-tab-flex [tabs]="tabs" [selectedTabId]="selectedTab" (tabChange)="handleTabChange($event)">
+    <div class="p-2 pb-0 pt-0 h-100">
+      <app-account-classification-detail
+        #accountDetail
+        [hidden]="selectedTab !== 0"
+        [action]="data.action"
+      >
+      </app-account-classification-detail>
+    </div>
+
+    <app-account-mapping
+      [hidden]="selectedTab !== 1"
+      #accountMapping
+      [action]="data.action"
+      [accClassCode]="data?.data?.accClassCode"
+    >
+    </app-account-mapping>
+  </lib-tab-flex>
+
+  <div class="modal-footer d-flex gap-2 mx-2">
+    @if (action !== 'view') {
+      <lib-btn
+        class="w-80px"
+        customType="save"
+        color="primary"
+        (click)="onSave()"
+        (keydown.enter)="onSave()"
+        (keydown.space)="onSave()"
+      >
+        Lưu
+      </lib-btn>
+    }
+
+    <lib-btn
+      class="w-100px"
+      customType="back"
+      color="warning"
+      (click)="closeModal(true)"
+      (keydown.enter)="closeModal(true)"
+      (keydown.space)="closeModal(true)"
+    >
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

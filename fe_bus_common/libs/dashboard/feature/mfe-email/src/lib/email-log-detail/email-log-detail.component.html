@@ -1,0 +1,92 @@
+<div class="mail-form-container">
+  <div class="mail-form-title">
+    {{ title }}
+  </div>
+
+  <form [formGroup]="formGroup" class="advanced-search-form">
+    <div class="form-content">
+      <div class="tab-content">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="item">
+              <label class="label text-start">Mã phương án:</label>
+              <input type="text" class="form-control form-control-sm" formControlName="processInstanceCode" />
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="item">
+              <label class="label text-start">Mã code mail:</label>
+              <input type="text" class="form-control form-control-sm" formControlName="mailTempCode" />
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="item">
+              <label class="label text-start">Ngày thực hiện:</label>
+              <input type="text" class="form-control form-control-sm" formControlName="sendTime" [value]="
+                    getControl('sendTime').value | date : 'dd/MM/yyyy HH:mm:ss'
+                  " />
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="item">
+              <label class="label text-start">Trạng thái:</label>
+              <input type="text" class="form-control form-control-sm" formControlName="mailStatus" />
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="item">
+              <label class="label text-start">Mail đến:</label>
+              <textarea class="form-control form-control-sm" formControlName="toEmails"></textarea>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="item">
+              <label class="label text-start">Mail CC:</label>
+              <textarea class="form-control form-control-sm" formControlName="ccEmails"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="item">
+              <label class="label text-start">Mail BCC:</label>
+              <textarea class="form-control form-control-sm" formControlName="bccEmails"></textarea>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="item">
+              <label class="label text-start">Ghi chú:</label>
+              <textarea class="form-control form-control-sm" formControlName="description"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <label class="label text-start">Tiêu đề mail:</label>
+          <input type="text" class="form-control form-control-sm" formControlName="mailSubject" />
+        </div>
+
+        <div class="item">
+          <label class="label text-start">Nội dung mail:</label>
+          <textarea class="form-control form-control-sm mail-body" rows="5" formControlName="mailBody"></textarea>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="form-footer">
+    <btn class="w-100px" customType="back" (onClick)="closeModal(false)">Quay lại
+    </btn>
+  </div>
+</div>

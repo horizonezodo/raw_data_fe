@@ -1,0 +1,116 @@
+<form [formGroup]="formDisplayInfo" (ngSubmit)="onSave()" class="d-flex flex-column gap-2 pb-2">
+  <mat-accordion>
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>
+        Thông tin ký tự hiển thị
+      </mat-expansion-panel-header>
+      <div class="mt-2">
+        <!-- Header -->
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field label="Thông tin hiển thị đầu trang" [control]="getControl('header')"
+                            [labelWidth]="'220px'">
+              <input type="text" formControlName="header" />
+            </lib-form-field>
+          </div>
+        </div>
+        <!-- Tên hệ thống -->
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field label="Tên hệ thống màn hình Login" [control]="getControl('systemName')"
+                            [labelWidth]="'220px'">
+              <input type="text" formControlName="systemName" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <!-- Số điện thoại hỗ trợ -->
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field label="Số điện thoại hỗ trợ" [control]="getControl('supportPhone')" [labelWidth]="'220px'"
+              [errorMap]="{ pattern: 'Số điện thoại không hợp lệ.' }">
+              <input type="text" formControlName="supportPhone" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <!-- Email hỗ trợ -->
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field label="Email hỗ trợ" [control]="getControl('supportEmail')" [labelWidth]="'220px'"
+              [errorMap]="{ email: 'Email không hợp lệ.' }">
+              <input type="email" formControlName="supportEmail" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <!-- Website -->
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field label="Website" [control]="getControl('website')" [labelWidth]="'220px'"
+              [errorMap]="{ pattern: 'URL không hợp lệ. Hãy bắt đầu với http hoặc https.' }">
+              <input type="text" formControlName="website" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="row mb-2">
+          <div class="col-md-10">
+            <lib-form-field label="Thông tin hiển thị chân trang" [control]="getControl('footer')"
+                            [labelWidth]="'220px'">
+              <input type="text" formControlName="footer" />
+            </lib-form-field>
+          </div>
+          <div class="col mb-0 d-flex justify-content-end">
+              <input type="checkbox" formControlName="isFullFooter" id="isFullFooter" />
+              <label for="isFullFooter" class="label-footer">Hiển thị đầy đủ</label>
+          </div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <mat-accordion>
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>Logo hiển thị</mat-expansion-panel-header>
+      <div class="mt-2">
+        <!-- Logo màn hình login -->
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field label="Logo màn hình login" [control]="getControl('urlLogoLogin')" [labelWidth]="'220px'">
+              <app-crop-img #cropImgLogin [uploadedUrl]="formDisplayInfo.get('urlLogoLogin')?.value"
+                (uploadedUrlChange)="onLogoLoginChange($event)" [inputId]="idLogoLogin" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <!-- Logo góc trái trên ứng dụng -->
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <lib-form-field label="Logo góc trái trên ứng dụng" [control]="getControl('urlLogoDashboard')"
+              [labelWidth]="'220px'">
+              <app-crop-img #cropImgDashboard [inputId]="idLogoDashboard"
+                [uploadedUrl]="formDisplayInfo.get('urlLogoDashboard')?.value"
+                (uploadedUrlChange)="onLogoDashboardChange($event)" />
+            </lib-form-field>
+          </div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <mat-accordion>
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>SSO</mat-expansion-panel-header>
+      <div class="mt-2">
+        <div class="row mb-2">
+          <div class="d-flex">
+            <input type="checkbox" formControlName="loginSSO" id="loginSSO" />
+            <label for="loginSSO">Hiển thị đăng nhập SSO</label>
+          </div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</form>

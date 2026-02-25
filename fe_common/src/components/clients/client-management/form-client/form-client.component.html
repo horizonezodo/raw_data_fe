@@ -1,0 +1,20 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <mat-tab-group animationDuration="0ms">
+      <mat-tab label="General settings">
+        <app-general-setting></app-general-setting>
+      </mat-tab>
+      <mat-tab label="Capability config">
+        <app-capability-config></app-capability-config>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <div class="modal-footer">
+    <lib-btn customType="save" (clicked)="saveData()">Lưu thông tin</lib-btn>
+    <lib-btn customType="back" (clicked)="closeModal()">Đóng</lib-btn>
+  </div>
+</div>

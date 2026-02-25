@@ -1,0 +1,68 @@
+<div class="modal-container">
+      <div class="modal-header">
+        <strong>{{ title }}</strong>
+      </div>
+        <form [formGroup]="form"  class="modal-body">
+          <div class="card p-2 m-2">
+            <div class="row">
+              <div class="col-md-6">
+                <lib-form-field
+                  [labelWidth]="'150px'"
+                  label="Mã loại khu vực"
+                  for="areaTypeCode"
+                  [control]="getControl('areaTypeCode')"
+                  required
+                  [errorMap]="{
+                    required: 'Mã loại khu vực là bắt buộc.',
+                  }"
+                >
+                  <input type="text" id="areaTypeCode" formControlName="areaTypeCode" />
+                </lib-form-field>
+              </div>
+
+              <div class="col-md-6">
+                    <lib-form-field
+                      labelRight
+                      [labelWidth]="'150px'"
+                      label="Tên loại khu vực"
+                      for="areaTypeName"
+                      [control]="getControl('areaTypeName')"
+                      required
+                      [errorMap]="{
+                        required: 'Tên loại khu vực là bắt buộc.',
+                      }"
+                    >
+                      <input type="text" id="areaTypeName" formControlName="areaTypeName" />
+                    </lib-form-field>
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+              <lib-form-field
+                [labelWidth]="'150px'"
+                label="Mô tả "
+                for="description"
+                [control]="getControl('description')"
+              >
+                <textarea id="description" formControlName="description" rows="3"></textarea>
+              </lib-form-field>
+
+            </div>
+          </div>
+        </form>
+
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn
+        class="w-80px"
+        customType="save"
+        (clicked)="onSubmit()"
+      >
+        Lưu
+      </lib-btn>
+    }
+    <lib-btn class="w-100px" customType="back" (clicked)="closeModal()">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

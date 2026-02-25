@@ -1,0 +1,20 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle">
+  <div title-button>
+    <btn class="w-100px" customType="add" (onClick)="openModal()">
+      Thêm mới
+    </btn>
+  </div>
+</lib-title-flex>
+<div class="card p-4 card-table">
+  <div class="table-be-flex">
+    <lib-table-be [data]="emailSenderConfig" [columns]="columns" [options]="options" [isLoading]="isLoading"
+      [selectPageIndex]="currentPage" [selectPageSize]="pageSize" (searchItems)="onSearchAll($event)"
+      (downloadExcel)="downloadExcel($event)" (rowDoubleClick)="onRowDoubleClick($event)" />
+    <div class="table-divider"></div>
+    <div style="margin-top: 10px;">
+      <lib-custom-paginator [length]="totalItems" [pageIndex]="currentPage" [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizes" (pageChange)="onPageChange($event)" (viewAll)="onViewAll()">
+      </lib-custom-paginator>
+    </div>
+  </div>
+</div>

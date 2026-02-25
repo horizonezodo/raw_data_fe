@@ -1,0 +1,334 @@
+@use "sass:color";
+@use "./variables.scss" as *;
+
+input {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: $color-text-primary;
+  background-color: $color-neutral-white;
+  border: 1px solid $color-border-default;
+  border-radius: 4px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  &::placeholder {
+    color: $color-gray-500;
+  }
+
+  &:focus {
+    outline: 0;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px #b3d3f51a;
+  }
+
+  &:disabled {
+    background-color: $color-bg-disabled;
+    color: #00000080;
+  }
+
+  &.error {
+    border-color: $color-sematic-error;
+
+    &:focus {
+      border-color: $color-sematic-error;
+      box-shadow: 0 0 0 3px #ffdce11a;
+    }
+  }
+
+  // 👉 Loại padding cho checkbox
+  &[type="checkbox"] {
+    width: 16px;
+    margin-right: 8px;
+  }
+}
+
+select {
+  width: 100%;
+  padding: 6px 16px 6px 10px; // thêm chút padding-right tránh che border
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: $color-text-primary;
+  background-color: $color-neutral-white;
+  border: 1px solid $color-border-default;
+  border-radius: 4px;
+  cursor: pointer;
+
+  // ẩn icon mặc định
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  // giữ icon nằm trong vùng padding (tránh ăn mất border)
+  background-clip: padding-box;
+
+  // icon tùy chỉnh
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23999' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 1rem;
+  background-position: right 6px center;
+
+  &:hover:not(:disabled) {
+    border-color: color.adjust($color-border-default, $lightness: -10%);
+    background-color: $color-bg-hover;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+  }
+
+  &:disabled {
+    background-color: $color-bg-disabled;
+    color: #00000080;
+    cursor: not-allowed;
+  }
+
+  option {
+    color: $color-text-primary;
+    background-color: $color-neutral-white;
+  }
+}
+
+textarea {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: $color-text-primary;
+  background-color: $color-neutral-white;
+  border: 1px solid $color-border-default;
+  border-radius: 4px;
+
+  &::placeholder {
+    color: $color-placeholder;
+  }
+
+  &:focus {
+    outline: 0;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px #0e4c911a;
+  }
+
+  &:disabled {
+    background-color: $color-bg-disabled;
+    color: #00000080;
+  }
+
+  &.error {
+    border-color: $color-error-red;
+
+    &:focus {
+      border-color: $color-error-red;
+      box-shadow: 0 0 0 3px #ef44441a;
+    }
+  }
+}
+
+// Global layout styles for remote modules (fe-common, etc.)
+.header-content {
+  flex-shrink: 0 !important;
+  z-index: 1000 !important;
+  background-color: $color-neutral-white !important;
+}
+
+.body-content {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.footer-content {
+  flex-shrink: 0 !important;
+  z-index: 1000 !important;
+  background-color: $color-neutral-white !important;
+}
+
+// Custom css
+.error-message {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: $color-error-red;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 600 !important;
+}
+
+.form-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: $color-neutral-white;
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 10px;
+}
+
+.modal-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%; // chiếm toàn bộ chiều cao modal
+
+  .modal-header {
+    position: sticky;
+    top: 0;
+    background: $color-neutral-white; // tránh bị nội dung tràn che
+    z-index: 10;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-bottom: 1px solid $color-border-divider;
+  }
+
+  .modal-body {
+    flex: 1 1 auto; // chiếm phần còn lại
+    overflow-y: auto; // cuộn được
+  }
+
+  .modal-footer {
+    position: sticky;
+    bottom: 0;
+    background: $color-neutral-white;
+    z-index: 10;
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    padding: 0 8px 8px 8px;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 9px;
+
+  .label {
+    margin-top: 7px;
+    width: 110px;
+    font-weight: 500;
+    flex-shrink: 0;
+    text-align: end;
+  }
+
+  .control-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .form-control,
+  .form-select {
+    width: 100%;
+    font-size: small;
+  }
+}
+
+@media (max-width: 1400px) {
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .label {
+      width: auto !important;
+      text-align: start !important;
+    }
+
+    .form-control,
+    .form-select {
+      width: 100%;
+      font-size: small;
+    }
+  }
+}
+
+.card {
+  --bs-card-title-spacer-y: 0;
+
+  .card-header {
+    height: 40px;
+    padding: 0 8px;
+    border-bottom: 1px solid $color-border-default;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .card-title {
+      margin-left: 4px;
+      font-weight: 600;
+      color: $primary;
+      font-size: 0.875rem;
+    }
+  }
+
+  .card-body {
+    padding: 8px;
+  }
+
+  .card-footer {
+    padding: 8px 12px;
+    border-top: 1px solid $color-border-default;
+  }
+}
+
+.search-action {
+  margin-right: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px !important;
+}
+
+
+.form-error {
+  border-color: $color-sematic-error !important;
+  &:focus {
+    box-shadow: 0 0 0 0.2rem #eb2d4b40 !important;
+  }
+  &-message {
+    color: $color-sematic-error !important;
+    font-size: 11px;
+  }
+  .ng-select-container {
+    border-color: $color-sematic-error !important;
+  }
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  height: calc(0.5rem + 0.5rem + 2px);
+  padding: 0.25rem 0.5rem;
+  font-size: 12px !important;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $color-text-tertiary !important;
+  background-color: $color-neutral-white;
+  background-clip: padding-box;
+  border: 1px solid $color-border-light;
+  border-radius: 0.25rem;
+  min-height: 28px;
+  min-width: 123px;
+   font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.spinning {
+  font-size: 24px !important;
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

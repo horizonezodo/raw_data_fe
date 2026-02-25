@@ -1,0 +1,728 @@
+<ng-container *ngIf="!isEdit">
+    <div mat-dialog-title class="dialog-title"><span class="text-tile">Đăng ký mẫu</span></div>
+</ng-container>
+<ng-container *ngIf="isEdit">
+    <div mat-dialog-title class="dialog-title"><span class="text-tile">Chỉnh sửa mẫu</span></div>
+</ng-container>
+
+
+<form [formGroup]="formGroup">
+    <div class="form-content">
+        <div class="tab-content">
+            <div class="mat-accordion-header">
+
+                <!--                // Thông tin chung  -->
+                <mat-accordion multi>
+                    <mat-expansion-panel>
+                        <mat-expansion-panel-header>
+                            <div class="search-title">
+                                <div class="card-header">Thông tin chung</div>
+                            </div>
+                        </mat-expansion-panel-header>
+                        <div class="row mb-3">
+                            <div class="col-md-6 ">
+                                <div class="row mb-3">
+                                    <label class="col-12 col-md-4 col-form-label-sm">Đơn vị:</label>
+                                    <div class="col-md-8">
+                                        <ng-select [items]="listTenDvi" bindLabel="name" bindValue="value"
+                                            [searchable]="true" [clearable]="false" formControlName="maDvi"
+                                            (change)="onMaDviChange($event)">
+                                        </ng-select>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-6 ">
+                                <div class="row mb-3">
+                                    <label class=" col-md-4 col-form-label-sm">ZOA ID:</label>
+                                    <div class="col-md-8">
+                                        <select class="form-select form-select-sm" formControlName="zoaId">
+                                            <option *ngFor="let zoa of listZoaID" [value]="zoa.value">
+                                                {{ zoa.name }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-12 ">
+                                <div class="row mb-3">
+                                    <label class="col-12 col-md-2 col-form-label-sm">Tên mẫu ZNS:</label>
+                                    <div class="col-md-10">
+                                        <input type="text" class="form-control form-control-sm"
+                                            formControlName="tenMau" />
+                                        <errors-flex [control]="getControl('tenMau')" [label]="'Tên mẫu ZNS'">
+                                        </errors-flex>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
+                <div class="space"></div>
+
+                <!--                // Khai báo nội dung  -->
+                <mat-accordion multi>
+                    <!-- Khai báo nội dung -->
+                    <mat-expansion-panel>
+                        <mat-expansion-panel-header>
+                            <div class="search-title">
+                                <div class="card-header">Khai báo nội dung</div>
+                            </div>
+                        </mat-expansion-panel-header>
+
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <btn class="w-160px" icon="" color="success" (onClick)="selectTemplateAvailable()">
+                                    Chọn từ mẫu có sẵn
+                                </btn>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <div class="row mb-3">
+                                    <label class="col-12 col-md-2 col-form-label-sm">Loại ZNS:</label>
+                                    <div class="col-md-10">
+                                        <select class="form-select form-select-sm" formControlName="loaiZns"
+                                            (ngModelChange)="loaiZnsChange($event)">
+                                            <option *ngFor="let zns of listLoaiZns" [value]="zns.value">
+                                                {{ zns.name }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div *ngIf="!isZns('2')" class="col-md-6">
+                                <div class="row mb-3">
+                                    <label class="col-md-4 col-form-label-sm">Mục đích gửi:</label>
+                                    <div class="col-md-8">
+                                        <select class="form-select form-select-sm" formControlName="maLoaiMau">
+                                            <option *ngFor="let md of listMucDichGui" [value]="md.value">
+                                                {{ md.name }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row mb-3">
+                                    <label class="col-12 col-md-4 col-form-label-sm">Đơn giá:</label>
+                                    <div class="col-md-8">
+                                        <input type="text" class="form-control form-control-sm"
+                                            formControlName="donGia" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub expansion-panel: Logo/hình ảnh -->
+                        <mat-accordion multi>
+                            <mat-expansion-panel>
+                                <mat-expansion-panel-header>
+                                    <div class="search-title">
+                                        <div class="card-header">Logo/Hình ảnh</div>
+                                    </div>
+                                </mat-expansion-panel-header>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-12">
+                                        <span *ngIf="isZns('1')" class="label-sm">
+                                            Chỉ được thêm tối đa 1 logo hoặc 3 hình ảnh
+                                        </span>
+                                        <span *ngIf="isZns('2')" class="label-sm">
+                                            ZNS xác thực bắt buộc sử dụng logo
+                                        </span>
+                                        <span *ngIf="isZns('3')" class="label-sm">
+                                            ZNS thanh toán bắt buộc sử dụng logo
+                                        </span>
+                                        <div class=" delete-img" (click)="onDeleteImage()">
+                                            <mat-icon color="primary">delete</mat-icon>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-3" *ngIf="!isZns('2') && !isZns('3')">
+                                    <div class="col-md-12 radio-flex">
+                                        <div class="form-check mb-2 input-radio">
+                                            <input class="form-check-input" type="radio" formControlName="loaiHanh"
+                                                value="logo" (change)="onTypeChange('logo')" />
+                                            <label class="form-check-label">Logo</label>
+                                        </div>
+                                        <div class="form-check mb-2 input-radio">
+                                            <input class="form-check-input" type="radio" formControlName="loaiHanh"
+                                                value="anh" (change)="onTypeChange('anh')" />
+                                            <label class="form-check-label">Hình ảnh</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hiển thị input Logo -->
+                                <div *ngIf="selectedType === 'logo'">
+                                    <div class="row mb-4">
+                                        <div class="col-md-12">
+                                            <span class="label-sm">Logo sau khi được duyệt sẽ được tự động cập nhật cho
+                                                các mẫu ZNS của OA</span>
+                                            <span class="help-flex" (mouseenter)="showTooltipLogo = true"
+                                                (mouseleave)="showTooltipLogo = false">
+                                                <mat-icon>help_outline</mat-icon>
+                                                <lib-help-design-logo-modal
+                                                    [showTooltipLogo]="showTooltipLogo"></lib-help-design-logo-modal>
+                                            </span>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row mb-3">
+                                        <label class="col-12 col-md-2 col-form-label-sm">Giao diện sáng(*):</label>
+                                        <div class="col-md-10 position-relative">
+                                            <label class="custom-file-upload w-100"
+                                                [ngClass]="{'disabled': isLogoToiSelected}">
+                                                <input #fileLogo type="file" class="d-none" formControlName="logoSang"
+                                                    (change)="fileChangeEvent($event, 'sang')" />
+                                                <div class="form-control form-control-sm d-flex align-items-center">
+                                                    <span class="flex-grow-1">{{ fileNameLogoSang || 'Chọn tệp'
+                                                        }}</span>
+                                                    <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                                                    <!-- Icon upload -->
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row mb-3">
+                                        <label class="col-12 col-md-2 col-form-label-sm">Giao diện tối(*):</label>
+                                        <div class="col-md-10 position-relative">
+                                            <label class="custom-file-upload w-100"
+                                                [ngClass]="{'disabled': isLogoSangSelected}">
+                                                <input type="file" class="d-none" formControlName="logoToi"
+                                                    (change)="fileChangeEvent($event, 'toi')" />
+                                                <div class="form-control form-control-sm d-flex align-items-center">
+                                                    <span class="flex-grow-1">{{ fileNameLogoToi || 'Chọn tệp' }}</span>
+                                                    <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                                                    <!-- Icon upload -->
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hiển thị input Hình ảnh -->
+                                <div *ngIf="selectedType === 'anh'">
+                                    <div class="row mb-4">
+                                        <div class="col-md-12">
+                                            <span class="label-sm">Định dạng JOG, PNG. Tỉ lệ 16:9 – Dung lượng dưới
+                                                500KB</span>
+                                            <span class="help-flex">
+                                                <mat-icon>help_outline</mat-icon>
+                                            </span>
+                                        </div>
+
+                                    </div>
+                                    <div class="row mb-3" *ngFor="let img of imageControls; let i = index">
+                                        <label class="col-12 col-md-2 col-form-label-sm">Chọn hình ảnh:</label>
+                                        <div class="col-md-10 position-relative">
+                                            <label class="custom-file-upload w-100">
+                                                <input type="file" class="d-none" [formControlName]="'anh' + (i + 1)"
+                                                    (change)="fileChangeEvent($event, 'anh', i)" accept="image/*" />
+                                                <div class="form-control form-control-sm d-flex align-items-center">
+                                                    <span class="flex-grow-1">{{ fileNameAnh[i] || 'Chọn tệp' }}</span>
+                                                    <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                                                    <!-- Icon upload -->
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                        <div class="space"></div>
+
+                        <!--                //Nội dung ZNS-->
+
+                        <mat-accordion multi *ngIf="isZns('2')">
+                            <mat-expansion-panel>
+                                <mat-expansion-panel-header>
+                                    <div class="search-title">
+                                        <div class="card-header">Nội dung ZNS</div>
+                                    </div>
+                                </mat-expansion-panel-header>
+                                <div class="row mb-3">
+                                    <label class="col-12 col-md-2 col-form-label-sm">Nội dung gửi kèm OTP:</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control form-control-sm" formControlName="ndungTde"
+                                            rows="3" maxlength="400"></textarea>
+                                        <errors-flex [control]="getControl('ndungTde')" [label]="'Văn bản'">
+                                        </errors-flex>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+
+                        <!--                //Thông tin tiêu đề-->
+
+                        <mat-accordion multi *ngIf="!isZns('2')">
+                            <mat-expansion-panel>
+                                <mat-expansion-panel-header>
+                                    <div class="search-title">
+                                        <div class="card-header">Thông tin tiêu đề</div>
+                                    </div>
+                                </mat-expansion-panel-header>
+                                <div class="row mb-3">
+                                    <label class="col-12 col-md-2 col-form-label-sm">Tiêu đề:</label>
+                                    <div class="col-md-10">
+                                        <input type="text" class="form-control form-control-sm"
+                                            formControlName="tdeMau" />
+                                        <errors-flex [control]="getControl('tdeMau')" [label]="'Tiêu đề'">
+                                        </errors-flex>
+                                    </div>
+
+                                </div>
+                                <div class="row mb-3">
+                                    <label class="col-12 col-md-2 col-form-label-sm">Văn bản:</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control form-control-sm" formControlName="ndungTde"
+                                            rows="3"></textarea>
+                                        <errors-flex [control]="getControl('ndungTde')" [label]="'Văn bản'">
+                                        </errors-flex>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                        <div class="space"></div>
+
+                        <!--                //Bảng-->
+
+                        <mat-accordion multi *ngIf="!isZns('2')">
+                            <mat-expansion-panel>
+                                <mat-expansion-panel-header>
+                                    <div class="search-title">
+                                        <div class="card-header">Bảng</div>
+                                    </div>
+                                </mat-expansion-panel-header>
+                                <div class="row mb-3" formArrayName="mauBangs">
+                                    <div class="col-md-12" *ngFor="let row of rowsBang.controls; let i = index"
+                                        [formGroupName]="i">
+                                        <div class="row mb-3 align-items-center">
+                                            <!-- Tiêu đề -->
+                                            <label class="col-md-2 col-form-label-sm">Tiêu đề:</label>
+                                            <div class="col-md-3">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    formControlName="tdeBang" />
+                                                <errors-flex [control]="getControl('tdeBang')" [label]="'Tiêu đề bảng'">
+                                                </errors-flex>
+                                            </div>
+
+
+                                            <!-- Nội dung -->
+                                            <label class="col-md-2 col-form-label-sm">Nội dung:</label>
+                                            <div class="col-md-3">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    formControlName="ndungBang" />
+                                                <errors-flex [control]="getControl('ndungBang')"
+                                                    [label]="'Nội dung bảng'">
+                                                </errors-flex>
+                                                <div class="text-danger mt-1"
+                                                    *ngIf="row.get('ndungBang')?.invalid && row.get('ndungBang')?.touched">
+                                                    <small *ngIf="row.get('ndungBang')?.errors?.['pattern']">
+                                                        <span class="text-danger">Nội dung phải có dạng
+                                                            &lt;...&gt;</span>
+                                                    </small>
+                                                </div>
+                                            </div>
+
+
+
+                                            <!-- Nút Xóa -->
+
+                                            <div class="col-md-2 text-center">
+                                                <div class="col-md-2 d-flex justify-content-center align-items-center">
+                                                    <btn class="w-50px" color="warning" (click)="removeRowBang(i)"
+                                                        *ngIf="rowsBang.length > 1">
+                                                        <i class="fas fa-minus"></i>
+                                                    </btn>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="add-row">
+                                        <btn class="w-120px" icon="add" (click)="addRowBang()"
+                                            [disabled]="rowsBang.length >= maxRowsBang">
+                                            Thêm hàng
+                                        </btn>
+                                        <span class="label-sm-1">Mỗi mẫu chỉ được thêm tối đa {{ maxRowsBang }}
+                                            hàng</span>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                        <div class="space"></div>
+
+                        <!--                //Văn bản-->
+
+                        <mat-accordion multi *ngIf="!isZns('2')">
+                            <mat-expansion-panel>
+                                <mat-expansion-panel-header>
+                                    <div class="search-title">
+                                        <div class="card-header">Văn bản</div>
+                                    </div>
+                                </mat-expansion-panel-header>
+                                <div class="row mb-3" formArrayName="vanBans">
+                                    <div class="col-md-12" *ngFor="let row of rowsVanBan.controls; let i = index"
+                                        [formGroupName]="i">
+                                        <div class="row mb-3">
+                                            <label class="col-12 col-md-2 col-form-label-sm">Văn bản:</label>
+                                            <div class="col-md-8">
+                                                <textarea class="form-control form-control-sm" formControlName="vanBan"
+                                                    rows="3"></textarea>
+                                            </div>
+                                            <!-- Nút Xóa -->
+                                            <div class="col-md-2 text-center">
+                                                <div class="col-md-2 d-flex justify-content-center align-items-center">
+                                                    <btn class="w-50px" color="warning" (click)="removeRowVanBan(i)"
+                                                        *ngIf="rowsVanBan.length > 1">
+                                                        <i class="fas fa-minus"></i>
+                                                    </btn>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="add-row">
+                                        <btn class="w-120px" icon="add" color="success" (click)="addRowVanBan()"
+                                            [disabled]="rowsVanBan.length >= maxRowsVanBan">
+                                            Thêm văn bản
+                                        </btn>
+                                        <span class="label-sm-1">Mỗi mẫu chỉ được thêm tối đa {{ maxRowsVanBan }} văn
+                                            bản</span>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                        <div class="space"></div>
+
+                        <!--                //Thông tin thanh toán (loại mẫu thanh toán)-->
+                        <mat-accordion multi *ngIf="isZns('3')">
+                            <mat-expansion-panel>
+                                <mat-expansion-panel-header>
+                                    <div class="search-title">
+                                        <div class="card-header">Thông tin thanh toán</div>
+                                    </div>
+                                </mat-expansion-panel-header>
+                                <div class="row mb-5">
+                                    <div class="col-md-12">
+                                        <span class="label-sm">
+                                            Tài khoản thụ hưởng cần là tài khoản của doanh nghiệp sở hữu OA.
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-12">
+                                        <div class="row mb-3">
+                                            <label class="col-12 col-md-2 col-form-label-sm">Chọn ngân hàng(*):</label>
+                                            <div class="col-md-10">
+                                                <select class="form-select form-select-sm" formControlName="maNganHang">
+                                                    <option *ngFor="let nh of listNganHang" [value]="nh.value">
+                                                        {{ nh.name }}
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-12">
+                                        <div class="row mb-3">
+                                            <label class="col-12 col-md-2 col-form-label-sm">Tên tài khoản(*):</label>
+                                            <div class="col-md-10">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    formControlName="tenTKhoan" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <div class="row mb-3">
+                                            <label class="col-md-4 col-form-label-sm">Số tài khoản(*):</label>
+                                            <div class="col-md-8">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    formControlName="stk" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <div class="row mb-3">
+                                            <label class="col-md-4 col-form-label-sm">Số tiền(*):</label>
+                                            <div class="col-md-8">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    formControlName="soTien" />
+                                                <div *ngIf="formGroup.get('soTien')?.touched && formGroup.get('soTien')?.invalid"
+                                                    class="text-danger">
+                                                    <div *ngIf="formGroup.get('soTien')?.hasError('invalidFormat')">
+                                                        Vui lòng nhập số hoặc tham số với định dạng &lt;...&gt;
+                                                    </div>
+                                                    <div *ngIf="formGroup.get('soTien')?.hasError('min')">
+                                                        Giá trị tối thiểu là 2.000!
+                                                    </div>
+                                                    <div *ngIf="formGroup.get('soTien')?.hasError('max')">
+                                                        Giá trị tối đa là 500.000.000!
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <div class="row mb-3">
+                                            <label class="col-md-4 col-form-label-sm">Nội dung chuyển khoản(*):</label>
+                                            <div class="col-md-8">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    formControlName="noiDungCKhoan" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                        <div class="space"></div>
+
+                        <!--                //Thao tác (Button)-->
+
+                        <mat-accordion multi *ngIf="!isZns('2')">
+                            <mat-expansion-panel>
+                                <mat-expansion-panel-header>
+                                    <div class="search-title">
+                                        <div class="card-header">Thao tác (Button)</div>
+                                    </div>
+                                </mat-expansion-panel-header>
+                                <div class="row mb-3" formArrayName="mauButtons">
+                                    <div class="col-md-12" *ngFor="let row of rowsButton.controls; let i = index"
+                                        [formGroupName]="i">
+                                        <div class="row mb-3 align-items-center">
+                                            <label class="col-md-2 col-form-label-sm">Loại nút:</label>
+                                            <div class="col-md-8">
+                                                <select class="form-select form-select-sm" formControlName="loaiButton">
+                                                    <option *ngFor="let btn of listLoaiButton" [value]="btn.value">
+                                                        {{ btn.name }}
+                                                    </option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-2 text-center">
+                                                <div class="col-md-2 d-flex justify-content-center align-items-center">
+                                                    <btn class="w-50px" color="warning" (click)="removeRowButton(i)"
+                                                        *ngIf="rowsButton.length > 1">
+                                                        <i class="fas fa-minus"></i>
+                                                    </btn>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3 align-items-center">
+                                            <label class="col-md-2 col-form-label-sm">Nội dung nút:</label>
+                                            <div class="col-md-8">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    formControlName="ndung" />
+                                                <errors-flex [control]="getControl('ndung')" [label]="'Nội dung nút:'">
+                                                </errors-flex>
+                                            </div>
+                                        </div>
+                                        <!-- Input thay đổi theo giá trị loaiButton -->
+                                        <div class="row mb-3 align-items-center"
+                                            *ngIf="row.get('loaiButton')?.value === '1'">
+
+                                            <label class="col-md-2 col-form-label-sm">Liên kết:</label>
+                                            <div class="col-md-8">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    formControlName="lket" />
+                                            </div>
+                                        </div>
+
+                                        <div class="row mb-3 align-items-center"
+                                            *ngIf="row.get('loaiButton')?.value === '2'">
+                                            <label class="col-md-2 col-form-label-sm">Số điện thoại:</label>
+                                            <div class="col-md-8">
+                                                <input type="text" class="form-control form-control-sm"
+                                                    formControlName="lket" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="add-row">
+                                        <btn class="w-120px" icon="add" color="success" (click)="addRowButton()"
+                                            [disabled]="rowsButton.length >= maxRowsButton">
+                                            Thêm nút
+                                        </btn>
+                                        <span class="label-sm-1">Mỗi mẫu chỉ được thêm tối đa {{ maxRowsButton }}
+                                            nút</span>
+                                    </div>
+                                </div>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+
+                    </mat-expansion-panel>
+                </mat-accordion>
+
+                <div class="space"></div>
+
+                <!--                //Gửi duyệt-->
+
+                <mat-accordion multi>
+                    <mat-expansion-panel>
+                        <mat-expansion-panel-header>
+                            <div class="search-title">
+                                <div class="card-header">Gửi duyệt</div>
+                            </div>
+                        </mat-expansion-panel-header>
+                        <div class="row mb-4">
+                            <div class="col-md-12">
+                                <span class="label-sm setting-tso">Cài đặt tham số</span>
+                                <span class="help-flex-note" (mouseenter)="showTooltipTso = true"
+                                    (mouseleave)="showTooltipTso = false">
+                                    <mat-icon>help_outline</mat-icon>
+                                    <lib-help-setting-parameter-modal
+                                        [showTooltipTso]="showTooltipTso"></lib-help-setting-parameter-modal>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3" formArrayName="caiDatTSo">
+                            <!-- Dòng tiêu đề duy nhất -->
+                            <div class="col-md-12">
+                                <div class="row mb-4">
+                                    <div class="col-12 col-md-3 col-form-label-sm send">Tên tham số:</div>
+                                    <div class="col-12 col-md-3 col-form-label-sm send"> Gán các giá trị tham số:</div>
+                                    <div class="col-12 col-md-3 col-form-label-sm send">
+                                        <span class="text-note">Cài đặt kỹ thuật</span>
+
+                                        <span class="help-flex ms-2" (mouseenter)="showTooltipTech = true"
+                                            (mouseleave)="showTooltipTech = false">
+                                            <mat-icon>help_outline</mat-icon>
+                                            <lib-help-setting-technical-modal
+                                                [showTooltipTech]="showTooltipTech"></lib-help-setting-technical-modal>
+                                        </span>
+                                    </div>
+                                    <div class="col-12 col-md-3 col-form-label-sm send">
+                                        <span class="text-note">Nội dung tham số</span>
+                                        <span class="help-flex ms-2" (mouseenter)="showTooltipTsoContent = true"
+                                            (mouseleave)="showTooltipTsoContent = false">
+                                            <mat-icon>help_outline</mat-icon>
+                                            <lib-help-content-parameter-modal
+                                                [showTooltipTsoContent]="showTooltipTsoContent"></lib-help-content-parameter-modal>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dòng dữ liệu -->
+                            <div class="col-md-12" *ngFor="let row of rowsTso.controls; let i = index"
+                                [formGroupName]="i">
+                                <div class="row mb-4">
+                                    <div class="col-md-3 mb-3">
+                                        <input type="text" class="form-control form-control-sm"
+                                            formControlName="tenTso" />
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <select class="form-select form-select-sm" formControlName="maCtaoGtriTso">
+                                            <option *ngFor="let tso of listCtaoTso" [value]="tso.value">{{ tso.name }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <select class="form-select form-select-sm" formControlName="paramType">
+                                            <option *ngFor="let kt of listCdatKthuat" [value]="kt.value">{{ kt.name }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <input type="text" class="form-control form-control-sm"
+                                            formControlName="ndungTso" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row mb-3">
+                            <label class="col-12 col-md-2 col-form-label-sm send">Ghi chú cho kiểm duyệt:</label>
+                            <div class="col-md-10">
+                                <textarea class="form-control form-control-sm" formControlName="ghiChu" rows="3"
+                                    maxlength="400"></textarea>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
+
+                <div class="space"></div>
+
+                <!--                //Bản xem trước-->
+                <div class="">
+                    <div class="card-header title-header">Bản xem trước</div>
+                </div>
+
+                <div class="preview">
+                    <div class="preview__content">
+                        <!-- Hình ảnh -->
+                        <img *ngIf="previewImage" [src]="'data:image/*;base64,' + previewImage" class="img-fluid" />
+                        <!-- Tiêu đề -->
+                        <p class="title">{{ formGroup.get('tdeMau')?.value || '' }}</p>
+                        <!-- Văn bản -->
+                        <p *ngIf="!isZns('2')">{{ formGroup.get('ndungTde')?.value || '' }}</p>
+                        <!-- Bảng -->
+                        <div class="preview__content__table">
+                            <div *ngFor="let row of rowsBang.controls" class="preview__content__table__row">
+                                <div *ngIf="!isZns('2')">
+                                    <p>{{ row.get('tdeBang')?.value || '' }}</p>
+                                </div>
+                                <div>
+                                    <p>{{ row.get('ndungBang')?.value || '' }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p *ngIf="isZns('2')">{{ formGroup.get('ndungTde')?.value || '' }}</p>
+                    </div>
+                </div>
+
+                <!--                    </mat-expansion-panel>-->
+
+
+                <!--                </mat-accordion>-->
+
+            </div>
+
+        </div>
+
+
+    </div>
+    <div class="form-footer">
+        <btn class="w-80px" icon="save" color="primary" (onClick)="saveData()">
+            Lưu
+        </btn>
+        <btn class="w-80px" icon="cancel" color="secondary" (onClick)="closeModal()">
+            Đóng
+        </btn>
+    </div>
+</form>

@@ -1,0 +1,78 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": ".",
+    "outDir": "./dist/out-tsc",
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "noImplicitReturns": false,
+    "noFallthroughCasesInSwitch": true,
+    "sourceMap": true,
+    "declaration": false,
+    "downlevelIteration": true,
+    "experimentalDecorators": true,
+    "moduleResolution": "node",
+    "importHelpers": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "es2022",
+    "module": "es2022",
+    "lib": ["es2018", "dom"],
+    "paths": {
+      "@dash-board": [
+        "apps/dashboard/src/app/pages/dashboard/dashboard.module"
+      ],
+      "@env/*": ["apps/dashboard/src/environments/*"],
+      "@menu-management": [
+        "apps/dashboard/src/app/modules/management-menu/management-menu.module"
+      ],
+      "@mf-app/shared/assets": ["libs/shared/assets/src/index.ts"],
+      "@mfe/service-common": ["libs/shared/data-access/src/index.ts"],
+      "admin/data-access": ["libs/dashboard/data-access/src/index.ts"],
+      "auth": ["libs/dashboard/feature/auth/src/index.ts"],
+      "bpmn-modeler": ["libs/shared/ui/bpmn-modeler/src/index.ts"],
+      "btn": ["libs/shared/ui/btn/src/index.ts"],
+      "button-flex": ["libs/shared/ui/button-flex/src/index.ts"],
+      "card-flex": ["libs/shared/ui/card-flex/src/index.ts"],
+      "confirm-dialog": ["libs/shared/ui/confirm-dialog/src/index.ts"],
+      "core": ["libs/shared/core/src/index.ts"],
+      "dashboard-constants": ["libs/dashboard/constants/src/index.ts"],
+      "dashboard/environments": ["libs/dashboard/environments/src/index.ts"],
+      "date-flex": ["libs/shared/ui/date-flex/src/index.ts"],
+      "environemt": ["libs/mfe-zalo/environemt/src/index.ts"],
+      "errors-dialog": ["libs/shared/ui/errors-dialog/src/index.ts"],
+      "errors-flex": ["libs/shared/ui/errors-flex/src/index.ts"],
+      "input-time": ["libs/shared/ui/input-time/src/index.ts"],
+      "mfe-zalo/Module": ["apps/mfe-zalo/src/app/remote-entry/entry.module.ts"],
+      "mfe-zalo/constant": ["libs/mfe-zalo/common/constants/src/index.ts"],
+      "mfe-zalo/data-access": ["libs/mfe-zalo/data-access/src/index.ts"],
+      "mfe-zalo/message": ["libs/mfe-zalo/feature/message/src/index.ts"],
+      "mfe-zalo/service-management": [
+        "libs/mfe-zalo/feature/service-management/src/index.ts"
+      ],
+      "mfe-zalo/subscriber-management": [
+        "libs/mfe-zalo/feature/subscriber-management/src/index.ts"
+      ],
+      "mfe-zalo/zns-template": [
+        "libs/mfe-zalo/feature/zns-template/src/index.ts"
+      ],
+      "regex": ["libs/shared/common/src/index.ts"],
+      "table-be-flex": ["libs/shared/ui/table-be-flex/src/index.ts"],
+      "table-flex": ["libs/shared/ui/table-flex/src/index.ts"],
+      "table-select": ["libs/shared/ui/table-select/src/index.ts"],
+      "title-flex": ["libs/shared/ui/title-flex/src/index.ts"],
+      "table-be": ["libs/shared/ui/table-be/src/index.ts"],
+      "tree-dynamic": ["libs/shared/ui/tree-dynamic/src/index.ts"],
+      "tb-be": ["libs/shared/ui/tb-be/src/index.ts"]
+    },
+    "rootDir": "."
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "exclude": ["node_modules", "tmp"]
+}

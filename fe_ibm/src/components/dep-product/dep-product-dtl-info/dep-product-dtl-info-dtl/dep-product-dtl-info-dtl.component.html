@@ -1,0 +1,95 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+    <div class="card p-2 m-2">
+      <form [formGroup]="formDepProductDtl" [ngClass]="{disabled: isView}" class="p-2">
+        <div class="row mb-2">
+          <div class="col-md-6">
+            <lib-form-field label="Ngày hiệu lực " for="effectiveDate" [control]="getControl('effectiveDate')" [labelWidth]="'200px'" required>
+              <input type="date" id="effectiveDate" formControlName="effectiveDate" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6">
+            <lib-form-field label="Chỉ thị ngày đến hạn " for="maturityDateRule" [control]="getControl('maturityDateRule')" [labelWidth]="'200px'" >
+              <select  id="maturityDateRule" formControlName="maturityDateRule">
+                @for (x of maturityDateRuleList; track x.commonCode) {
+                  <option [value]="x.commonCode">
+                    {{ x.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-6">
+            <lib-form-field label="PP tính lãi " for="interestCalcMethod" [control]="getControl('interestCalcMethod')" [labelWidth]="'200px'" >
+              <select  id="interestCalcMethod" formControlName="interestCalcMethod">
+                @for (x of interestCalcMethodList; track x.commonCode) {
+                  <option [value]="x.commonCode">
+                    {{ x.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-6">
+            <lib-form-field label="PP xác định ngày tính lãi " for="interestDateMethod" [control]="getControl('interestDateMethod')" [labelWidth]="'200px'" >
+              <select  id="interestDateMethod" formControlName="interestDateMethod">
+                @for (x of interestDateMethodList; track x.commonCode) {
+                  <option [value]="x.commonCode">
+                    {{ x.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-6">
+            <lib-form-field label="Cơ sở tính lãi " for="interestBaseCode" [control]="getControl('interestBaseCode')" [labelWidth]="'200px'" >
+              <select  id="interestBaseCode" formControlName="interestBaseCode">
+                @for (x of baseIntCodeList; track x.baseIntCode) {
+                  <option [value]="x.baseIntCode">
+                    {{ x.intNumr }} / {{ x.intDnmr}}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-6">
+            <lib-form-field label="Cách thức tính lãi " for="interestStartMethod" [control]="getControl('interestStartMethod')" [labelWidth]="'200px'" >
+              <select  id="interestStartMethod" formControlName="interestStartMethod">
+                @for (x of interestStartMethodList; track x.commonCode) {
+                  <option [value]="x.commonCode">
+                    {{ x.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <mat-checkbox formControlName="isEarlySettlement">
+              Cho phép tất toán trước hạn
+            </mat-checkbox>
+          </div>
+          <div class="col-md-4">
+            <mat-checkbox formControlName="isPartialWithdraw">
+              Cho phép rút gốc 1 phần
+            </mat-checkbox>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (click)="onSubmit()" (keydown.enter)="$event.preventDefault(); onSubmit()"> Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (click)="closeModal(false)" (keydown.enter)="$event.preventDefault(); onSubmit()"> Quay lại</lib-btn>
+  </div>
+</div>

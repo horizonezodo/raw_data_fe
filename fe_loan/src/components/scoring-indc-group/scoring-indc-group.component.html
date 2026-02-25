@@ -1,0 +1,21 @@
+<lib-title-flex [title]="title" [subtitle]="subTitle">
+  <div title-button>
+    <lib-btn customType="add" (clicked)="openModal(undefined, 'add')"> Thêm mới </lib-btn>
+  </div>
+</lib-title-flex>
+<div class="p-2 body-content card-table">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="ctgCfgScoringIndcGroup"
+    [columns]="columns"
+    [actions]="actions"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [customHeightTable]="'table-not-search'"
+    (downloadExcel)="downloadExcel($event)"
+    (searchChanged)="onSearchChanged($event)"
+    (rowDoubleClick)="openModal($event, 'view')"
+  />
+</div>

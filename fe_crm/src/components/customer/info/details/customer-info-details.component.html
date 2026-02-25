@@ -1,0 +1,37 @@
+@if (customerData) {
+  <lib-bpm-tabs
+    title="Thông tin chi tiết khách hàng"
+    [bpmData]="bpmData"
+    [processFilesTemplate]="processFilesTemplate"
+    [businessTabs]="visibleBusinessTabs"
+    [mode]="'view'"
+    [showAudit]="false"
+    [showActivityLog]="false"
+  >
+    <ng-template #businessTab0>
+      <app-general-info
+        [formGroup]="mainFormGroup"
+        [customerType]="customerType"
+        [action]="'approve'"
+        [type]="'register'"
+        [commonData]="commonData"
+        [taskProcessFiles]="customerData.files || []"
+      />
+    </ng-template>
+
+    <ng-template #businessTab1>
+      <app-cust-reln
+        [customerRelations]="customerData.profile?.relations || []"
+        [action]="'approve'"
+      />
+    </ng-template>
+
+    <ng-template #businessTab2>
+      <app-service-usage [serviceUsages]="serviceUsages" />
+    </ng-template>
+
+    <ng-template #businessTab3>
+      <app-transaction-history [histories]="transactionHistory" />
+    </ng-template>
+  </lib-bpm-tabs>
+}

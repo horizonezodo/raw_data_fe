@@ -1,0 +1,249 @@
+<div class="card-body py-3">
+  <div class="table-responsive">
+    <div class="grid wide">
+      <div class="grid-row">
+        <ng-container *ngIf="options.search">
+          <mat-form-field class="grid-col g-l-6 g-md-12 g-sm-12">
+            <input
+              matInput
+              type="text"
+              [(ngModel)]="value"
+              placeholder="Tìm kiếm..."
+              (keyup)="search($event)"
+            />
+            <button
+              matSuffix
+              mat-icon-button
+              color="primary"
+              (click)="clearInput()"
+            >
+              <mat-icon class="search-icon" *ngIf="value != ''; else elseBlock"
+                >close</mat-icon
+              >
+              <ng-template #elseBlock>
+                <mat-icon class="search-icon">search</mat-icon>
+              </ng-template>
+            </button>
+          </mat-form-field>
+        </ng-container>
+        <div class="grid-col g-l-6 g-md-12 g-sm-12">
+          <div class="button-group">
+            <ng-container *ngIf="options.download">
+              <button-flex
+                [type]="'mat-raised'"
+                [size]="'medium'"
+                [disabled]="false"
+                [color]="'accent'"
+                [icon]="'cloud_download'"
+                [text]="'Download Excel'"
+                [tooltip]="'Download Excel'"
+                (onClick)="exportExcel()"
+              >
+              </button-flex>
+            </ng-container>
+            <ng-container *ngIf="options.add">
+              <button-flex
+                [type]="'mat-raised'"
+                [size]="'medium'"
+                [disabled]="false"
+                [color]="'primary'"
+                [icon]="'add'"
+                [text]="addText"
+                [tooltip]="'Thêm mới'"
+                (onClick)="ngAdd()"
+              >
+              </button-flex>
+            </ng-container>
+
+            <ng-container *ngIf="options.deleteAll">
+              <button-flex
+                [type]="'mat-raised'"
+                [size]="'medium'"
+                [disabled]="false"
+                [color]="'warn'"
+                [icon]="'delete'"
+                [text]="deleteAllText"
+                [tooltip]="'Xóa'"
+                (onClick)="
+                  ngDeleteAll(selection.selected, selection.selected.length)
+                "
+              >
+              </button-flex>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-container">
+      <table mat-table [dataSource]="dataSource" matSort class="mat-table1">
+        <!-- Select -->
+        <ng-container matColumnDef="select">
+          <th mat-header-cell *matHeaderCellDef>
+            <mat-checkbox
+              *ngIf="options.selectAll && !options.selectOne"
+              (change)="$event ? masterToggle() : null"
+              [checked]="selection.hasValue() && isAllSelected()"
+              [indeterminate]="selection.hasValue() && !isAllSelected()"
+            >
+            </mat-checkbox>
+          </th>
+          <td mat-cell *matCellDef="let row">
+            <ng-container *ngIf="options.selectOne">
+              <mat-checkbox
+                (click)="$event.stopPropagation()"
+                (change)="selectOne(row)"
+                [checked]="selection.isSelected(row)"
+              >
+              </mat-checkbox>
+            </ng-container>
+
+            <ng-container *ngIf="!options.selectOne">
+              <mat-checkbox
+                (click)="$event.stopPropagation()"
+                (change)="$event ? selection.toggle(row) : null"
+                [checked]="selection.isSelected(row)"
+              >
+              </mat-checkbox>
+            </ng-container>
+          </td>
+        </ng-container>
+
+        <!-- STT -->
+        <ng-container matColumnDef="stt">
+          <th mat-header-cell *matHeaderCellDef>TT</th>
+          <td mat-cell *matCellDef="let row; let i = index">{{ i + 1 }}</td>
+        </ng-container>
+
+        <ng-container
+          *ngFor="let column of columns"
+          [matColumnDef]="column.name"
+        >
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            <div
+              class="custom-header"
+              [ngStyle]="{
+                width: column.weight ? column.weight + 'px' : 'auto'
+              }"
+            >
+              {{ column.label }}
+            </div>
+          </th>
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            {{ column.label }}
+          </th>
+          <td
+            mat-cell
+            *matCellDef="let row"
+            [attr.data-header]="column.label"
+            [ngClass]="{ 'dynamic-width': column.weight }"
+            [ngStyle]="{
+              'max-width': column.weight ? column.weight + 'px' : 'auto'
+            }"
+          >
+            <ng-container [ngSwitch]="column.type">
+              <span *ngSwitchCase="'text'">{{ row[column.name] }}</span>
+              <span *ngSwitchCase="'number'">{{
+                row[column.name] | number
+              }}</span>
+              <span *ngSwitchCase="'date'">{{
+                row[column.name]
+                  | date : (column?.format ? column.format : 'dd-MM-yyyy')
+              }}</span>
+              <span *ngSwitchCase="'text-date-time'">{{
+                formatDateTimeString(row[column.name])
+              }}</span>
+              <a *ngSwitchCase="'link'" (click)="column.onClick?.(row)">{{
+                row[column.name]
+              }}</a>
+              <mat-checkbox
+                *ngSwitchCase="'checkbox'"
+                [checked]="row[column.name]"
+                [disabled]="true"
+              ></mat-checkbox>
+              <span *ngSwitchDefault>{{ row[column.name] }}</span>
+            </ng-container>
+          </td>
+        </ng-container>
+
+        <!-- Action TableConfig -->
+        <ng-container *ngIf="options.action" matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Hành động</th>
+          <td mat-cell *matCellDef="let row">
+            <button
+              *ngFor="let action of options.action"
+              mat-icon-button
+              [color]="action.color"
+              (click)="action.onClick(row)"
+            >
+              <mat-icon>{{ action.icon }}</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Cột hành động dropdown-->
+        <ng-container
+          *ngIf="options.actionDropdown"
+          matColumnDef="actionDropdown"
+        >
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            <div class="custom-header action-header">Hành động</div>
+          </th>
+          <td
+            mat-cell
+            *matCellDef="let row"
+            data-header="Hành động"
+            class="mat-action-dropdown"
+          >
+            <button mat-button [matMenuTriggerFor]="menu">Hành động</button>
+            <mat-menu #menu="matMenu">
+              <button
+                *ngFor="let action of options.actionDropdown"
+                mat-menu-item
+                (click)="action.onClick(row)"
+                [ngClass]="{
+                  primary: action.color === 'primary',
+                  warn: action.color === 'warn',
+                  accent: action.color === 'accent'
+                }"
+              >
+                <mat-icon>{{ action.icon }}</mat-icon>
+                {{ action.label }}
+              </button>
+            </mat-menu>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="getColumnNames()"></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: getColumnNames()"
+          (click)="onRowClick(row)"
+          [class.highlighted]="row.isHighlighted"
+        ></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="getColumnNames().length">
+            Không có dữ liệu {{ value }}
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
+  </div>
+
+  <div class="table-footer" *ngIf="options.paginator">
+    <div *ngIf="subPaginatorTexts.length > 0" class="sub-paginator">
+      <span *ngFor="let text of subPaginatorTexts" class="sub-paginator-text">{{
+        text
+      }}</span>
+    </div>
+    <mat-paginator
+      class="footer-paginator"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+    >
+    </mat-paginator>
+  </div>
+</div>

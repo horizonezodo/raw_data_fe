@@ -1,0 +1,31 @@
+<div class="node-container d-flex justify-content-between align-items-center">
+  <mat-checkbox
+    class="node-checkbox"
+    [checked]="isChecked(node)"
+    [indeterminate]="isIndeterminate(node)"
+    (change)="onNodeCheck($event.checked)"
+  >
+    <span class="node-name" [class.bold]="isRoot">{{ node.name }}</span>
+  </mat-checkbox>
+
+  <button
+    *ngIf="node.children?.length"
+    mat-icon-button
+    aria-label="Toggle Expand/Collapse"
+    (click)="toggleExpand()"
+    type="button"
+  >
+    <mat-icon>{{ node.expanded ? 'expand_more' : 'chevron_right' }}</mat-icon>
+  </button>
+</div>
+
+<ul *ngIf="node.expanded && node.children?.length" class="ul-tree-children">
+  <li *ngFor="let child of node.children" class="li-tree-children">
+    <lib-menu-tree-node
+      [node]="child"
+      [parentKey]="node.uniqueKey || ''"
+      [checkedMap]="checkedMap"
+      (checkChange)="checkChange.emit()"
+    ></lib-menu-tree-node>
+  </li>
+</ul>

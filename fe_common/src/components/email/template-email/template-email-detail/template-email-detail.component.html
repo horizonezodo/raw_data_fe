@@ -1,0 +1,41 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <lib-tab-flex
+      [tabs]="tabs"
+      [selectedTabId]="selectedTab"
+      (tabChange)="handleTabChange($event)"
+    >
+      <div class="p-2">
+        @if (selectedTab === 0) {
+        <app-config-mail
+          [formGroup]="formGroup"
+          [isView]="isView"
+          [isAdd]="isAdd"
+          [isEdit]="isEdit"
+        >
+        </app-config-mail>
+
+        } @if (selectedTab === 1) {
+        <app-address-mail
+          [formGroup]="formGroup"
+          [isView]="isView"
+          [isAdd]="isAdd"
+          [isEdit]="isEdit"
+        >
+        </app-address-mail>
+        }
+      </div>
+    </lib-tab-flex>
+  </div>
+  <div class="modal-footer">
+    @if (isAdd || isEdit) {
+    <lib-btn customType="save" (clicked)="onSubmit()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal(false)">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

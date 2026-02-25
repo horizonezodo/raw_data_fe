@@ -1,0 +1,45 @@
+<div class="report-form-container">
+  <div class="report-form-title">
+    {{ title }}
+  </div>
+
+  <div class="form-content">
+    <div *ngIf="isEdit || isView">
+      <lib-tab-flex
+        [tabs]="tabs"
+        [selectedTabId]="selectedTab"
+        [config]="tabConfig"
+        (tabChange)="handleTabChange($event)"
+      >
+        <div class="tab-content">
+          <lib-report-info
+            *ngIf="selectedTab === 0"
+            [isView]="isView"
+            [isEdit]="isEdit"
+            [reportCode]="reportCode"
+            (event)="handleReportTypeChange($event)"
+          />
+          <lib-input-parameters
+            *ngIf="selectedTab === 1"
+            [isView]="isView"
+            [isEdit]="isEdit"
+            [reportCode]="reportCode"
+            [triggerSubmit]="triggerSubmit"
+          />
+          <lib-parameter-constraints
+            *ngIf="selectedTab === 2"
+            [isView]="isView"
+            [isEdit]="isEdit"
+            [reportCode]="reportCode"
+            [triggerSubmit]="triggerSubmit"
+          />
+        </div>
+      </lib-tab-flex>
+    </div>
+    <div *ngIf="!isEdit && !isView" class="tabs">
+      <div class="tab-content">
+        <lib-report-info [isView]="isView" [isEdit]="isEdit" />
+      </div>
+    </div>
+  </div>
+</div>

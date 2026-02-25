@@ -1,0 +1,68 @@
+:host ::ng-deep .custom-button {
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  margin-right: 8px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:host ::ng-deep .info-button {
+  background-color: #17a2b8;
+}
+
+:host ::ng-deep .warning-button {
+  background-color: #ffc107;
+  color: black; /* Để chữ đen dễ đọc trên nền vàng */
+}
+
+:host ::ng-deep .custom-button mat-icon {
+  font-size: 18px;
+}
+
+:host ::ng-deep .form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 10px 16px;
+  border: none; /* 👈 bỏ viền */
+}
+
+:host ::ng-deep .custom-padding {
+  padding: 10px 0px 0px 16px; /* top right bottom left */
+  border: 1px solid #ccc;
+}
+
+:host ::ng-deep .card-custom {
+  padding-top: 16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 0px; /* Sửa -6px thành 0px (âm không hợp lệ) */
+}
+
+:host ::ng-deep .col-sm-custom-2-5 {
+  flex: 0 0 20.8333%;
+}
+
+:host ::ng-deep .custom-col-9-25 {
+  flex: 0 0 auto;
+  width: 78.08%; /* 9.25 / 12 = 0.7708 */
+}
+
+:host ::ng-deep .custom-col-6-5 {
+  flex: 0 0 auto;
+  width: 56.17%; /* tương đương 6.5/12 */
+}
+input.no-spinner::-webkit-inner-spin-button,
+input.no-spinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input.no-spinner {
+  -moz-appearance: textfield;
+}

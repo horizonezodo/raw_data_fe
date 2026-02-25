@@ -1,0 +1,89 @@
+.card {
+  background: #f8f8f8;
+  margin: 12px;
+
+  .card-header {
+    .card-header-top {
+      @media screen and (max-width: 768px) {
+        flex-direction: column;
+        gap: 8px;
+        margin: 6.75px 0;
+        align-items: flex-start !important;
+      }
+
+      .card-title {
+        font-size: 13px;
+        font-weight: bold;
+        color: #000;
+        margin: auto 0;
+      }
+    }
+  }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .table {
+    table-layout: auto; /* Tự động chia đều không gian */
+    width: 100%; /* Chiếm toàn bộ chiều rộng container */
+    border-collapse: collapse;
+
+    th,
+    td {
+      max-width: 300px; /* Giới hạn chiều rộng tối đa */
+      white-space: normal; /* Cho phép xuống dòng */
+      word-wrap: break-word; /* Đảm bảo xuống dòng khi vượt quá */
+      overflow-wrap: break-word; /* Hỗ trợ thêm cho trình duyệt */
+    }
+
+    .checkbox-column {
+      width: 40px;
+      min-width: 40px;
+      max-width: 40px;
+      text-align: center;
+    }
+
+    .index-column {
+      width: 50px;
+      min-width: 50px;
+      max-width: 50px;
+      text-align: center;
+    }
+
+    .table-thead {
+      background-color: #f5f5f5;
+    }
+
+    .sorted-column {
+      color: white;
+      background-color: #009ef7;
+      font-weight: bold;
+    }
+  }
+
+  .card-footer {
+    padding: 10px;
+  }
+}
+
+.icon-search {
+  margin: 0 !important;
+  cursor: pointer;
+}
+
+.table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.example-container {
+  max-height: calc(100vh - 250px);
+  min-height: 300px;
+  max-width: 100%;
+  overflow: auto;
+}

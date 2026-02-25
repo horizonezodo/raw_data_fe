@@ -1,0 +1,22 @@
+<!--<fieldset fxFlex="100">-->
+  <legend>Thông tin User</legend>
+  <mat-tab-group animationDuration="0ms">
+    <mat-tab label="Thông tin người dùng">
+      <lib-user-detail [id]="id"></lib-user-detail>
+    </mat-tab>
+    <mat-tab label="Nhóm người dùng">
+      <lib-groups [id]="id"></lib-groups>
+    </mat-tab>
+    <mat-tab label="Quyền truy cập">
+      <lib-role-mapping-to-user [id]="id"></lib-role-mapping-to-user>
+    </mat-tab>
+    <mat-tab label="Phân quyền menu">
+      <lib-user-menu [id]="id"></lib-user-menu>
+    </mat-tab>
+    <mat-tab label="Grant-Resource">
+      <lib-grant-resource-role [id]="id"></lib-grant-resource-role>
+    </mat-tab>
+  </mat-tab-group>
+
+
+

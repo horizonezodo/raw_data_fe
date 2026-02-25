@@ -1,0 +1,10 @@
+<lib-card-flex [title]="'Danh sách Remote MFE'">
+  <table-flex
+    [data]=remoteData
+    [columns]= columns
+    [options]="options"
+    (addClick)= "onSave()"
+    [isLoading]= isLoading>
+  </table-flex>
+</lib-card-flex>
+

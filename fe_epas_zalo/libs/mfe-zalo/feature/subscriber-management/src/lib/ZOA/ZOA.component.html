@@ -1,0 +1,16 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"></lib-title-flex>
+<div class="card p-4 m-4">
+  <table-be-flex
+    [data]="listZOA"
+    [columns]="columns"
+    [options]="options"
+    [isLoading]="isLoading"
+    (addClick)="onAddClick()"
+    (searchItems)="onSearchAll($event)"
+    (downloadExcel)="downloadExcel($event)"
+    [pageSize]="pageSize"
+    [totalItems]="totalItems"
+    (pageChange)="onPageChange($event)"
+    [statisticsList]="statisticsList"
+  ></table-be-flex>
+</div>

@@ -1,0 +1,41 @@
+:host ::ng-deep .row-odd td {
+  background-color: #f5f5f5;
+}
+
+:host ::ng-deep .row-even td {
+  background-color: #ffffff;
+}
+
+/* Style input giống chữ trong td */
+:host ::ng-deep .input-like-td {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #212529 !important;
+  padding: 2px 6px !important;
+  height: auto !important;
+  min-height: unset !important;
+  line-height: 1.5 !important;
+  border: 1px solid #dee2e6 !important;
+  border-radius: 2px !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+
+  &:focus {
+    border-color: #86b7fe !important;
+    outline: 0 !important;
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15) !important;
+  }
+
+  &:disabled {
+    background-color: #e9ecef !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Style cho input trong header expansion panel */
+:host ::ng-deep .mat-expansion-panel-header {
+  .input-like-td {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+  }
+}

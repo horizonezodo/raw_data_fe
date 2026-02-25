@@ -1,0 +1,108 @@
+<div class="service-form-container">
+  <div class="form-container">
+    <div class="mat-accordion-header">
+      <div
+        class="search-title"
+        style="padding: 16px; border-bottom: 1px solid #ccc"
+      >
+        <strong>{{ title }}</strong>
+      </div>
+
+      <div class="card-custom">
+        <!-- Giống như nội dung mở rộng -->
+        <form [formGroup]="form">
+          <div class="card custom-padding">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label class="col-12 col-sm-5 col-form-label-sm text-nowrap">
+                    Mã loại khu vực (*):
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      formControlName="areaTypeCode"
+                      [class.is-invalid]="
+                        form.get('areaTypeCode')?.invalid &&
+                        form.get('areaTypeCode')?.touched
+                      "
+                    />
+                    <div
+                      *ngIf="
+                        form.get('areaTypeCode')?.invalid &&
+                        form.get('areaTypeCode')?.touched
+                      "
+                      class="invalid-feedback"
+                    >
+                      Vui lòng nhập mã loại khu vực
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label
+                    class="col-12 col-sm-5 col-form-label-sm text-nowrap text-end ps-2"
+                  >
+                    Tên loại khu vực (*):
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      formControlName="areaTypeName"
+                      [ngClass]="{
+                        'is-invalid':
+                          form.get('areaTypeName')?.invalid &&
+                          form.get('areaTypeName')?.touched
+                      }"
+                    />
+                    <div
+                      *ngIf="
+                        form.get('areaTypeName')?.invalid &&
+                        form.get('areaTypeName')?.touched
+                      "
+                      class="invalid-feedback"
+                    >
+                      Vui lòng nhập tên loại khu vực
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+              <label
+                class="col-12 col-sm-custom-2-5 col-md-3 col-form-label-sm text-nowrap"
+                >Mô tả:</label
+              >
+              <div class="col-sm-6 custom-col-9-25">
+                <textarea
+                  class="form-control form-control-sm"
+                  formControlName="description"
+                  rows="4"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <btn
+      *ngIf="!isView"
+      class="w-80px"
+      customType="save"
+      (onClick)="onSubmit()"
+    >
+      Lưu
+    </btn>
+    <btn class="w-100px" customType="back" (onClick)="closeModal()">
+      Quay lại
+    </btn>
+  </div>
+</div>

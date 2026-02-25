@@ -1,0 +1,21 @@
+<div class="header-content">
+  <lib-title-flex [title]="title">
+    <lib-btn title-button customType="add" (clicked)="openModalAdd()">Thêm mới</lib-btn>
+  </lib-title-flex>
+</div>
+
+<div class="body-content p-2">
+  <lib-tb-fe
+    [tbConfig]="tbConfig"
+    [dataTable]="data"
+    [columns]="columns"
+    [actions]="actions"
+    [isLoading]="isLoading"
+    [pageSizeOptions]="pageSizes"
+    [length]="totalElements"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    (searchChanged)="onSearchChanged($event)"
+    (rowDoubleClick)="onView($any($event))"
+  />
+</div>

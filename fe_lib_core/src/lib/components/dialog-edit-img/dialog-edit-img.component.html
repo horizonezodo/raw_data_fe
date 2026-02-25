@@ -1,0 +1,126 @@
+<div class="dei-dialog-container">
+  <div class="dei-dialog-header">
+    {{ title }}
+  </div>
+
+  <div class="dei-dialog-body">
+    <!-- Loading State -->
+    @if (isProcessing) {
+    <div class="dei-loading-state">
+      <mat-icon class="dei-loading-icon">hourglass_empty</mat-icon>
+      <p>Đang xử lý ảnh...</p>
+    </div>
+    } @if (!fileLoaded) {
+    <button type="button" class="dei-upload-area" (click)="fileInput.click()">
+      <div class="dei-upload-content">
+        <mat-icon class="dei-upload-icon">cloud_upload</mat-icon>
+        <h3>Chọn ảnh để cắt</h3>
+        <div class="dei-file-requirements">
+          <p><strong>Định dạng:</strong> {{ allowedFormatsText }}</p>
+          <p>
+            <strong>Kích thước tối đa:</strong>
+            {{ maxFileSizeText }}
+          </p>
+          <p>
+            <strong>Kích thước output tối đa:</strong>
+            {{ maxOutputSizeText }}
+          </p>
+          <p>
+            <strong>Kích thước cắt:</strong> {{ cropWidth }} x
+            {{ cropHeight }}px
+          </p>
+        </div>
+        <input
+          #fileInput
+          type="file"
+          hidden
+          (change)="onFileSelected($event)"
+          [accept]="allowedMimeTypes"
+        />
+      </div>
+    </button>
+    }
+
+    <!-- Image Cropper -->
+    @if (fileLoaded && imageChangedEvent) {
+    <div class="dei-cropper-container">
+      <image-cropper
+        [imageChangedEvent]="imageChangedEvent"
+        [imageFile]="fileLoaded"
+        [maintainAspectRatio]="true"
+        [aspectRatio]="aspectRatio"
+        [resizeToWidth]="cropWidth"
+        [resizeToHeight]="cropHeight"
+        [alignImage]="'center'"
+        [transform]="transform"
+        [imageQuality]="92"
+        [autoCrop]="true"
+        [cropperMinWidth]="50"
+        [cropperMinHeight]="50"
+        [onlyScaleDown]="false"
+        format="png"
+        (imageCropped)="imageCropped($event)"
+        (imageLoaded)="imageLoaded($event)"
+        (cropperReady)="cropperReady()"
+        (loadImageFailed)="loadImageFailed()"
+      />
+
+      <!-- Controls -->
+      @if (isImageLoaded) {
+      <div class="dei-controls">
+        <button
+          type="button"
+          (click)="zoomOut()"
+          matTooltip="Thu nhỏ"
+          [class.disabled]="scale <= 0.1"
+          [disabled]="scale <= 0.1"
+        >
+          <mat-icon>zoom_out</mat-icon>
+        </button>
+
+        <button
+          type="button"
+          (click)="zoomIn()"
+          matTooltip="Phóng to"
+          [class.disabled]="scale >= 3"
+          [disabled]="scale >= 3"
+        >
+          <mat-icon>zoom_in</mat-icon>
+        </button>
+
+        <button type="button" (click)="rotateLeft()" matTooltip="Xoay trái">
+          <mat-icon>rotate_left</mat-icon>
+        </button>
+
+        <button type="button" (click)="rotateRight()" matTooltip="Xoay phải">
+          <mat-icon>rotate_right</mat-icon>
+        </button>
+
+        <button type="button" (click)="resetTransform()" matTooltip="Đặt lại">
+          <mat-icon>restore</mat-icon>
+        </button>
+      </div>
+      }
+      <!-- Current Size Info -->
+      @if (currentOutputSize > 0) {
+      <div class="dei-size-info">
+        <span>Size: {{ currentOutputSizeText }}</span>
+        <span
+          class="dei-size-limit"
+          [class.over-limit]="currentOutputSize > maxOutputSize"
+        >
+          / {{ maxOutputSizeText }}
+        </span>
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+  <div class="dei-dialog-footer">
+    <lib-btn customType="save" (clicked)="onSave()" [disabled]="!canSave">
+      Lưu
+    </lib-btn>
+    <lib-btn customType="cancel" (clicked)="onCancel()"> Hủy </lib-btn>
+  </div>
+</div>

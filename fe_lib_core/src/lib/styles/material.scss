@@ -1,0 +1,320 @@
+@use "@angular/material/prebuilt-themes/indigo-pink.css";
+@use "./variables.scss" as *;
+
+.material-icons {
+  font-family: "Material Icons", sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/*-------------------------------------Material Tooltip--------------------------------------*/
+.mat-mdc-tooltip-panel {
+  .mdc-tooltip__surface {
+    background-color: $color-gray-900 !important;
+    color: $color-gray-100 !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    border-radius: 4px !important;
+  }
+}
+/*-------------------------------------END Material Tooltip--------------------------------------*/
+
+.mat-mdc-menu-panel {
+  background-color: $color-gray-100 !important;
+  color: $color-gray-900 !important;
+  font-size: 14px !important;
+
+  .mat-mdc-menu-item {
+    padding: 0 6px;
+  }
+}
+
+.mat-expansion-panel {
+  border-radius: 6px !important;
+
+  .mat-expansion-panel-header {
+    background-color: $color-layout !important;
+    height: 40px !important;
+    padding: 0 16px !important;
+
+    .mat-content {
+      font-size: 14px !important;
+      color: $primary !important;
+      font-weight: 600 !important;
+    }
+  }
+
+  .mat-expansion-panel-body {
+    padding: 8px !important;
+  }
+
+  &:not([class*="mat-elevation-z"]) {
+    box-shadow: none !important;
+    border: solid 1px $color-material-border !important;
+  }
+}
+
+/*-------------------------------------Material Checkbox--------------------------------------*/
+.mat-mdc-checkbox {
+  --mdc-checkbox-selected-icon-color: $color-neutral-black;
+  --mdc-checkbox-selected-hover-icon-color: $color-neutral-black;
+  --mdc-checkbox-selected-pressed-icon-color: $color-neutral-black;
+  --mdc-checkbox-selected-focus-icon-color: $color-neutral-black;
+  --mdc-checkbox-selected-focus-state-layer-color: rgba(
+    $color-neutral-black,
+    0.12
+  );
+  --mdc-checkbox-selected-hover-state-layer-color: rgba(
+    $color-neutral-black,
+    0.08
+  );
+  --mdc-checkbox-selected-pressed-state-layer-color: rgba(
+    $color-neutral-black,
+    0.12
+  );
+  --mdc-checkbox-selected-checkmark-color: $color-neutral-white;
+  --mdc-checkbox-selected-checkmark-opacity: 1;
+  --mdc-checkbox-unselected-icon-color: $color-neutral-black;
+  --mdc-checkbox-unselected-hover-icon-color: $color-neutral-black;
+  --mdc-checkbox-unselected-pressed-icon-color: $color-neutral-black;
+  --mdc-checkbox-unselected-focus-icon-color: $color-neutral-black;
+  --mdc-checkbox-unselected-focus-state-layer-color: rgba(
+    $color-neutral-black,
+    0.12
+  );
+  --mdc-checkbox-unselected-hover-state-layer-color: rgba(
+    $color-neutral-black,
+    0.08
+  );
+  --mdc-checkbox-unselected-pressed-state-layer-color: rgba(
+    $color-neutral-black,
+    0.12
+  );
+  --mdc-checkbox-disabled-selected-icon-color: $color-gray-400;
+  --mdc-checkbox-disabled-unselected-icon-color: $color-gray-400;
+  --mdc-checkbox-disabled-selected-checkmark-color: rgba(
+    $color-neutral-white,
+    0.6
+  );
+
+  .mdc-checkbox__background {
+    border-color: $color-neutral-black;
+    box-shadow: none;
+  }
+
+  .mdc-checkbox__ripple {
+    background-color: transparent;
+  }
+}
+/*-------------------------------------END Material Checkbox--------------------------------------*/
+
+// Override Material CSS for ng-select default theme
+.ng-select {
+  width: 100%;
+
+  &.ng-select-single {
+    .ng-select-container {
+      height: 34.6px;
+      min-height: 34.6px;
+      border: 1px solid $color-gray-400;
+      border-radius: 4px;
+      background-color: $color-neutral-white;
+      align-items: center;
+      display: flex;
+
+      .ng-value-container {
+        padding: 0 0 0 10px;
+        border-top: none;
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+
+        .ng-placeholder {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .ng-value {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          flex: 1;
+          min-width: 0;
+        }
+
+        .ng-input input {
+          font-size: 14px;
+          line-height: normal;
+          padding: 0 0 0 10px;
+          margin: 0;
+          border: none;
+          box-shadow: none;
+          background: transparent;
+        }
+      }
+    }
+  }
+
+  &.ng-select-focused .ng-select-container {
+    border-color: $primary;
+    box-shadow: 0 0 0 0.2rem #b3d3f580;
+  }
+
+  &.ng-select-disabled .ng-select-container {
+    background-color: $color-gray-200;
+    opacity: 0.6;
+  }
+
+  .ng-arrow-wrapper,
+  .ng-clear-wrapper {
+    padding-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .ng-dropdown-panel {
+    border: 1px solid $color-gray-400;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px #0000001a;
+    background-color: $color-neutral-white !important;
+    z-index: 9999;
+
+    .ng-dropdown-panel-items {
+      background-color: $color-neutral-white;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .ng-option {
+      min-height: 1.6em;
+      line-height: 1.6em;
+      background-color: $color-neutral-white;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      white-space: normal;
+      font-size: 13px;
+      padding: 4px 8px;
+
+      // Hover chỉ với option chưa selected
+      &:not(.ng-option-selected).ng-option-highlighted {
+        background-color: $color-gray-100;
+        color: $color-gray-900;
+      }
+
+      &.ng-option-selected {
+        background-color: $primary;
+        color: $color-neutral-white;
+      }
+    }
+
+    // Scrollbar styles
+    .ng-dropdown-panel-items::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .ng-dropdown-panel-items::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 3px;
+
+      &:hover {
+        background: #555;
+      }
+    }
+  }
+
+  // Multiple selection
+  &.ng-select-multiple {
+    .ng-select-container .ng-value-container {
+      flex-wrap: wrap;
+
+      .ng-value {
+        max-width: calc(100% - 6px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        .ng-value-label {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}
+
+// lib-select component specific styles
+.lib-select-wrapper {
+  width: 100%;
+}
+
+.lib-select-label,
+.lib-select-option {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+}
+
+// Global styles for ng-dropdown-panel when using appendTo="body"
+// This ensures dropdown has background even when rendered outside component
+.ng-dropdown-panel {
+  background-color: white !important;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+
+  .ng-dropdown-panel-items {
+    background-color: white;
+    max-height: 240px;
+    overflow-y: auto;
+
+    .ng-option {
+      background-color: white;
+      padding: 8px 12px;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+
+      &:hover {
+        background-color: #f5f5f5;
+      }
+
+      &.ng-option-selected {
+        background-color: #e3f2fd;
+        color: #1976d2;
+      }
+    }
+  }
+
+  // Scrollbar
+  .ng-dropdown-panel-items::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .ng-dropdown-panel-items::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+
+    &:hover {
+      background: #555;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<div class="modal-container">
+  <div class="modal-body">
+    <lib-bpm-tabs
+      [title]="title"
+      [subTitle]="subtitle"
+      [bpmData]="bpmData"
+      [businessTabs]="tabs"
+      [processFilesTemplate]="processFilesTemplate"
+      [mode]="'edit'"
+      [showAudit]="false"
+      [showActivityLog]="false"
+      (taskFilesChange)="taskProcessFiles = $event"
+      (tabChange)="handleTabChange($event)"
+      [actionService]="actionService"
+    >
+      <ng-template #businessTab0>
+        <app-double-entry-acct-shared-tab
+          #doubleEntryAcct
+          [formGroup]="mainFormGroup"
+          (processFileChange)="onProcessFileChange($event)"
+        ></app-double-entry-acct-shared-tab>
+      </ng-template>
+      <lib-btn modal-footer-custom customType="add" icon="print"> In phiếu kế toán </lib-btn>
+
+      <lib-btn modal-footer-custom customType="add" icon="print"> Bảng kê tiền mặt </lib-btn>
+    </lib-bpm-tabs>
+  </div>
+</div>

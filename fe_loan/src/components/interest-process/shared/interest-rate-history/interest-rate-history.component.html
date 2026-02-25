@@ -1,0 +1,317 @@
+<!-- SEARCH + ACTION -->
+<div class="d-flex align-items-center mb-2">
+  <input class="w-50" placeholder="Tìm kiếm..." [(ngModel)]="keyword" />
+
+  @if (!isView) {
+    <div class="ms-auto d-flex gap-2">
+      <lib-btn customType="add" (clicked)="addGroup()"> Thêm mới</lib-btn>
+      <lib-btn customType="delete" (clicked)="deleteSelectedGroups()"> Xóa </lib-btn>
+    </div>
+  }
+</div>
+
+<!-- LIST GROUP -->
+<div class="group-scroll">
+  <div class="group-container">
+    @for (g of filteredGroups; track $index; let groupIndex = $index) {
+      <div class="border p-2 mb-2">
+        <!-- HEADER -->
+        <div class="d-flex align-items-center justify-content-between mb-1 flex-nowrap">
+          @if (!isView) {
+            <input type="checkbox" class="me-2" [(ngModel)]="g.checked" />
+          }
+
+          <div class="d-flex align-items-center">
+            <label for="applyDate" class="mb-0 ms-2 me-1">Ngày áp dụng:</label>
+            @if (isView) {
+              <input
+                class="form-control form-control-sm me-2"
+                style="width: 120px"
+                [(ngModel)]="g.effectiveDate"
+                type="text"
+                [ngClass]="{ disabled: isView }"
+              />
+            } @else {
+              <input
+                class="form-control form-control-sm me-2"
+                style="width: 120px"
+                [(ngModel)]="g.effectiveDate"
+                type="date"
+                [ngClass]="{ disabled: isView }"
+              />
+            }
+          </div>
+
+          <div class="d-flex align-items-center">
+            <label for="decisionNo" class="mb-0 me-1">Văn bản:</label>
+            <input
+              class="form-control form-control-sm me-2"
+              style="width: 150px"
+              [(ngModel)]="g.decisionNo"
+              [ngClass]="{ disabled: isView }"
+            />
+          </div>
+
+          <div class="d-flex align-items-center">
+            <label for="decisionDate" class="mb-0 me-1">Ngày QĐ:</label>
+            @if (isView) {
+              <input
+                class="form-control form-control-sm"
+                style="width: 120px"
+                [(ngModel)]="g.decisionDate"
+                type="text"
+                [ngClass]="{ disabled: isView }"
+              />
+            } @else {
+              <input
+                class="form-control form-control-sm"
+                style="width: 120px"
+                [(ngModel)]="g.decisionDate"
+                type="date"
+                [ngClass]="{ disabled: isView }"
+              />
+            }
+          </div>
+          <button
+            type="button"
+            class="btn btn-link p-0 border-0"
+            (click)="toggleGroup(g)"
+            aria-label="Toggle group"
+          >
+            <mat-icon class="toggle-icon">{{
+              g.expanded ? 'expand_more' : 'chevron_right'
+            }}</mat-icon>
+          </button>
+        </div>
+
+        <!-- TABLE -->
+        @if (g.expanded) {
+          <table class="table table-sm mt-2">
+            <thead>
+              <tr>
+                <th>TT</th>
+                @if (isShowAll) {
+                  <th>Số dư từ</th>
+                  <th>Số dư đến</th>
+                }
+                @if (isLs) {
+                  <th>Lãi suất</th>
+                } @else {
+                  <th>Tham chiếu</th>
+                  <th>Chu kỳ</th>
+                  <th>Biên độ +</th>
+                }
+                @if (isMinMiax) {
+                  <th>Lãi suất Min</th>
+                  <th>Lãi suất Max</th>
+                } @else {
+                  <th>Sàn</th>
+                  <th>Trần</th>
+                }
+                @if (!isView) {
+                  <th style="width: 10%; text-align: center">Hành động</th>
+                }
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (r of g.historyDetails; track $index; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+
+                  @if (isShowAll) {
+                    <td>
+                      <input
+                        type="text"
+                        libNumberFormatDirective
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.amtFrom"
+                        (blur)="validateAtmTo(r, g)"
+                        name="amtFrom-{{ groupIndex }}-{{ i }}"
+                        #amtFrom="ngModel"
+                        [class.is-invalid]="
+                          (amtFrom.invalid && amtFrom.touched) ||
+                          !isRowValid(r, 'AMOUNT') ||
+                          checkOverlap(r, g)
+                        "
+                        min="0"
+                        [ngClass]="{ disabled: isView }"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        libNumberFormatDirective
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.amtTo"
+                        (blur)="validateAtmTo(r, g)"
+                        min="0"
+                        [ngClass]="{ disabled: isView }"
+                        name="amtTo-{{ groupIndex }}-{{ i }}"
+                        #atmTo="ngModel"
+                        [class.is-invalid]="
+                          (atmTo.invalid && atmTo.touched) ||
+                          !isRowValid(r, 'AMOUNT') ||
+                          checkOverlap(r, g)
+                        "
+                      />
+                    </td>
+                  }
+
+                  @if (isLs) {
+                    <td>
+                      <input
+                        type="text"
+                        libNumberFormatDirective
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.interestRate"
+                        (blur)="validateRate(r)"
+                        name="interestRate-{{ groupIndex }}-{{ i }}"
+                        #interestRate="ngModel"
+                        [class.is-invalid]="
+                          (interestRate.invalid && interestRate.touched) || !isRowValid(r, 'RATE')
+                        "
+                        [ngClass]="{ disabled: isView }"
+                        min="0"
+                      />
+                    </td>
+                  } @else {
+                    <td>
+                      <select
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.baseRateCode"
+                        [ngClass]="{ disabled: isView }"
+                      >
+                        @for (v of baseRate; track $index) {
+                          <option [value]="v.baseRateCode">
+                            {{ v.baseRateName }}
+                          </option>
+                        }
+                      </select>
+                    </td>
+                    <td>
+                      <select
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.resetFreq"
+                        [ngClass]="{ disabled: isView }"
+                      >
+                        @for (v of listCapRate; track $index) {
+                          <option [ngValue]="v.commonCode">
+                            {{ v.commonName }}
+                          </option>
+                        }
+                      </select>
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        libNumberFormatDirective
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.spread"
+                        [ngClass]="{ disabled: isView }"
+                        min="0"
+                      />
+                    </td>
+                  }
+                  @if (isMinMiax) {
+                    <td>
+                      <input
+                        type="text"
+                        libNumberFormatDirective
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.interestRateMin"
+                        (blur)="validateRate(r)"
+                        name="interestRateMin-{{ groupIndex }}-{{ i }}"
+                        #interestRateMin="ngModel"
+                        [class.is-invalid]="
+                          (interestRateMin.invalid && interestRateMin.touched) ||
+                          !isRowValid(r, 'MIN_MAX')
+                        "
+                        [ngClass]="{ disabled: isView }"
+                        min="0"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        libNumberFormatDirective
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.interestRateMax"
+                        (blur)="validateRate(r)"
+                        name="interestRateMax-{{ groupIndex }}-{{ i }}"
+                        #interestRateMax="ngModel"
+                        [class.is-invalid]="
+                          (interestRateMax.invalid && interestRateMax.touched) ||
+                          !isRowValid(r, 'MIN_MAX')
+                        "
+                        [ngClass]="{ disabled: isView }"
+                        min="0"
+                      />
+                    </td>
+                  } @else {
+                    <td>
+                      <input
+                        type="text"
+                        libNumberFormatDirective
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.floorInterestRate"
+                        (blur)="validateFloor(r)"
+                        name="floorInterestRate-{{ groupIndex }}-{{ i }}"
+                        #floorInterestRate="ngModel"
+                        [class.is-invalid]="
+                          (floorInterestRate.invalid && floorInterestRate.touched) ||
+                          !isRowValid(r, 'FLOOR_CAP')
+                        "
+                        [ngClass]="{ disabled: isView }"
+                        min="0"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        libNumberFormatDirective
+                        class="form-control form-control-sm"
+                        [(ngModel)]="r.capInterestRate"
+                        [ngClass]="{ disabled: isView }"
+                        (blur)="validateFloor(r)"
+                        name="capInterestRate-{{ groupIndex }}-{{ i }}"
+                        #capInterestRate="ngModel"
+                        [class.is-invalid]="
+                          (capInterestRate.invalid && capInterestRate.touched) ||
+                          !isRowValid(r, 'FLOOR_CAP')
+                        "
+                        min="0"
+                      />
+                    </td>
+                  }
+                  @if (!isView) {
+                    <td class="d-flex gap-1 align-items-center justify-content-center">
+                      <div class="d-flex gap-1">
+                        <button
+                          type="button"
+                          class="btn btn-link p-1 border-0 shadow-none text-primary icon-btn"
+                          (click)="addRow(g)"
+                        >
+                          <mat-icon>add</mat-icon>
+                        </button>
+
+                        <button
+                          type="button"
+                          class="btn btn-link p-1 border-0 shadow-none text-danger icon-btn"
+                          [disabled]="g.historyDetails?.length === 1"
+                          (click)="removeRow(g, i)"
+                        >
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </div>
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    }
+  </div>
+</div>

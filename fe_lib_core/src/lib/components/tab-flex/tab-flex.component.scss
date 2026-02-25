@@ -1,0 +1,53 @@
+.tabs {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: white;
+
+  .tab-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 9px;
+
+    .tab {
+      padding: 6px 12px;
+      cursor: pointer;
+      background-color: #e6e6e6;
+      transition: all 0.3s ease;
+      border: 0.5px solid #ccc;
+      font-size: small;
+
+      &:hover {
+        background-color: #dcefff;
+
+        &.disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          pointer-events: auto;
+        }
+      }
+
+      &.active {
+        background-color: #00579e;
+        color: white;
+        border-color: #00579e;
+      }
+
+      &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: auto;
+        background-color: inherit;
+      }
+    }
+  }
+
+  .tab-content {
+    flex: 1;
+    overflow-y: auto;
+  }
+}

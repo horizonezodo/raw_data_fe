@@ -1,0 +1,17 @@
+<button
+  type="button"
+  class="btn d-flex align-items-center"
+  [ngClass]="getButtonClassList()"
+  [attr.disabled]="isDisabled ? '' : null"
+  [ngbTooltip]="tooltip"
+  placement="bottom"
+  triggers="mouseenter:mouseleave"
+  (click)="ngOnClick($event)"
+  [style.width]="width"
+  [ngStyle]="getCustomStyles()"
+>
+  <mat-icon *ngIf="getIcon()" [ngClass]="getIconClasses()">{{ getIcon() }}</mat-icon>
+  <span class="content" [ngClass]="getTextClasses()">
+    <ng-content></ng-content>
+  </span>
+</button>

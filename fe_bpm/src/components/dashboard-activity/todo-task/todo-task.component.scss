@@ -1,0 +1,15 @@
+::ng-deep .todo-task-table {
+  height: calc(100vh - 240px)
+}
+
+.todo-task-container {
+  .card-table {
+    padding: 10px;
+  }
+
+  .form-footer {
+    padding: 10px;
+    display: flex;
+    justify-content: flex-end;
+  }
+}

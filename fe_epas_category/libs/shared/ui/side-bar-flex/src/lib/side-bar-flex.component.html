@@ -1,0 +1,17 @@
+<div class="lib-side-warp">
+  <div class="lib-side-container">
+    <div class="lib-side-sidebar">
+      <div class="lib-side-sidebar-section">
+        <ng-content select="[sidebar-header]"></ng-content>
+      </div>
+
+
+      <div class="lib-side-sidebar-section">
+        <ng-content select="[sidebar-body]"></ng-content>
+      </div>
+    </div>
+    <div class="lib-side-content-body">
+      <ng-content select="[content-body]"></ng-content>
+    </div>
+  </div>
+</div>

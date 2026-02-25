@@ -1,0 +1,27 @@
+<div class="header-content">
+  <lib-title-flex [title]="title">
+    <lib-btn
+      title-button
+      icon="check"
+      customType="save"
+      (clicked)="onAddSelected()"
+      >Chọn</lib-btn
+    >
+    <lib-btn title-button customType="back" (clicked)="onClose()"
+      >Quay lại</lib-btn
+    >
+  </lib-title-flex>
+</div>
+
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="data"
+    [columns]="columns"
+    [length]="totalItems"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    (searchChanged)="onSearchChanged($event)"
+    (selectedChange)="onSelect($event)"
+  />
+</div>

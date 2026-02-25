@@ -1,0 +1,259 @@
+<div class="service-form-container">
+  <div class="form-container">
+    <div class="mat-accordion-header">
+      <div
+        class="search-title"
+        style="padding: 16px; border-bottom: 1px solid #ccc"
+      >
+        <strong>{{ title }}</strong>
+      </div>
+
+      <div class="card-custom">
+        <!-- Giống như nội dung mở rộng -->
+        <form [formGroup]="form">
+          <div class="card custom-padding">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label class="col-12 col-sm-5 col-form-label-sm text-nowrap">
+                    Mã nhóm chỉ tiêu (*) :
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      formControlName="scoringIndcGroupCode"
+                      [ngClass]="{
+                        'is-invalid':
+                          form.get('scoringIndcGroupCode')?.invalid &&
+                          form.get('scoringIndcGroupCode')?.touched
+                      }"
+                    />
+                    <div
+                      class="text-danger"
+                      *ngIf="
+                        form.get('scoringIndcGroupCode')?.errors?.['required'] &&
+                        form.get('scoringIndcGroupCode')?.touched
+                      "
+                    >
+                      Mã nhóm chỉ tiêu là bắt buộc.
+                    </div>
+                    <div
+                *ngIf="
+    !form.get('scoringIndcGroupCode')?.errors?.['required'] &&
+    form.get('scoringIndcGroupCode')?.errors?.['isExist'] &&
+    form.get('scoringIndcGroupCode')?.touched
+  "
+                class="text-danger"
+              >
+                Mã nhóm chỉ tiêu đã tồn tại.
+              </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- <div class="col-md-6">
+                <div class="row mb-3">
+                  <label
+                    class="col-12 col-sm-5 col-form-label-sm text-nowrap text-end ps-2"
+                  >
+                    Tên nhóm chỉ tiêu:
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      formControlName="scoringIndcGroupName"
+                      [ngClass]="{
+                        'is-invalid':
+                          form.get('scoringIndcGroupName')?.invalid &&
+                          form.get('scoringIndcGroupName')?.touched
+                      }"
+                    />
+                  </div>
+                </div>
+              </div> -->
+            </div>
+
+            <div class="row mb-3 align-items-center">
+              <label
+                class="col-auto col-sm-custom-2-5 col-md-3 col-form-label-sm text-nowrap"
+                >Tên nhóm chỉ tiêu (*):</label
+              >
+              <div class="col-sm-6 custom-col-9-25">
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  formControlName="scoringIndcGroupName"
+                   [ngClass]="{
+                        'is-invalid':
+                          form.get('scoringIndcGroupName')?.invalid &&
+                          form.get('scoringIndcGroupName')?.touched
+                      }"
+                />
+                <div
+                  class="text-danger"
+                  *ngIf="
+                    form.get('scoringIndcGroupName')?.invalid &&
+                    form.get('scoringIndcGroupName')?.touched
+                  "
+                >
+                  Tên nhóm chỉ tiêu là bắt buộc.
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label class="col-12 col-sm-5 col-form-label-sm text-nowrap">
+                    Trọng số (%):
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                   <input
+                    formControlName="weightScore"
+                    type="text"
+                    class="form-control form-control-sm no-spinner text-end"
+                   
+                    (input)="onNumberInput($event)"
+
+                  />   
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label
+                    class="col-12 col-sm-5 col-form-label-sm text-nowrap text-end ps-2"
+                  >
+                    Loại xếp hạng tín dụng (*):
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                    <select
+                      class="form-select form-select-sm"
+                      formControlName="scoringTypeCode"
+                      [ngClass]="{
+                        'is-invalid':
+                          form.get('scoringTypeCode')?.invalid &&
+                          form.get('scoringTypeCode')?.touched
+                      }"
+                    >
+                      
+                      <option
+                        *ngFor="let scoringType of scoringTypes"
+                        [value]="scoringType.scoringTypeCode"
+                      >
+                        {{ scoringType.scoringTypeName }}
+                      </option>
+                    </select>
+                    <div
+                      *ngIf="
+                        form.get('scoringTypeCode')?.invalid &&
+                        form.get('scoringTypeCode')?.touched
+                      "
+                      class="text-danger"
+                    >
+                      Loại xếp hạng tín dụng là bắt buộc.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label class="col-12 col-sm-5 col-form-label-sm text-nowrap">
+                    Thứ tự hiển thị:
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                    <input
+                      type="number"
+                      class="form-control form-control-sm text-end"
+                      formControlName="sortNumber"
+                      inputmode="numeric"
+                      pattern="^[1-9][0-9]*$"
+                      (keypress)="allowOnlyPositiveIntegers($event)"
+                      min="1"
+                      step="1"
+                     
+                    />
+
+                   
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label
+                    class="col-12 col-sm-5 col-form-label-sm text-nowrap text-end ps-2"
+                  >
+                    Loại nhóm chỉ tiêu (*):
+                  </label>
+                  <div class="col-sm custom-col-6-5">
+                    <select
+                      class="form-select form-select-sm"
+                      formControlName="scoringIndcGroupType"
+                      [ngClass]="{
+                        'is-invalid':
+                          form.get('scoringIndcGroupType')?.invalid &&
+                          form.get('scoringIndcGroupType')?.touched
+                      }"
+                    >
+        
+                      <option
+                        *ngFor="let opt of commons"
+                        [value]="opt.commonCode"
+                      >
+                        {{ opt.commonName }}
+                      </option>
+                    </select>
+                    <div
+                      *ngIf="
+                        form.get('scoringIndcGroupType')?.invalid &&
+                        form.get('scoringIndcGroupType')?.touched
+                      "
+                      class="text-danger"
+                    >
+                      Loại nhóm chỉ tiêu là bắt buộc.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3 ">
+              <label
+                class="col-12 col-sm-custom-2-5 col-md-3 col-form-label-sm text-nowrap"
+                >Mô tả:</label
+              >
+              <div class="col-sm-6 custom-col-9-25">
+                <textarea
+                  class="form-control form-control-sm"
+                  formControlName="description"
+                  rows="4"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <btn
+      *ngIf="!isView"
+      class="w-80px"
+      customType="save"
+      (onClick)="onSubmit()"
+    >
+      Lưu
+    </btn>
+    <btn class="w-100px" customType="back" (onClick)="closeModal(false)">
+      Quay lại
+    </btn>
+  </div>
+</div>

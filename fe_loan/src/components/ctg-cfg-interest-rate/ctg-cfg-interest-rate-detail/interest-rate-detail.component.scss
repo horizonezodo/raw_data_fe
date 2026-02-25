@@ -1,0 +1,11 @@
+.json-scroll {
+  max-height: 1.3rem * 18; /* ví dụ 5 dòng = 6.5rem */
+  overflow: auto;
+  white-space: pre-wrap; /* xuống dòng nếu quá dài */
+  word-break: break-word;
+}
+
+
+.checkbox-150 {
+  transform: scale(1.5);
+}

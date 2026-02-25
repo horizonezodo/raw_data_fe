@@ -1,0 +1,65 @@
+<lib-layout-sidebar-dynamic className="h-100">
+  <div sidebar-header>
+    <select
+      class="form-select form-select-sm"
+      [(ngModel)]="selectedVersion"
+      (change)="onVersionChange()"
+      style="width: 220px"
+    >
+      @for (v of listVersion; track $index) {
+        <option [ngValue]="v">{{ v.coaVersionName + '-' + v.commonValue }}</option>
+      }
+    </select>
+  </div>
+
+  <div sidebar-body class="sidebar-body-stat-style">
+    <div class="d-flex items-center justify-content-between">
+      <mat-checkbox
+        color="primary"
+        style="display: flex; align-items: center; justify-content: space-between"
+        [checked]="isAllSelected()"
+        (change)="toggleSelectAll($event.checked)"
+      >
+        <b>Phân loại tài khoản</b>
+      </mat-checkbox>
+      <button mat-icon-button class="no-style-btn" (click)="isExpandAccType()">
+        <mat-icon>
+          {{ accTypesExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
+      </button>
+    </div>
+    @if (accTypesExpanded) {
+      @for (item of listAccType; track item.commonCode) {
+        <div class="d-flex align-items-center justify-content-between" style="margin-left: 16px">
+          <mat-checkbox [checked]="item.isChecked" (change)="onTypeChecked(item, $event.checked)">
+            <b>{{ item.commonName }}</b>
+          </mat-checkbox>
+        </div>
+      }
+    }
+  </div>
+  <div content-body class="h-100 d-flex flex-column">
+    <lib-title-flex [title]="title" [subtitle]="subtitle">
+      <div title-button>
+        <lib-btn icon="add" customType="add" (clicked)="onAdd()">Thêm mới</lib-btn>
+      </div>
+    </lib-title-flex>
+
+    <div class="p-2 h-100">
+      <lib-tb-be
+        #table
+        [tbConfig]="tbConfig"
+        [dataTable]="dataTable"
+        [columns]="columns"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        [pageIndex]="currentPage"
+        [pageSize]="pageSize"
+        [actions]="actions"
+        (downloadExcel)="downloadExcel($event)"
+        (searchChanged)="onSearchChange($event)"
+        (rowDoubleClick)="openView($event)"
+      />
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

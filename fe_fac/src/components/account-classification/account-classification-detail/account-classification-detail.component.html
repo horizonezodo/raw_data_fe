@@ -1,0 +1,114 @@
+<div class="modal-container">
+  <div class="modal-body p-2">
+    <!-- Giống như nội dung mở rộng -->
+    <form [formGroup]="form" class="card">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <lib-form-field label="Mã phân loại tài khoản" [labelWidth]="'180px'" required>
+              <input
+                type="text"
+                formControlName="accClassCode"
+                [ngClass]="{
+                  'is-invalid':
+                    form.get('accClassCode')?.invalid && form.get('accClassCode')?.touched,
+                }"
+              />
+              <div
+                *ngIf="
+                  form.get('accClassCode')?.errors?.['required'] &&
+                  form.get('accClassCode')?.touched
+                "
+                class="invalid-feedback"
+              >
+                Mã phân loại tài khoản là bắt buộc.
+              </div>
+              <div
+                *ngIf="
+                  !form.get('accClassCode')?.errors?.['required'] &&
+                  form.get('accClassCode')?.errors?.['isExist'] &&
+                  form.get('accClassCode')?.touched
+                "
+                class="invalid-feedback"
+              >
+                Mã phân loại tài khoản đã tồn tại.
+              </div>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <lib-form-field label="Tên phân loại tài khoản" [labelWidth]="'180px'" required>
+              <input
+                formControlName="accClassName"
+                [class.is-invalid]="
+                  form.get('accClassName')?.invalid && form.get('accClassName')?.touched
+                "
+              />
+              <div
+                *ngIf="form.get('accClassName')?.invalid && form.get('accClassName')?.touched"
+                class="invalid-feedback"
+              >
+                Tên phân loại tài khoản là bắt buộc.
+              </div>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <lib-form-field label="Loại tài khoản nguồn" [labelWidth]="'180px'" required>
+              <select
+                formControlName="accSideType"
+                [class.is-invalid]="
+                  form.get('accSideType')?.invalid && form.get('accSideType')?.touched
+                "
+              >
+                <option *ngFor="let item of accSideTypes" [value]="item.commonName">
+                  {{ item.commonName }}
+                </option>
+              </select>
+              <div
+                *ngIf="
+                  form.get('accSideType')?.errors?.['required'] && form.get('accSideType')?.touched
+                "
+                class="invalid-feedback"
+              >
+                Loại tài khoản nguồn là bắt buộc.
+              </div>
+            </lib-form-field>
+          </div>
+          <div class="col-md-6">
+            <lib-form-field label="Tính chất tài khoản" [labelWidth]="'180px'" required labelRight>
+              <select
+                formControlName="accNature"
+                [class.is-invalid]="
+                  form.get('accNature')?.invalid && form.get('accNature')?.touched
+                "
+              >
+                <option *ngFor="let item of commons" [value]="item.commonValue">
+                  {{ item.commonName }}
+                </option>
+              </select>
+              <div
+                *ngIf="
+                  form.get('accNature')?.errors?.['required'] && form.get('accNature')?.touched
+                "
+                class="invalid-feedback"
+              >
+                Tính chất tài khoản
+              </div>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row align-items-start">
+          <lib-form-field label="Mô tả" [labelWidth]="'180px'">
+            <textarea formControlName="description" rows="5"></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: epas-dev-zalo-fe-deployment
+  namespace: epas-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: epas-dev-zalo-fe
+      environment: epas-dev
+  template:
+    metadata:
+      labels:
+        app: epas-dev-zalo-fe
+        environment: epas-dev
+    spec:
+      containers:
+      - name: epas-zalo-fe
+        image: localhost:32000/epas-zalo-fe:epas-dev
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: epas-dev-zalo-fe-service
+  namespace: epas-dev
+spec:
+  selector:
+    app: epas-dev-zalo-fe
+    environment: epas-dev
+  ports:
+  - port: 80
+    targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: epas-dev-zalo-fe-ingress
+  namespace: epas-dev
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+    nginx.ingress.kubernetes.io/use-regex: "true"
+spec:
+  ingressClassName: public
+  rules:
+  - host: "epas.dev.ngvgroup.vn"
+    http:
+      paths:
+      - path: /mfe-zalo/(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: epas-dev-zalo-fe-service
+            port:
+              number: 80

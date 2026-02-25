@@ -1,0 +1,179 @@
+<div>
+  <div class="d-flex justify-content-between align-items-center border-bottom pb-1 mb-2">
+    <div class="fw-bold">Thông tin hội viên</div>
+  </div>
+
+  <lib-tb-fe
+    [tbConfig]="tbConfig"
+    [dataTable]="dataTable"
+    [columns]="columns"
+    [actions]="actions"
+    [isLoading]="isLoading"
+  />
+</div>
+
+<form [formGroup]="requestDataForm">
+  <div class="row fw-bold mb-2 border-bottom pb-1">Thông tin chung</div>
+
+  <!-- Số vốn đề nghị vay + Vốn tự có -->
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Số vốn đề nghị vay"
+        [control]="getControl('loanAmount')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="loanAmount" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field label="Vốn tự có" [control]="getControl('ownCapital')" [labelWidth]="'140px'">
+        <input type="text" formControlName="ownCapital" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <!-- Thời gian vay -->
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Thời gian vay"
+        [control]="getControl('loanDurationValue')"
+        [labelWidth]="'140px'"
+      >
+        <div class="d-flex gap-1">
+          <input type="number" formControlName="loanDurationValue" />
+          <select formControlName="loanDurationUnit">
+            <option value="">-- Đơn vị --</option>
+            @for (item of listLoanDuration; track item.commonCode) {
+              <option [value]="item.commonCode">{{ item.commonName }}</option>
+            }
+          </select>
+        </div>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Thời gian vay từ"
+        [control]="getControl('loanFromDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="loanFromDate" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Thời gian vay đến"
+        [control]="getControl('loanToDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="loanToDate" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <!-- Lãi suất + định kỳ -->
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Lãi suất (%/năm)"
+        [control]="getControl('interestRate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="number" formControlName="interestRate" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Định kỳ trả lãi"
+        [control]="getControl('interestPeriod')"
+        [labelWidth]="'140px'"
+      >
+        <select formControlName="interestPeriod">
+          <option value="">-- Chọn --</option>
+          @for (item of listInterestPeriod; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Định kỳ trả gốc"
+        [control]="getControl('principalPeriod')"
+        [labelWidth]="'140px'"
+      >
+        <select formControlName="principalPeriod">
+          <option value="">-- Chọn --</option>
+          @for (item of listInterestPeriod; track item.commonCode) {
+            <option [value]="item.commonCode">{{ item.commonName }}</option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+  </div>
+
+  <!-- Lịch giải ngân + sản phẩm -->
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Lịch giải ngân"
+        [control]="getControl('disbursementSchedule')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="disbursementSchedule" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <div class="row gx-0">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Sản phẩm cho vay"
+            labelRight
+            [control]="getControl('loanProduct')"
+            [labelWidth]="'140px'"
+          >
+            <div class="d-flex gap-1">
+              <input type="text" formControlName="loanProduct" />
+              <lib-btn
+                colorTextHex="#ffffff"
+                bgColorHex="#17a2b8"
+                size="sm"
+                (clicked)="chooseLoanProduct()"
+              >
+                ...
+              </lib-btn>
+            </div>
+          </lib-form-field>
+        </div>
+        <div class="col-md-6 d-flex align-items-center gap-4 ps-2">
+          <span>{{ loanProductData }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mục đích vay -->
+  <div class="row">
+    <div class="col-md-12">
+      <lib-form-field
+        label="Mục đích vay vốn"
+        [control]="getControl('loanPurposeName')"
+        [labelWidth]="'140px'"
+      >
+        <div class="d-flex gap-1">
+          <input type="text" formControlName="loanPurposeName" />
+          <lib-btn colorTextHex="#ffffff" bgColorHex="#17a2b8" (clicked)="chooseLoanPurpose()">
+            ...
+          </lib-btn>
+        </div>
+      </lib-form-field>
+    </div>
+  </div>
+</form>

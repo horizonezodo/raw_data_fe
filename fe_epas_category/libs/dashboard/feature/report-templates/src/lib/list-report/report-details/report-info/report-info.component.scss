@@ -1,0 +1,55 @@
+.form-body {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  height: 70vh;
+}
+
+.card {
+  background: white;
+  margin: 10px;
+
+  .card-header {
+    height: 45.8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .card-title {
+      margin: auto 0;
+      font-size: 13px;
+      font-weight: bold;
+      color: #3f51b5;
+    }
+  }
+
+  .form-check {
+    height: 34.42px;
+    display: flex;
+    align-items: center;
+    margin-left: 70px;
+
+    .form-check-input {
+      transform: scale(0.8);
+    }
+
+    .form-check-label {
+      margin-left: 4px;
+    }
+  }
+
+  .col-form-label-sm {
+    // letter-spacing: -0.3px;
+  }
+}
+
+.label-long {
+  margin-top: -9px;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 10px;
+  // border-top: 1px solid #e0e0e0;
+}

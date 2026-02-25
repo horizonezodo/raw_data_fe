@@ -1,0 +1,228 @@
+.tbbe-input-table {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .tbbe-header {
+    padding-left: 0px;
+    padding-bottom: 8px;
+    padding-top: 8px;
+    .tbbe-search {
+      width: 100%;
+      max-width: 300px;
+      input {
+        width: 100%;
+        padding: 6px 10px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+      }
+    }
+  }
+
+  .tbbe-table-wrapper {
+    flex: 1;
+    overflow: auto;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      thead {
+        position: sticky;
+        top: 0;
+        background: #f9f9f9;
+        z-index: 2;
+
+        th {
+          text-align: left;
+          padding: 8px;
+          border-bottom: 1px solid #ccc;
+        }
+      }
+
+      tbody {
+        tr {
+          td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+          }
+        }
+      }
+    }
+  }
+  .col-stt {
+    width: 1%;
+    white-space: nowrap;
+    text-align: center;
+    font-weight: 500;
+  }
+  .tbbe-actions-th {
+    width: 1%;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .tbbe-actions-td {
+    text-align: center;
+    white-space: nowrap;
+    width: 1%;
+    .tbbe-btn-action {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .btn-add {
+      background: transparent;
+      color: #1976d2;
+
+      &:hover {
+        background: transparent;
+      }
+    }
+
+    /* Nút xóa - đỏ tươi */
+    .btn-delete {
+      background: transparent;
+      color: #d32f2f;
+
+      &:hover {
+        background: transparent;
+      }
+    }
+  }
+
+  .tbbe-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 14px;
+
+    .total-record {
+      font-weight: 500;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    select {
+      height: 32px;
+      width: 50px;
+      padding: 2px 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .btn-all {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .range {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      mat-icon {
+        font-size: 22px;
+      }
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .tbbe-table-wrapper {
+      overflow-x: auto;
+    }
+    table {
+      min-width: 600px;
+    }
+  }
+}
+
+.tbbe-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    padding-right: 40px;
+  }
+
+  .search-icon {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    color: #555;
+    cursor: pointer;
+  }
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  input,
+  select {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 14px;
+    transition: border 0.2s;
+  }
+
+  &.error {
+    input,
+    select {
+      border-color: red;
+    }
+  }
+
+  /* Optional: custom tooltip nếu không muốn dùng title */
+  .tbbe-error-tooltip {
+    position: absolute;
+    bottom: 100%; /* nằm trên input */
+    left: 0;
+    background: #c62828;
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.2s;
+    z-index: 10;
+  }
+
+  &:hover .tbbe-error-tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+}

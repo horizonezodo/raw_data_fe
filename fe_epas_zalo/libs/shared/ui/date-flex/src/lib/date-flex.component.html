@@ -1,0 +1,7 @@
+<mat-form-field appearance="outline" class="form-field">
+  <mat-label>{{ label }}</mat-label>
+  <input matInput [matDatepicker]="dp" (dateChange)="onDateChange($event)" [disabled]="isDisabled">
+  <mat-hint>{{ getDateFormatString() }}</mat-hint>
+  <mat-datepicker-toggle matIconSuffix [for]="dp"></mat-datepicker-toggle>
+  <mat-datepicker #dp></mat-datepicker>
+</mat-form-field>

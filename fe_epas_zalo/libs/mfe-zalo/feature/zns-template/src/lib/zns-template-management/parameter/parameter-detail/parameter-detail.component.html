@@ -1,0 +1,78 @@
+<ng-container *ngIf="!isView && !isEdit">
+  <div mat-dialog-title class="dialog-title">
+    <span class="text-tile">Cấu tạo giá trị tham số</span>
+  </div>
+</ng-container>
+<ng-container *ngIf="isEdit">
+  <div mat-dialog-title class="dialog-title">
+    <span class="text-tile">Cập nhật giá trị tham số</span>
+  </div>
+</ng-container>
+<form [formGroup]="formGroup">
+  <div class="form-content">
+    <div class="card tab-content">
+      <div class="card-body p-3">
+        <div class="row mb-3">
+          <label class="col-12 col-md-3 col-form-label-sm">Mã cấu tạo:</label>
+          <div class="col-md-9">
+            <input type="text" class="form-control form-control-sm" formControlName="maCtaoGtriTso" />
+            <errors-flex [control]="getControl('maCtaoGtriTso')" [label]="'Mã cấu tạo'">
+            </errors-flex>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label class="col-12 col-md-3 col-form-label-sm">Tên cấu tạo:</label>
+          <div class="col-md-9">
+            <input type="text" class="form-control form-control-sm" formControlName="tenCtaoGtriTso" />
+            <errors-flex [control]="getControl('tenCtaoGtriTso')" [label]="'Tên cấu tạo'">
+            </errors-flex>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label class="col-12 col-md-3 col-form-label-sm">Loại giá trị:</label>
+          <div class="col-md-9">
+            <select class="form-select form-select-sm" formControlName="loaiGiaTri">
+              <option *ngFor="let loaiGiaTri of listLoaiGiaTri" [value]="loaiGiaTri.value">
+                {{ loaiGiaTri.label }}
+              </option>
+            </select>
+            <errors-flex [control]="getControl('loaiGiaTri')" [label]="'Loại giá trị'">
+            </errors-flex>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label class="col-12 col-md-3 col-form-label-sm">Mục đích sử dụng:</label>
+          <div class="col-md-9">
+            <select class="form-select form-select-sm" formControlName="mdichSdung">
+              <option *ngFor="let mdichSdung of listMdichSdung" [value]="mdichSdung.value">
+                {{ mdichSdung.label }}
+              </option>
+            </select>
+            <errors-flex [control]="getControl('mdichSdung')" [label]="'Mục đích sử dụng'">
+            </errors-flex>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label class="col-12 col-md-3 col-form-label-sm">Cấu tạo:</label>
+          <div class="col-md-9">
+            <textarea type="text" class="form-control form-control-sm" formControlName="cthucCtaoGtriTso"
+              rows="5"></textarea>
+            <errors-flex [control]="getControl('cthucCtaoGtriTso')" [label]="'Cấu tạo'">
+            </errors-flex>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <ng-container *ngIf="!isView">
+      <btn class="w-80px" icon="save" color="primary" (onClick)="saveData()" [disabled]="formGroup.invalid"
+        [isLoading]="isLoading">Lưu
+      </btn>
+    </ng-container>
+    <btn class="w-80px" icon="cancel" color="secondary" (onClick)="closeModal()">
+      Đóng
+    </btn>
+  </div>
+</form>

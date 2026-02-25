@@ -1,0 +1,19 @@
+<div class="modal-container">
+  <div class="modal-header">Chọn người dùng</div>
+  <div class="modal-body hv-60 p-2">
+    <lib-tb-fe
+      [tbConfig]="tbConfig"
+      [dataTable]="userData"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [pageSize]="pageSize"
+      (selectedChange)="onSelectedChange($event)"
+    />
+  </div>
+  <div class="modal-footer">
+    <lib-btn customType="save" (clicked)="onAdd()">Chọn</lib-btn>
+    <lib-btn customType="back" (clicked)="closeModal()"> Quay lại </lib-btn>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <form [formGroup]="formGroup" class="modal-body p-2">
+    <div class="card m-2 mb-0 p-2">
+      <!-- ROW 1 -->
+      <div class="row">
+        <!-- MÃ LOẠI HÌNH KINH TẾ -->
+        <div class="col-md-6">
+          <lib-form-field label="Mã loại hình kinh tế" [labelWidth]="'150px'" [required]="true">
+            <input
+              type="text"
+              formControlName="economicTypeCode"
+              [ngClass]="{
+                'is-invalid':
+                  formGroup.get('economicTypeCode')?.invalid &&
+                  formGroup.get('economicTypeCode')?.touched,
+              }"
+            />
+          </lib-form-field>
+        </div>
+
+        <!-- TÊN LOẠI HÌNH KINH TẾ -->
+        <div class="col-md-6">
+          <lib-form-field
+            label="Tên loại hình kinh tế"
+            [labelWidth]="'150px'"
+            labelRight
+            [required]="true"
+          >
+            <input type="text" formControlName="economicTypeName" [disabled]="isView" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- ROW 2 -->
+      <div class="row">
+        <!-- MÃ CHI NHÁNH -->
+        <div class="col-md-6">
+          <lib-form-field label="Mã chi nhánh" [labelWidth]="'150px'" [required]="true">
+            <select formControlName="orgCode" [disabled]="isView">
+              @for (branch of organizations; track branch.orgCode) {
+                <option [value]="branch.orgCode">
+                  {{ branch.orgName }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+
+        <!-- TRẠNG THÁI -->
+        <div class="col-md-6">
+          <lib-form-field label="Trạng thái" [labelWidth]="'150px'" [required]="true" labelRight>
+            <select formControlName="isActive" [disabled]="isView">
+              <option [ngValue]=1>Hiệu lực</option>
+              <option [ngValue]=0>Hết hiệu lực</option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <!-- ROW 3: MÔ TẢ -->
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field label="Mô tả" [labelWidth]="'150px'">
+            <textarea formControlName="description" rows="5" [disabled]="isView"></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <!-- FOOTER -->
+  <div class="modal-footer d-flex gap-2">
+    @if (!isView) {
+      <lib-btn customType="save" (clicked)="onSubmit()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal(false)">Quay lại</lib-btn>
+  </div>
+</div>

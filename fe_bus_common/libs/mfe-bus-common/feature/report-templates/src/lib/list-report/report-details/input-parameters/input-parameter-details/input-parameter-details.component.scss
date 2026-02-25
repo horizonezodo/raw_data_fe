@@ -1,0 +1,65 @@
+
+  .form-container {
+    .form-content {
+      margin: 12px;
+
+      .form-check {
+        height: 34.42px;
+        display: flex;
+        align-items: center;
+        margin-left: 50px;
+
+        .form-check-input {
+          transform: scale(0.8);
+        }
+
+        .form-check-label {
+          margin-left: 4px;
+        }
+      }
+
+      .col-form-label-sm {
+        // letter-spacing: -0.3px;
+      }
+    }
+  }
+
+/* Chữ khi có giá trị */
+::ng-deep .ng-select.ng-select-disabled .ng-select-container .ng-value-label {
+  color: var(--bs-gray-500) !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  font-family: inherit !important;
+   padding-left: 0 !important; 
+}
+
+/* Áp dụng cho cả enable và disable */
+::ng-deep .ng-select .ng-select-container .ng-value-label {
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  font-family: inherit !important;
+  padding-left: 0 !important;
+}
+
+::ng-deep .ng-select.ng-select-disabled .ng-select-container .ng-value-label {
+  color: var(--bs-gray-500) !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  font-family: inherit !important;
+   padding-left: 0 !important; 
+}
+
+/* Placeholder */
+::ng-deep .ng-select.ng-select-disabled .ng-select-container .ng-placeholder {
+  color: var(--bs-gray-500) !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  font-family: inherit !important;
+   padding-left: 0 !important; 
+}
+
+

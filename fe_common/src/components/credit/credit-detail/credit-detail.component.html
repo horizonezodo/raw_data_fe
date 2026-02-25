@@ -1,0 +1,93 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+    <div class="card m-2 p-2">
+      <form [formGroup]="formCreditInst" [ngClass]="{disabled: isView}" class="p-2">
+        <div class="row mb-2">
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Mã tổ chức " for="creditInstCode" [control]="getControl('creditInstCode')" required>
+              <input type="text" id="creditInstCode" formControlName="creditInstCode" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-8 d-flex flex-column">
+            <lib-form-field label="Tên tổ chức " for="creditInstName" [control]="getControl('creditInstName')" required>
+              <input type="text" id="creditInstName" formControlName="creditInstName" />
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-8 d-flex flex-column">
+            <lib-form-field label="Địa chỉ " for="address" [control]="getControl('address')" required>
+              <input type="text" id="address" formControlName="address" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Trạng thái " for="isDelete" [control]="getControl('isDelete')" required>
+              <select id="isDelete" formControlName="isDelete">
+                <option value="1">Hiệu lực</option>
+                <option value="0">Hết hiệu lực</option>
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Tên viết tắt " for="creditInstShortName" [control]="getControl('creditInstShortName')">
+              <input type="text" id="creditInstShortName" formControlName="creditInstShortName" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Số điện thoại " for="phoneNumber" [control]="getControl('phoneNumber')">
+              <input type="tel"
+                     inputmode="numeric"
+                     pattern="[0-9]{0,15}"
+                     maxlength="15" id="phoneNumber" formControlName="phoneNumber" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Email " for="email" [control]="getControl('email')">
+              <input type="email" id="email" formControlName="email" />
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Số giấy phép " for="licenseNo" [control]="getControl('licenseNo')">
+              <input type="text" id="licenseNo" formControlName="licenseNo" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Ngày cấp " for="licenseDate" [control]="getControl('licenseDate')">
+              <input type="date" id="licenseDate" formControlName="licenseDate" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Mã số thuế " for="taxCode" [control]="getControl('taxCode')">
+              <input type="tel"
+                     inputmode="numeric"
+                     pattern="[0-9]{0,15}"
+                     maxlength="15" id="taxCode" formControlName="taxCode" />
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <lib-form-field label="Website " for="website" [control]="getControl('website')">
+            <input type="text" id="website" formControlName="website" />
+          </lib-form-field>
+        </div>
+        <div class="row">
+          <lib-form-field label="Ghi chú " for="description" [control]="getControl('description')">
+            <input type="text" id="description" formControlName="description" />
+          </lib-form-field>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (click)="onSubmit()" (keydown.enter)="onSubmit()" (keydown.space)="onSubmit()" [tabIndex]="0"> Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (click)="closeModal(false)" (keydown.enter)="closeModal(false)" (keydown.space)="closeModal(false)" [tabIndex]="0"> Quay lại</lib-btn>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<!--<lib-card-flex [title]="'Danh sách Role Mapping'">-->
+<table-flex
+        [title]="title"
+        [subtitle]="subtitle"
+        [data]="roleData"
+        [columns]="columns"
+        [options]="options"
+        [addText]="'Assign role'"
+        [deleteAllText]="'UnAssign'"
+        (addClick)="assign()"
+        (deleteAll)="unAssign($event)"
+        [isLoading]="isLoading"
+>
+</table-flex>
+<!--</lib-card-flex>-->

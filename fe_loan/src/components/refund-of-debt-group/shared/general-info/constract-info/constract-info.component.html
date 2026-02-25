@@ -1,0 +1,257 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"> </lib-title-flex>
+<form [formGroup]="formContractInfo" class="p-2">
+  <div class="col-md-12">
+    <div class="row">
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Loại nợ'"
+          [control]="getControl('debtType')"
+          required
+          [errorMap]="{ required: 'Loại nợ là bắt buộc' }"
+        >
+          <select id="debtType" formControlName="debtType">
+            @for (x of listDebtType; track x.commonCode) {
+              <option [value]="x.commonCode">
+                {{ x.commonName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-6 mb-1">
+        <lib-form-field
+          [labelWidth]="'100px'"
+          [label]="'Nguyên nhân'"
+          [control]="getControl('reason')"
+          required
+          labelRight
+          [errorMap]="{ required: 'Nguyên nhân là bắt buộc' }"
+        >
+          <select id="reason" formControlName="reason">
+            @for (x of listReason; track x.commonCode) {
+              <option [value]="x.commonCode">
+                {{ x.commonName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Số dư hiện tại'"
+          [control]="getControl('currentBalance')"
+          readonly
+        >
+          <input
+            id="currentBalance"
+            class="text-end"
+            libNumberFormatDirective
+            type="text"
+            formControlName="currentBalance"
+          />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'100px'"
+          [label]="'Nợ gốc quá hạn'"
+          [control]="getControl('overduePrincipal')"
+          readonly
+          labelRight
+        >
+          <input
+            id="overduePrincipal"
+            class="text-end"
+            libNumberFormatDirective
+            type="text"
+            formControlName="overduePrincipal"
+          />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'125px'"
+          labelRight
+          [label]="'Nợ gốc trong hạn'"
+          [control]="getControl('normalPrincipal')"
+          readonly
+          labelRight
+        >
+          <input
+            id="normalPrincipal"
+            class="text-end"
+            libNumberFormatDirective
+            type="text"
+            formControlName="normalPrincipal"
+          />
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'Nhóm nợ hiện tại'"
+          [control]="getControl('currentDebtGroup')"
+        >
+          <select id="currentDebtGroup" formControlName="currentDebtGroup">
+            @for (x of listDebtGroup; track x.commonCode) {
+              <option [value]="x.commonCode">
+                {{ x.commonName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'100px'"
+          [label]="'Nhóm nợ mới'"
+          labelRight
+          [control]="getControl('newDebtGroup')"
+        >
+          <select id="newDebtGroup" formControlName="newDebtGroup">
+            @for (x of listDebtGroup; track x.commonCode) {
+              <option [value]="x.commonCode">
+                {{ x.commonName }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'125px'"
+          labelRight
+          [label]="'Lãi phải thu nội bảng'"
+          [control]="getControl('interestInBalance')"
+        >
+          <input
+            id="interestInBalance"
+            class="text-end"
+            libNumberFormatDirective
+            type="text"
+            formControlName="interestInBalance"
+          />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'145px'"
+          [label]="'Lãi phải thu ngoại bảng'"
+          labelRight
+          [control]="getControl('interestOffBalance')"
+        >
+          <input
+            id="interestOffBalance"
+            class="text-end"
+            libNumberFormatDirective
+            type="text"
+            formControlName="interestOffBalance"
+          />
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row mt-1">
+      <div class="col-md-12 mb-1 checkbox-deposit">
+        <input type="checkbox" id="confirmAdjustment" formControlName="confirmAdjustment" />
+        <label for="confirmAdjustment">Xác nhận điều chỉnh nhóm nợ</label>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'150px'"
+          [label]="'DPCT phải trích'"
+          [control]="getControl('provisionRequired')"
+        >
+          <input
+            id="provisionRequired"
+            class="text-end"
+            libNumberFormatDirective
+            type="text"
+            formControlName="provisionRequired"
+          />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'100px'"
+          [label]="'DPCT đã trích'"
+          labelRight
+          [control]="getControl('provisionAllocated')"
+        >
+          <input
+            id="provisionAllocated"
+            class="text-end"
+            libNumberFormatDirective
+            type="text"
+            formControlName="provisionAllocated"
+          />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-3 mb-1">
+        <lib-form-field
+          [labelWidth]="'125px'"
+          [label]="'DPCT hoàn nhập'"
+          labelRight
+          [control]="getControl('provisionReversed')"
+        >
+          <input
+            id="provisionReversed"
+            class="text-end"
+            libNumberFormatDirective
+            type="text"
+            formControlName="provisionReversed"
+          />
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 mb-1">
+      <lib-form-field
+        [labelWidth]="'150px'"
+        [label]="'Tổng tiền GD'"
+        [control]="getControl('totalTransactionAmount')"
+      >
+        <input
+          id="totalTransactionAmount"
+          class="text-end"
+          libNumberFormatDirective
+          type="text"
+          formControlName="totalTransactionAmount"
+        />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 mb-1">
+      <lib-form-field
+        [labelWidth]="'150px'"
+        [label]="'Diễn giải'"
+        [control]="getControl('description')"
+      >
+        <textarea id="description" formControlName="description" rows="3"></textarea>
+      </lib-form-field>
+    </div>
+  </div>
+</form>

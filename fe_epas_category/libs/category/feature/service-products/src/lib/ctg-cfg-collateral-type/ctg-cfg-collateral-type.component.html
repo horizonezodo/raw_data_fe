@@ -1,0 +1,28 @@
+
+<lib-title-flex [title]="title" [subtitle]="subtitle">
+  <div title-button>
+    <div class="lib-title-button">
+      <btn customType="add"  (onClick)="onAdd()">
+        Thêm mới
+      </btn>
+    </div>
+  </div>
+</lib-title-flex>
+<div class="border-top p-2 pb-0 card-table">
+  <div class="table-be-flex">
+    <custom-lib-tb-be
+      [tbConfig]="tbConfig"
+      [dataTable]="tabelData"
+      [columns]="columns"
+      [actions]="actions"
+      [isLoading]="isLoading"
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [customHeightTable]="'table-not-search '"
+      (downloadExcel)="downloadExcel($event)"
+      (searchChanged)="onSearchChanged($event)"
+      (rowDoubleClick)="onView($event)"
+    />
+  </div>
+</div>

@@ -1,0 +1,49 @@
+.tree-view {
+  font-family: 'Roboto', sans-serif;
+  * {
+    list-style: none !important;
+  }
+  padding-left: 0;
+
+  ul {
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    list-style-type: none;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    transition: background 0.2s;
+    color: #000000;
+
+    &.parent {
+      font-weight: 500;
+    }
+
+    &:hover {
+      background-color: #f0f0f0;
+    }
+
+    &.active {
+      background-color: #1976d2;
+      color: white;
+      font-weight: 500;
+    }
+  }
+
+  .icon,
+  .icon-placeholder {
+    width: 24px;
+    min-width: 24px;
+    display: inline-block;
+  }
+}

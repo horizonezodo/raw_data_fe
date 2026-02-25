@@ -1,0 +1,39 @@
+<div class="month-wrapper">
+  <div class="month-title">{{ monthName }}</div>
+
+  <table class="calendar-table">
+    <thead>
+    <tr>
+      @for (w of getVisibleWeekdays(); track w) {
+        <th>{{ w }}</th>
+      }
+    </tr>
+    </thead>
+
+    <tbody>
+      @for (week of weeks; track $index) {
+        <tr>
+          @for (day of getVisibleWeekRow(week); track $index) {
+            <td>
+              <div class="day-wrapper">
+                <div
+                  class="day"
+                  [ngClass]="{
+                    'weekend': isWeekendHoliday(day),
+                    'public-holiday': !isWorkingOverride(day) && isPublicHoliday(day),
+                    'working-override': isWorkingOverride(day)
+                  }"
+                  (keydown.enter)="onDayDoubleClick(day)"
+                  (dblclick)="onDayDoubleClick(day)"
+                  (click)="onDayDoubleClick(day)"
+                >
+                  {{ day?.date ?? '' }}
+                </div>
+              </div>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

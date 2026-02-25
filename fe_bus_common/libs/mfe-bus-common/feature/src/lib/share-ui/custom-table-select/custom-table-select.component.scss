@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+table {
+  width: 90%;
+  padding: 0;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: scroll;
+  overflow-y: hidden;
+}
+
+.mat-mdc-header-row {
+  background-color: whitesmoke;
+  color: black;
+  height: 40px;
+}
+
+::ng-deep .mat-sort-header-arrow {
+  color: black;
+}
+
+::ng-deep.mat-mdc-form-field-subscript-wrapper {
+  height: 5px;
+}
+
+.mat-mdc-row {
+  height: 35px;
+}
+
+.mat-mdc-row:nth-child(even) {
+  height: 35px;
+  background-color: whitesmoke;
+}
+
+.mat-cell {
+  padding-top: 15px;
+  text-align: center;
+}
+
+
+.search-icon {
+  font-size: 2rem !important;
+  height: 2rem !important;
+  position: fixed;
+  top: 10px;
+  right: 4px;
+
+}
+
+@media (min-width: 740px) {
+.grid-row {
+  position: relative;
+  padding: 0 5px 0 10px;
+}
+
+.button-group {
+  display: flex;
+  position: absolute;
+  right: 20px;
+  bottom: 7px;
+}
+}
+
+.grid-col:nth-child(1) {
+  padding-right: 50px;
+}
+
+.grid-row {
+  padding: 0 5px 0 10px;
+}
+
+.button-group {
+  display: flex;
+  margin-bottom: 5px;
+}
+
+.hide {
+  display: none;
+}
+
+::ng-deep.mat-sort-header-container {
+  min-width: 90px;
+}
+
+::ng-deep .custom-header {
+  display: block;
+  width: 100%;
+  align-items: center;
+  text-align: left;
+}
+
+::ng-deep .mat-sort-header-container {
+  width: 100% !important;
+}
+
+.action-button.mat-mdc-icon-button.mat-mdc-button-base {
+  --mdc-icon-button-state-layer-size: 32px;
+}
+
+.mat-action {
+  width: 120px;
+}
+
+::ng-deep.action-button.mat-mdc-icon-button
+.mat-mdc-button-persistent-ripple::before {
+  top: 10px;
+  left: 10px;
+}
+
+::ng-deep.mat-mdc-text-field-wrapper {
+  height: 40px !important;
+}
+
+::ng-deep a {
+  text-decoration: none;
+  color: #007bff;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+::ng-deep a:hover {
+  color: rgba(213, 16, 47, 0.82);
+  cursor: pointer;
+}
+
+.mat-mdc-form-field-input-control.mat-mdc-form-field-input-control {
+  position: relative;
+  bottom: 6px !important;
+}
+
+.py-3 {
+  padding-top: 0.5rem !important;
+}
+
+.mat-elevation-z8 {
+  margin-left: 15px;
+  margin-right: 15px;
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+  background-color: #fff !important;
+}
+
+.check {
+  padding-right: 0 !important;
+
+  mat-icon {
+    color: #007BFF;
+    font-weight: bold !important;
+}
+}
+
+
+.mat-mdc-form-field {
+  padding-left: 2px;
+}
+
+.example-container {
+  height: calc(100vh - 377px);
+  min-height: 0;
+  max-width: 100%;
+  overflow: auto;
+}
+

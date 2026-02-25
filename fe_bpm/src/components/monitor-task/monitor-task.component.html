@@ -1,0 +1,133 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subtitle">
+    <div title-button>
+      <div class="d-flex gap-2">
+        <lib-btn icon="replay" bgColorHex="#007bff" colorTextHex="#ffffff" (click)="onResume()"
+                 (keydown.enter)="onResume()"
+                 (keydown.space)="onResume()">
+          Resume
+        </lib-btn>
+        <lib-btn
+          icon="hide_source"
+          bgColorHex="#007bff"
+          colorTextHex="#ffffff"
+          (click)="onSuspend()"
+          (keydown.enter)="onSuspend()"
+          (keydown.space)="onSuspend()"
+        >
+          Suspend
+        </lib-btn>
+        <lib-btn icon="person" bgColorHex="#007bff" colorTextHex="#ffffff" (click)="onAssign()" (keydown.enter)="onAssign()"
+                 (keydown.space)="onAssign()">
+          Assign to
+        </lib-btn>
+      </div>
+    </div>
+  </lib-title-flex>
+</div>
+<form class="p-2 pb-0" [formGroup]="formGroup">
+  <mat-accordion>
+    <mat-expansion-panel [expanded]="false">
+      <mat-expansion-panel-header> Tìm kiếm nâng cao</mat-expansion-panel-header>
+      <div class="mt-1">
+        <div class="row mb-1">
+          <div class="col-md-4">
+            <lib-form-field label="Mã tác vụ" [labelWidth]="'150px'">
+              <input placeholder="Nhập mã tác vụ" formControlName="taskId" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Mã phương án" [labelWidth]="'150px'">
+              <input placeholder="Nhập mã phương án" formControlName="processInstanceCode" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="ID quy trình" [labelWidth]="'150px'" labelRight>
+              <input placeholder="Nhập ID quy trình" formControlName="procInstId_" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-1">
+          <div class="col-md-4">
+            <lib-form-field label="Từ ngày tạo" [labelWidth]="'150px'">
+              <input
+                type="date"
+                placeholder="Nhập từ ngày tạo"
+                formControlName="createdDateStart"
+              />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Đến ngày tạo" [labelWidth]="'150px'">
+              <input type="date" placeholder="Nhập đến ngày tạo" formControlName="createdDateEnd" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Trạng thái" [labelWidth]="'150px'" labelRight>
+              <input placeholder="Nhập trạng thái" formControlName="businessStatus" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row mb-1">
+          <div class="col-md-4">
+            <lib-form-field label="Từ ngày hoàn thành" [labelWidth]="'150px'">
+              <input
+                type="date"
+                placeholder="Nhập từ ngày hoàn thành"
+                formControlName="taskUpdateTimeStart"
+              />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4">
+            <lib-form-field label="Đến ngày hoàn thành" [labelWidth]="'150px'">
+              <input
+                type="date"
+                placeholder="Nhập đến ngày hoàn thành"
+                formControlName="taskUpdateTimeEnd"
+              />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="search-action">
+          <lib-btn
+            colorTextHex="#ffffff"
+            icon="search"
+            bgColorHex="#007bff"
+            (click)="onSearchAdvance()"
+            (keydown.enter)="onSearchAdvance()"
+            (keydown.space)="onSearchAdvance()"
+          >
+            Tìm kiếm
+          </lib-btn>
+          <lib-btn
+            colorTextHex="#ffffff"
+            icon="autorenew"
+            bgColorHex="#dc3545"
+            (click)="onRefresh()"
+            (keydown.enter)="onRefresh()"
+            (keydown.space)="onRefresh()"
+          >
+            Làm mới
+          </lib-btn>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</form>
+
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="dataTable"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalItems"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    (searchChanged)="onSearchChanged($event)"
+    (selectedChange)="onSelectedChange($event)"
+  />
+</div>

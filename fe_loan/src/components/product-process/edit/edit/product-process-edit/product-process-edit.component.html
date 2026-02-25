@@ -1,0 +1,27 @@
+<lib-bpm-tabs
+  title="Chỉnh sửa thông tin sản phẩm"
+  [bpmData]="bpmData"
+  [businessTabs]="visibleBusinessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="productBaseService.downloadFile.bind(productBaseService)"
+  [mode]="'edit'"
+  [bpmActionConfig]="bpmActionConfig"
+  [showAudit]="false"
+  [showActivityLog]="true"
+  (taskFilesChange)="onTaskFilesChange($event)"
+  (deletedFileIdsChange)="onDeletedFileIdsChange($event)"
+  (tabChange)="handleTabChange($event)"
+>
+  <ng-template>
+    <app-general-info
+      [formBasicInfo]="formBasicInfo"
+      [isView]="false"
+      [expandAll]="true"
+      [auditMode]="auditMode"
+      [initialDetails]="initialDetails"
+    />
+  </ng-template>
+  <ng-template>
+    <app-product-audit-change [dataAuditBe]="dataAuditBe" />
+  </ng-template>
+</lib-bpm-tabs>

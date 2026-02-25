@@ -1,0 +1,12 @@
+<div class="card h-100">
+  <div class="card-header">
+    <div class="card-title">Thông tin khách hàng quan hệ</div>
+    @if (!isDisabled) {
+    <lib-btn customType="add" (clicked)="onAdd()">Thêm mới</lib-btn>
+    }
+  </div>
+  <div class="card-body">
+    <lib-tb-fe [tbConfig]="tbConfig" [dataTable]="dataTable" [columns]="columns" [isLoading]="isLoading"
+      [actions]="actions" (rowDoubleClick)="onView($event)"/>
+  </div>
+</div>

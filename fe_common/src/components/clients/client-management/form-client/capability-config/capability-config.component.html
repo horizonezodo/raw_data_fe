@@ -1,0 +1,54 @@
+<form [formGroup]="formGroup">
+  <div mat-dialog-content class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-lg-3 col-md-3 col-sm-12">
+        <div class="form-label">Client authentication:</div>
+      </div>
+      <div class="col-lg-9 col-md-9 col-sm-12">
+        <mat-slide-toggle
+          [checked]="!formGroup.get('publicClient')?.value"
+          (change)="togglePublicClient($event.checked)">
+          {{publicClientLabel}}
+        </mat-slide-toggle>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-lg-3 col-md-3 col-sm-12">
+        <div class="form-label">Authorization:</div>
+      </div>
+      <div class="col-lg-9 col-md-9 col-sm-12">
+        <mat-slide-toggle formControlName="authorizationServicesEnabled"
+                          [checked]="formGroup.get('authorizationServicesEnabled')?.value"
+                          (change)="toggleAuthorization($event.checked)">
+          {{authorizationLabel}}
+        </mat-slide-toggle>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-lg-3 col-md-3 col-sm-12">
+        <div class="form-label">Authentication flow:</div>
+      </div>
+      <div class="col-lg-4 col-md-4 col-sm-12">
+        <mat-checkbox formControlName="standardFlowEnabled">Standard flow
+        </mat-checkbox>
+      </div>
+      <div class="col-lg-5 col-md-5 col-sm-12">
+        <mat-checkbox formControlName="directAccessGrantsEnabled">Direct access grants
+        </mat-checkbox>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-lg-3 col-md-3 col-sm-12">
+      </div>
+      <div class="col-lg-4 col-md-4 col-sm-12">
+        <mat-checkbox formControlName="implicitFlowEnabled">Implicit flow
+        </mat-checkbox>
+      </div>
+      <div class="col-lg-5 col-md-5 col-sm-12">
+        <mat-checkbox formControlName="serviceAccountsEnabled">Service accounts roles
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+</form>
+

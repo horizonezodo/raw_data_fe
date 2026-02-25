@@ -1,0 +1,38 @@
+<form [formGroup]="formGroup">
+  <h3 mat-dialog-title class="dialog-title">Tạo mới Group</h3>
+
+  <div mat-dialog-content class="grid wide">
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="groupName" class="custom-label required">Group name:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="groupName" formControlName="groupName" >
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('groupName')"
+          [label]="'Tên group'">
+        </errors-flex>
+      </div>
+    </div>
+  </div>
+</form>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Cancel'"
+    [tooltip]="'Cancel'"
+    [icon]="'close'"
+    [size]="'medium'"
+    (onClick)="closeModal()"
+  ></button-flex>
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Thêm mới'"
+      [tooltip]="'Thêm mới'"
+      [icon]="'save'"
+      [size]="'medium'"
+      [color]="'primary'"
+      (onClick)="saveData()"
+      [disabled]=formGroup.invalid
+    ></button-flex>
+</div>

@@ -1,0 +1,195 @@
+<form class="login-form" [formGroup]="loginForm" novalidate="novalidate" (ngSubmit)="submit()">
+  <!-- Tenant Selection -->
+  @if (isShowTenant) {
+    <div class="form-field" #tenantWrapper>
+      @if (!isTenantValid || isEditingTenant) {
+        <!-- Edit mode: Show label and input -->
+        <div class="tenant-label-wrapper">
+          <label class="form-label" for="tenant">Mã đơn vị</label>
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="cancelTenantEdit(); $event.stopPropagation()"
+          >
+            Hủy thay đổi
+          </button>
+        </div>
+        <div class="tenant-input-wrapper">
+          <mat-icon class="input-icon">business</mat-icon>
+          <input
+            id="tenant"
+            type="text"
+            [(ngModel)]="tenantInput"
+            [ngModelOptions]="{ standalone: true }"
+            (input)="onTenantInput($event)"
+            [ngClass]="{
+              error: tenantError,
+            }"
+            placeholder="Nhập mã đơn vị"
+          />
+          <button
+            type="button"
+            class="tenant-action-btn"
+            (click)="handleTenantAction()"
+            [disabled]="isTenantChecking"
+            title="Xác nhận đơn vị"
+          >
+            @if (isTenantChecking) {
+              <svg
+                class="spinner"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                  opacity="0.25"
+                />
+                <path
+                  d="M10 2a8 8 0 018 8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            } @else {
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M16.6663 5L7.49967 14.1667L3.33301 10"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+          </button>
+        </div>
+        @if (tenantError) {
+          <span class="error-message">{{ tenantError }}</span>
+        }
+      } @else {
+        <!-- Display mode: Show tenant info -->
+        <div class="tenant-display">
+          <mat-icon class="tenant-icon">business</mat-icon>
+          <div class="tenant-info">
+            @if (tenantInput && tenantInput.trim() !== '') {
+              <div class="tenant-label">ĐANG TRUY CẬP ĐƠN VỊ</div>
+              <div class="tenant-name">
+                @if (tenantName) {
+                  {{ tenantName }} ({{ tenantInput }})
+                } @else {
+                  {{ tenantInput }}
+                }
+              </div>
+            } @else {
+              <div class="tenant-label">ĐANG TRUY CẬP</div>
+              <div class="tenant-name host-name">HOST</div>
+            }
+          </div>
+          <div class="change-link" (click)="startTenantEdit()">Thay đổi</div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Username -->
+  <div class="form-field">
+    <label class="form-label" for="username"> Tên đăng nhập </label>
+    <div class="input-wrapper">
+      <mat-icon class="input-icon">person</mat-icon>
+      <input
+        id="username"
+        [ngClass]="{
+          error: loginForm.get('username')?.touched && loginForm.get('username')?.invalid,
+        }"
+        type="text"
+        name="username"
+        formControlName="username"
+        placeholder="Nhập tên người dùng"
+        autocomplete="off"
+      />
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="form-field">
+    <label class="form-label" for="password"> Mật khẩu</label>
+    <div class="input-wrapper">
+      <mat-icon class="input-icon">lock</mat-icon>
+      <input
+        id="password"
+        [ngClass]="{
+          error: loginForm.get('password')?.touched && loginForm.get('password')?.invalid,
+        }"
+        type="password"
+        name="password"
+        formControlName="password"
+        placeholder="Nhập mật khẩu"
+        autocomplete="off"
+      />
+    </div>
+    <div class="link-wrapper">
+      <a routerLink="/auth/forgot-password">Quên mật khẩu?</a>
+    </div>
+  </div>
+
+  <!-- Captcha -->
+  @if (isShowCaptcha) {
+    <app-captcha #captchaRef />
+  }
+
+  <!-- Remember me -->
+  <div class="form-checkbox">
+    <label>
+      <input type="checkbox" />
+      <span>Lưu thông tin</span>
+    </label>
+  </div>
+
+  <!-- Submit -->
+  <div class="form-submit">
+    <button type="submit" class="btn-primary" [disabled]="isLoading || !canSubmit">
+      @if (isLoading) {
+        <output class="spinner" aria-hidden="true"></output>
+      }
+      @if (!isLoading) {
+        <span>Đăng nhập</span>
+      }
+    </button>
+    @if (isShowSSO) {
+      <div class="divider">
+        <span>Hoặc</span>
+      </div>
+      <button type="button" class="btn-sso" (click)="handleLoginWithSSO()">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 16 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M8 1.333L2.667 3.333v3.334c0 3.333 2.333 6.466 5.333 7.333 3-0.867 5.333-4 5.333-7.333V3.333L8 1.333z"
+            fill="currentColor"
+          />
+        </svg>
+        <span>Đăng nhập với SSO</span>
+      </button>
+    }
+  </div>
+</form>

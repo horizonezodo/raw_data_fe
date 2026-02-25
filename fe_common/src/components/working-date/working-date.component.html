@@ -1,0 +1,112 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"></lib-title-flex>
+<div class="modal-content p-2">
+  <div class="header-content p-1">
+    <div class="card p-0">
+      <div class="card-header">
+        Tìm kiếm
+      </div>
+
+      <form [formGroup]="formGroup" class="row pt-3 mb-2 form-row-equal">
+        <div class="col-md-5">
+          <lib-form-field
+            label="Chi nhánh"
+            for="orgCode"
+            [control]="getControl('orgCode')"
+            [labelWidth]="'90px'"
+            labelRight
+          >
+            <select id="orgCode" formControlName="orgCode" (change)="loadCalendar()">
+              @for (org of organizations; track org.orgCode) {
+                <option [value]="org.orgCode">{{ org.orgName }}</option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <lib-form-field label="Tháng" [labelWidth]="'50px'" labelRight>
+            <select formControlName="selectedMonth" (change)="loadCalendar()">
+              @for (m of monthList; track m) {
+                <option [value]="m">
+                  {{ m === 'all' ? 'Tất cả' : m }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-2">
+          <lib-form-field label="Năm" [labelWidth]="'44px'" labelRight>
+            <select formControlName="selectedYear" (change)="loadCalendar()">
+              @for (y of years; track y) {
+                <option [value]="y">{{ y }}</option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-3 d-flex align-items-center">
+          <label
+            class="form-label"
+            for="weekend-dummy"
+            style="width: 70px; margin-bottom: 0;"
+          >
+            Cuối tuần:
+          </label>
+          <input
+            id="weekend-dummy"
+            type="checkbox"
+            hidden
+            aria-hidden="true"
+            tabindex="-1"
+          />
+
+          <div class="d-flex align-items-center gap-2">
+            <mat-checkbox
+              formControlName="showSaturday"
+              (change)="loadCalendar()"
+            >
+              Thứ 7
+            </mat-checkbox>
+
+            <mat-checkbox
+              formControlName="showSunday"
+              (change)="loadCalendar()"
+            >
+              Chủ nhật
+            </mat-checkbox>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-body p-1">
+    <div class="card-header d-flex align-items-center justify-content-between mb-2 pb-1">
+      <span class="card-title fw-bold">Thông tin chi tiết lịch làm việc</span>
+      <lib-btn class="pt-1" customType="add" (clicked)="onAdd()">Khởi tạo lịch năm</lib-btn>
+    </div>
+
+    <div class="calendar-scroll">
+
+      @for (m of months; track m) {
+        @if ((calendarData[m] ?? []).length > 0) {
+          <app-calendar-vn
+            [year]="formGroup.get('selectedYear')?.value"
+            [month]="m"
+            [workingDates]="calendarData[m] ?? []"
+            [showSaturday]="formGroup.get('showSaturday')?.value"
+            [showSunday]="formGroup.get('showSunday')?.value"
+            [holidayDates]="holidayDates"
+            (dayClicked)="clientView($event)"
+          ></app-calendar-vn>
+        }
+      }
+
+      @if (allMonthsEmpty()) {
+        <div class="empty-message">
+          Không có dữ liệu lịch làm việc để hiển thị.
+        </div>
+      }
+    </div>
+  </div>
+</div>

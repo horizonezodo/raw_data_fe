@@ -1,0 +1,24 @@
+<lib-title-flex [title]="title"></lib-title-flex>
+<table-be-flex
+        [data]="data"
+        [columns]="columns"
+        [options]="options"
+        [pageSize]="pageSize"
+        [isLoading]="isLoading"
+        [totalItems]="totalItems"
+        (searchItems)="onSearchAll($event)"
+        (pageChange)="onPageChange($event)"
+        (selectionChange)= "onSelectRow($event)"
+        (addClick)="onAdd()"
+        [addText]="'Chọn'"
+        [deleteAllText]="'Đóng'"
+        (deleteAll)="closeModal()"
+        [iconDelete]="'close'"
+>
+
+</table-be-flex>
+<!--<div class="form-footer">-->
+<!--    <btn class="w-80px" icon="cancel" color="secondary" (onClick)="closeModal()">-->
+<!--        Đóng-->
+<!--    </btn>-->
+<!--</div>-->

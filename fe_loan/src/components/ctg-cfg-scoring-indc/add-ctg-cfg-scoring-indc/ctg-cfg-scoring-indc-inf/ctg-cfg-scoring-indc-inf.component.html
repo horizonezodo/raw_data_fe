@@ -1,0 +1,124 @@
+<div class="modal-container">
+  <div class="modal-body">
+    <form [formGroup]="form" class="p-2">
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Mã chỉ tiêu"
+            for="indicatorCode"
+            labelWidth="150px"
+            [control]="getControl('indicatorCode')"
+            [errorMap]="{
+              codeExists: 'Mã chỉ tiêu đã tồn tại',
+              required: ' Mã chỉ tiêu là bắt buộc',
+            }"
+            required
+          >
+            <input
+              type="text"
+              id="indicatorCode"
+              [ngClass]="{ disabled: isEdit }"
+              formControlName="indicatorCode"
+              (blur)="checkCode()"
+            />
+          </lib-form-field>
+        </div>
+        <div class="col-md-6">
+          <lib-form-field
+            label="Trọng số (%) "
+            for="weightScore"
+            labelWidth="150px"
+            labelRight
+            [control]="getControl('weightScore')"
+            required
+          >
+            <input
+              type="text"
+              libNumberFormatDirective
+              id="weightScore"
+              formControlName="weightScore"
+            />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Tên chỉ tiêu"
+            for="indicatorName"
+            labelWidth="150px"
+            [control]="getControl('indicatorName')"
+            required
+          >
+            <input type="text" id="indicatorName" formControlName="indicatorName" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            label="Kiểu điều khiển"
+            for="controlType"
+            labelWidth="150px"
+            [control]="$any(getControl('controlType'))"
+            required
+          >
+            <select class="form-select form-select-sm" formControlName="controlType">
+              <option
+                *ngFor="let organization of lstControlltype"
+                [value]="organization.commonCode"
+              >
+                {{ organization.commonName }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field
+            label="Kiểu dữ liệu"
+            for="dataType"
+            labelWidth="150px"
+            labelRight
+            [control]="getControl('dataType')"
+            required
+          >
+            <select class="form-select form-select-sm" formControlName="dataType">
+              <option *ngFor="let organization of lsDataType" [value]="organization.key">
+                {{ organization.value }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="SQL"
+            labelWidth="150px"
+            for="sqlExecute"
+            [control]="getControl('sqlExecute')"
+          >
+            <textarea id="sqlExecute" formControlName="sqlExecute" rows="3"></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Mô tả"
+            labelWidth="150px"
+            for="description"
+            [control]="getControl('description')"
+          >
+            <textarea id="description" formControlName="description" rows="3"></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

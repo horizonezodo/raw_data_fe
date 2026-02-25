@@ -1,0 +1,94 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <div class="modal-body">
+    <div class="container-form-search">
+      <input
+        type="text"
+        class="input-form-search"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        [placeholder]="searchPlaceholder"
+        autocomplete="off"
+      />
+      @if (searchTerm !== '') {
+        <mat-icon
+          class="icon-search"
+          (click)="clearSearch()"
+          (keydown.enter)="clearSearch()"
+          (keydown.space)="clearSearch()"
+          tabindex="0"
+        >
+          close
+        </mat-icon>
+      } @else {
+        <mat-icon class="icon-search">search</mat-icon>
+      }
+    </div>
+
+    <!-- Filter and Preview Section -->
+    <div class="filter-preview-section">
+      <div class="category-chips">
+        <button
+          type="button"
+          class="chip-btn"
+          [class.active]="selectedCategory === 'All'"
+          (click)="selectCategory('All')"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          class="chip-btn"
+          [class.active]="selectedCategory === 'Popular'"
+          (click)="selectCategory('Popular')"
+        >
+          Popular
+        </button>
+      </div>
+
+      @if (selectedIcon) {
+        <div class="selected-preview">
+          <span class="preview-label">Đã chọn:</span>
+          <div class="preview-icon">
+            <span class="material-symbols-outlined">{{ selectedIcon }}</span>
+            <span class="preview-name">{{ selectedIcon }}</span>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (filteredIcons.length > 0) {
+      <!-- Icon Grid -->
+      <div class="icon-grid p-2 mb-2">
+        @for (icon of filteredIcons; track icon.name) {
+          <div
+            class="icon-item"
+            [class.selected]="isIconSelected(icon.name)"
+            (click)="selectIcon(icon)"
+            [title]="icon.name"
+          >
+            <span class="material-symbols-outlined">{{ icon.name }}</span>
+            <span class="icon-name">{{ icon.name }}</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <!-- Empty State -->
+      <div class="empty-state">
+        <mat-icon class="empty-icon">search_off</mat-icon>
+        <p>Không tìm thấy icon nào</p>
+        <p class="empty-hint">Thử tìm kiếm với từ khóa khác</p>
+      </div>
+    }
+  </div>
+
+  <div class="modal-footer">
+    <lib-btn customType="complete" [disabled]="!canConfirm" (clicked)="onConfirm()">{{
+      confirmText
+    }}</lib-btn>
+    <lib-btn customType="back" (clicked)="onCancel()">{{ cancelText }}</lib-btn>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<h3 mat-dialog-title class="dialog-title">Add member</h3>
+<div mat-dialog-content class="grid wide">
+  <table-flex
+    [data]=userData
+    [columns]= columns
+    [options]="options"
+    [isLoading]= isLoading>
+  </table-flex>
+</div>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Cancel'"
+    [tooltip]="'Cancel'"
+    [icon]="'close'"
+    [size]="'medium'"
+    (onClick)="closeModal()"
+  ></button-flex>
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Add'"
+    [tooltip]="'Add'"
+    [icon]="'add'"
+    [size]="'medium'"
+    [color]="'primary'"
+    (onClick)="addMembers()"
+  ></button-flex>
+</div>
+

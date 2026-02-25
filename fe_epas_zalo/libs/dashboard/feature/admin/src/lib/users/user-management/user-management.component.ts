@@ -1,0 +1,10 @@
+import {Component, Input} from '@angular/core';
+
+@Component({
+  selector: 'lib-user-management',
+  templateUrl: './user-management.component.html',
+  styleUrls: ['./user-management.component.scss'],
+})
+export class UserManagementComponent{
+  @Input() id!: string;
+}

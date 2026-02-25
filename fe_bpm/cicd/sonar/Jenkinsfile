@@ -1,0 +1,304 @@
+pipeline {
+    agent any
+
+    parameters {
+        string(
+            name: 'QUALITY_GATE',
+            defaultValue: 'epas-fe',
+            description: 'Tên Quality Gate sẽ được sử dụng cho SonarQube scan'
+        )
+    }
+
+    options {
+        skipDefaultCheckout(true)
+        timestamps()
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '30'))
+        timeout(time: 30, unit: 'MINUTES')
+    }
+
+    environment {
+        SONAR_PROJECT_KEY = 'fe-bpm'
+        NODE_IMAGE        = 'node:22-alpine'
+        NPM_CACHE         = '/var/lib/jenkins/.npm'
+    }
+
+    stages {
+
+        stage('Validate MR Condition') {
+            steps {
+                gitlabCommitStatus(name: 'validate') {
+                    script {
+                        def source = env.gitlabSourceBranch ?: env.CHANGE_BRANCH ?: env.gitlabBranch ?: ''
+                        def target = env.gitlabTargetBranch ?: env.CHANGE_TARGET ?: ''
+                        def isMr = (env.gitlabMergeRequestIid ?: env.gitlabMergeRequestId ?: env.CHANGE_ID) ? true : false
+                        echo "Detected isMr=${isMr}"
+                        echo "MR source=${source}"
+                        echo "MR target=${target}"
+
+                        if (isMr) {
+                            if (target != 'dev') {
+                                currentBuild.result = 'NOT_BUILT'
+                                error("Skip: MR target is not dev")
+                            }
+                            if (!source?.trim() || source == 'dev') {
+                                currentBuild.result = 'NOT_BUILT'
+                                error("Skip: invalid source branch for MR")
+                            }
+                        } else {
+                            source = 'dev'
+                            target = ''
+                            echo "Non-MR build. Force source=${source}"
+                        }
+
+                        env.EPAS_SOURCE_BRANCH = source
+                        env.EPAS_TARGET_BRANCH = target
+                        env.EPAS_IS_MR = isMr.toString()
+                        env.SONAR_SHOULD_DELETE = (isMr && target == 'dev') ? 'true' : 'false'
+                    }
+                }
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                gitlabCommitStatus(name: 'checkout') {
+                    script {
+                        def branch = env.EPAS_SOURCE_BRANCH ?: 'dev'
+                        if (scm?.userRemoteConfigs) {
+                            def remote = scm.userRemoteConfigs[0].url
+                            def credId = scm.userRemoteConfigs[0].credentialsId
+
+                            echo "Building branch: ${branch}"
+                            echo "Repo URL(from scm): ${remote}"
+                            echo "CredId(from scm): ${credId}"
+
+                            checkout([
+                                $class: 'GitSCM',
+                                branches: [[name: "*/${branch}"]],
+                                userRemoteConfigs: [[
+                                    url: remote,
+                                    credentialsId: credId
+                                ]]
+                            ])
+                        } else {
+                            echo "Fallback to checkout(scm)"
+                            checkout scm
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Prepare Project & Quality Gate') {
+            steps {
+                gitlabCommitStatus(name: 'prepare-project') {
+                    script {
+                        def source = env.EPAS_SOURCE_BRANCH ?: 'unknown-branch'
+                        def dynamicKey
+                        def dynamicName
+
+                        if (source == 'dev' && env.EPAS_IS_MR != 'true') {
+                            dynamicKey  = "${SONAR_PROJECT_KEY}"
+                            dynamicName = "${SONAR_PROJECT_KEY} [dev]"
+                        } else {
+                            def safeBranch = source.replaceAll('[^a-zA-Z0-9._-]', '_')
+                            dynamicKey  = "${SONAR_PROJECT_KEY}__${safeBranch}"
+                            dynamicName = "${SONAR_PROJECT_KEY} [${source}]"
+                        }
+
+                        env.SONAR_DYNAMIC_KEY  = dynamicKey
+                        env.SONAR_DYNAMIC_NAME = dynamicName
+
+                        withSonarQubeEnv('sonarqube-dev') {
+                            sh """
+                                set +e
+                                DEBUG_TOKEN="squ_bb7f75662d44d69f57357bd9ac93f95a20bfdd29"
+
+                                echo "=========================================="
+                                echo "PREPARE PROJECT & SET QUALITY GATE"
+                                echo "=========================================="
+                                echo "Project Key: ${dynamicKey}"
+                                echo "Quality Gate: ${params.QUALITY_GATE}"
+                                echo "SONAR_HOST_URL: \$SONAR_HOST_URL"
+                                echo ""
+
+                                # URL encode project name (replace spaces and special chars)
+                                PROJECT_NAME_ENCODED=\$(echo "${dynamicName}" | sed 's/ /%20/g' | sed 's/\\[/%5B/g' | sed 's/\\]/%5D/g')
+
+                                # Step 1: Create project if not exists
+                                echo "Step 1: Creating project..."
+                                RESPONSE=\$(curl -sS -w "\\n%{http_code}" -u "\$DEBUG_TOKEN:" -X POST \\
+                                  "\$SONAR_HOST_URL/api/projects/create?project=${dynamicKey}&name=\$PROJECT_NAME_ENCODED")
+
+                                HTTP_CODE=\$(echo "\$RESPONSE" | tail -n1)
+
+                                if [ "\$HTTP_CODE" = "200" ]; then
+                                    echo "  → Project created: ${dynamicKey}"
+                                else
+                                    echo "  → Project exists or error: HTTP \$HTTP_CODE"
+                                fi
+                                echo ""
+
+                                # Step 2: Set Quality Gate
+                                echo "Step 2: Setting Quality Gate..."
+                                RESPONSE=\$(curl -sS -w "\\n%{http_code}" -u "\$DEBUG_TOKEN:" -X POST \\
+                                  "\$SONAR_HOST_URL/api/qualitygates/select?projectKey=${dynamicKey}&gateName=${params.QUALITY_GATE}")
+
+                                HTTP_CODE=\$(echo "\$RESPONSE" | tail -n1)
+                                BODY=\$(echo "\$RESPONSE" | sed '\$d')
+
+                                echo "  → HTTP Code: \$HTTP_CODE"
+                                if [ -n "\$BODY" ]; then
+                                    echo "  → Response: \$BODY"
+                                fi
+
+                                if [ "\$HTTP_CODE" = "204" ] || [ "\$HTTP_CODE" = "200" ]; then
+                                    echo "  → ✓ SUCCESS: Quality Gate '${params.QUALITY_GATE}' set!"
+                                else
+                                    echo "  → ✗ FAILED: Could not set Quality Gate"
+                                fi
+
+                                echo "=========================================="
+                                exit 0
+                            """
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Build + Sonar (Angular)') {
+            steps {
+                gitlabCommitStatus(name: 'build-sonar') {
+                    script {
+                        def source = env.EPAS_SOURCE_BRANCH ?: 'unknown-branch'
+                        def dynamicKey
+                        def dynamicName
+
+                        if (source == 'dev' && env.EPAS_IS_MR != 'true') {
+                            dynamicKey  = "${SONAR_PROJECT_KEY}"
+                            dynamicName = "${SONAR_PROJECT_KEY} [dev]"
+                        } else {
+                            def safeBranch = source.replaceAll('[^a-zA-Z0-9._-]', '_')
+                            dynamicKey  = "${SONAR_PROJECT_KEY}__${safeBranch}"
+                            dynamicName = "${SONAR_PROJECT_KEY} [${source}]"
+                        }
+
+                        env.SONAR_DYNAMIC_KEY  = dynamicKey
+                        env.SONAR_DYNAMIC_NAME = dynamicName
+
+                        withSonarQubeEnv('sonarqube-dev') {
+                            sh """
+                               docker run --rm \
+                                 -v \$(pwd):/app -w /app \
+                                 -v ${NPM_CACHE}:/root/.npm \
+                                 ${NODE_IMAGE} sh -c '
+                                   set -euo pipefail
+                                   npm ci --ignore-scripts
+                                 '
+                             """
+
+                             sh """
+                               rm -rf .scannerwork .sonar
+                               mkdir -p .scannerwork .sonar
+                               chmod -R 777 .scannerwork .sonar
+                             """
+
+                             sh """
+                               docker run --rm --network host \\
+                                 -u \$(id -u):\$(id -g) \\
+                                 -v \$(pwd):/app \\
+                                 -v \$(pwd)/.sonar:/app/.sonar \\
+                                 -v \$(pwd)/.scannerwork:/app/.scannerwork \\
+                                 -w /app \\
+                                 -e SONAR_USER_HOME=/app/.sonar \\
+                                 -e SONAR_HOST_URL=${SONAR_HOST_URL} \\
+                                 -e SONAR_TOKEN=\${SONAR_AUTH_TOKEN} \\
+                                 sonarsource/sonar-scanner-cli:latest \\
+                                 sonar-scanner \\
+                                   -Dsonar.projectBaseDir=/app \\
+                                   -Dsonar.sources=src \\
+                                   -Dsonar.working.directory=/app/.scannerwork \\
+                                   -Dsonar.javascript.node.maxspace=4096 \\
+                                   -Dsonar.projectKey=${dynamicKey} \\
+                                   -Dsonar.projectName="${dynamicName}" \\
+                                   -Dsonar.projectVersion=${BUILD_NUMBER}
+                             """
+
+                             // Set Quality Gate AFTER scan to prevent sonar-scanner from overwriting
+                             sh """
+                                set +e
+                                DEBUG_TOKEN="squ_bb7f75662d44d69f57357bd9ac93f95a20bfdd29"
+
+                                echo ""
+                                echo "=========================================="
+                                echo "SETTING QUALITY GATE AFTER SCAN"
+                                echo "=========================================="
+                                echo "Project: ${dynamicKey}"
+                                echo "Quality Gate: ${params.QUALITY_GATE}"
+
+                                RESPONSE=\$(curl -sS -w "\\n%{http_code}" -u "\$DEBUG_TOKEN:" -X POST \\
+                                  "\$SONAR_HOST_URL/api/qualitygates/select?projectKey=${dynamicKey}&gateName=${params.QUALITY_GATE}")
+
+                                HTTP_CODE=\$(echo "\$RESPONSE" | tail -n1)
+
+                                if [ "\$HTTP_CODE" = "204" ] || [ "\$HTTP_CODE" = "200" ]; then
+                                    echo "✓ Quality Gate '${params.QUALITY_GATE}' set successfully"
+                                else
+                                    echo "✗ Failed to set Quality Gate (HTTP \$HTTP_CODE)"
+                                fi
+                                echo "=========================================="
+                             """
+                         }
+                    }
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+          when {
+                  expression {
+                      return (
+                          (env.EPAS_IS_MR == 'true' && env.EPAS_TARGET_BRANCH == 'dev')
+                          || (env.EPAS_IS_MR != 'true' && env.EPAS_SOURCE_BRANCH == 'dev')
+                      )
+                  }
+              }
+          steps {
+              gitlabCommitStatus(name: 'quality-gate') {
+                  timeout(time: 10, unit: 'MINUTES') {
+                    script {
+                        def qg = waitForQualityGate()
+
+                        if (qg.status != 'OK') {
+                            error "SonarQube Quality Gate failed: ${qg.status}"
+                        }
+
+                        if (env.SONAR_SHOULD_DELETE == 'true' && env.SONAR_DYNAMIC_KEY?.trim()) {
+                            echo "Quality Gate OK. Deleting Sonar project: ${env.SONAR_DYNAMIC_KEY}"
+                            withSonarQubeEnv('sonarqube-dev') {
+                                sh """
+                                    set +e
+                                    curl -sS -u "\$SONAR_AUTH_TOKEN:" -X POST \
+                                      "\$SONAR_HOST_URL/api/projects/delete?project=${env.SONAR_DYNAMIC_KEY}"
+                                    echo "Delete attempted for ${env.SONAR_DYNAMIC_KEY}"
+                                    exit 0
+                                """
+                            }
+                        } else {
+                            echo "Skip delete (keep project). Reason: build dev or not allowed to delete."
+                        }
+                    }
+                  }
+              }
+          }
+      }
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+    }
+}

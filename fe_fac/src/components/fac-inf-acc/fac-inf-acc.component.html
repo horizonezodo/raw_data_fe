@@ -1,0 +1,34 @@
+<lib-layout-sidebar-dynamic class="content-fac" className="h-100">
+  <div sidebar-header class="title-tree">
+    <lib-title-flex [title]="titleTree"></lib-title-flex>
+  </div>
+  <div sidebar-body>
+    @for (m of commonCodes(); track m.commonValue) {
+      <div class="d-flex align-items-center justify-content-between">
+        <mat-checkbox (change)="toggleGroup(m, $event.checked)" [checked]="isGroupChecked(m)">
+          {{ m.commonName }}
+        </mat-checkbox>
+      </div>
+    }
+  </div>
+
+  <div content-body class="h-100 d-flex flex-column">
+    <lib-title-flex [title]="title" [subtitle]="subtitle">
+      <lib-btn title-button customType="add" (clicked)="onAdd()">Thêm mới</lib-btn>
+    </lib-title-flex>
+    <div class="p-2 h-100">
+      <lib-tb-fe
+        [tbConfig]="tbConfig"
+        [dataTable]="data()"
+        [columns]="columns"
+        [actions]="actions"
+        [isLoading]="isLoading()"
+        [length]="totalItems()"
+        [pageIndex]="page"
+        [pageSize]="size"
+        (downloadExcel)="downloadExcel($event)"
+        (rowDoubleClick)="onRowDoubleClick($event)"
+      />
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

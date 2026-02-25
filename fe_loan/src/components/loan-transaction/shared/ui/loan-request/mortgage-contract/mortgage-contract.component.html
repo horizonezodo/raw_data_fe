@@ -1,0 +1,83 @@
+<div class="border-bottom pb-1">
+  <div class="d-flex justify-content-between align-items-center border-bottom pb-1 mb-2">
+    <div class="fw-bold">Thông tin tài sản bảo đảm</div>
+
+    @if (!isResult) {
+      <div class="d-flex gap-1">
+        <div class="header-content">
+          <lib-btn customType="add" (clicked)="onAdd()"> Thêm mới</lib-btn>
+        </div>
+      </div>
+    }
+  </div>
+
+  <lib-tb-fe
+    [tbConfig]="tbConfig"
+    [dataTable]="dataTable"
+    [columns]="columns"
+    [actions]="actions"
+    [isLoading]="isLoading"
+  />
+</div>
+
+<form [formGroup]="formData">
+  <div class="row border-bottom pb-1">
+    <div class="col-md-4">
+      <lib-form-field
+        label="Tổng giá trị tài sản"
+        [control]="getControl('totalAssetValue')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="totalAssetValue" readonly />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row fw-bold mb-2 border-bottom pb-1">Thông tin hợp đồng thế chấp</div>
+
+  <div class="row">
+    <div class="col-md-4">
+      <lib-form-field
+        label="Số hợp đồng thế chấp"
+        [control]="getControl('mortgageContractNo')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="mortgageContractNo" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field
+        label="Ngày lập HĐTC"
+        required
+        [control]="getControl('contractDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="contractDate" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-4">
+      <lib-form-field
+        label="Ngày hết hiệu lực"
+        required
+        [control]="getControl('expireDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="expireDate" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <lib-form-field
+        label="Mô tả hợp đồng"
+        [control]="getControl('description')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="description" />
+      </lib-form-field>
+    </div>
+  </div>
+</form>

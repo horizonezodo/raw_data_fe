@@ -1,0 +1,72 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+    <div class="card p-2 m-2">
+      <form [formGroup]="formPosition" [ngClass]="{disabled: isView}" class="p-2">
+        <div class="row mb-2">
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Mã phòng ban" for="orgUnitCode" [control]="getControl('orgUnitCode')" required [labelWidth]="'110px'">
+              <input type="text" id="orgUnitCode" formControlName="orgUnitCode" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Cấp bậc tổ chức" for="orgLevelCode" [control]="getControl('orgLevelCode')" required [labelWidth]="'120px'">
+              <select [ngClass]="{ disabled: isView }" formControlName="orgLevelCode">
+                @for (common of listOrgLevel; track common.commonCode) {
+                  <option [value]="common.commonCode">
+                    {{ common.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-4 d-flex flex-column">
+            <lib-form-field label="Trạng thái " for="isActive" [control]="getControl('isActive')" required [labelWidth]="'80px'">
+              <select id="isActive" formControlName="isActive">
+                <option [ngValue]="1">Hiệu lực</option>
+                <option [ngValue]="0">Hết hiệu lực</option>
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <lib-form-field label="Tên phòng ban" for="orgUnitName" [control]="getControl('orgUnitName')" required [labelWidth]="'110px'">
+            <input type="text" id="orgUnitName" formControlName="orgUnitName" />
+          </lib-form-field>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Mã cấp cha" for="parentCode" [control]="getControl('parentCode')" [labelWidth]="'110px'">
+              <input type="text" id="parentCode" formControlName="parentCode" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Loại đơn vị" for="unitTypeCode" [control]="getControl('unitTypeCode')" required>
+              <select [ngClass]="{ disabled: isView }" formControlName="unitTypeCode">
+                @for (common of listUnitType; track common.commonCode) {
+                  <option [value]="common.commonCode">
+                    {{ common.commonName }}
+                  </option>
+                }
+              </select>
+
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+            <lib-form-field label="Mô tả" for="description" [control]="getControl('description')" [labelWidth]="'110px'">
+            <textarea id="description" formControlName="description" rows="3"></textarea>
+            </lib-form-field>
+      </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (click)="onSubmit()" (keydown.enter)="$event.preventDefault(); onSubmit()"> Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (click)="closeModal(false)" (keydown.enter)="$event.preventDefault(); onSubmit()"> Quay lại</lib-btn>
+  </div>
+</div>

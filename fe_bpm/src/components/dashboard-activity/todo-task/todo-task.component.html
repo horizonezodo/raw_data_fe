@@ -1,0 +1,18 @@
+<div class="todo-task-container">
+  <lib-title-flex [title]="title"> </lib-title-flex>
+  <div class="border-top card-table">
+    <lib-tb-fe
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [customHeightTable]="'todo-task-table'"
+      (searchChanged)="onSearchChanged($event)"
+    />
+  </div>
+  <div class="form-footer border-top mt-0">
+    <lib-btn customType="back" (clicked)="closeModal(false)"> Quay lại </lib-btn>
+  </div>
+</div>

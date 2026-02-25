@@ -1,0 +1,8 @@
+<div [class.disabled]="disabled" class="input-time form-control form-control-sm">
+  <input #timeInput type="text" [value]="formattedTime" [disabled]="disabled" (keydown)="onKeydown($event)"
+    (input)="onInputChange($event)" (click)="selectSegment()" (focus)="selectSegment()" />
+  <div class="spinner">
+    <button (click)="increment()">▲</button>
+    <button (click)="decrement()">▼</button>
+  </div>
+</div>

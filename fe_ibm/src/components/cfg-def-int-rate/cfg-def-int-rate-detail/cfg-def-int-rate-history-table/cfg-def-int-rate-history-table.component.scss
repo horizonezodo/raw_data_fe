@@ -1,0 +1,38 @@
+:host ::ng-deep .input-wrapper.error::after {
+  content: attr(title);
+  color: #dc3545;
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-word;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease-in-out;
+}
+
+:host ::ng-deep .input-wrapper.error:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+:host ::ng-deep .input-wrapper.error:focus-within::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+:host ::ng-deep .tbbe-input-table table th:nth-child(2),
+:host ::ng-deep .tbbe-input-table table td:nth-child(2) {
+  display: none;
+}
+
+:host ::ng-deep .tbbe-input-table table td {
+  vertical-align: top;
+}
+
+:host.delete-disabled ::ng-deep .tbbe-actions-td .tbbe-btn-action.btn-delete {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}

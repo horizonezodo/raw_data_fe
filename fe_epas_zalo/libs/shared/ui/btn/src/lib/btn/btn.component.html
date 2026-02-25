@@ -1,0 +1,21 @@
+<button
+  type="button"
+  class="btn d-flex align-items-center"
+  [ngClass]="getButtonClassList()"
+  [attr.disabled]="isDisabled ? '' : null"
+  [ngbTooltip]="tooltip"
+  placement="bottom"
+  triggers="mouseenter:mouseleave"
+  (click)="ngOnClick($event)"
+  [style.width]="width"
+>
+  <mat-spinner class="spinner" *ngIf="isLoading" diameter="20" color="primary"></mat-spinner>
+
+  <mat-icon *ngIf="icon && !isLoading" [ngClass]="getIconClasses()">
+    {{ icon }}
+  </mat-icon>
+
+  <span class="content" *ngIf="!isLoading" [ngClass]="getTextClasses()">
+    <ng-content></ng-content>
+  </span>
+</button>

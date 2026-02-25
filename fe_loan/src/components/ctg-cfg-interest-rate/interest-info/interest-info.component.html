@@ -1,0 +1,11 @@
+<div class="px-2">
+  <lib-tb-fe
+    #table
+    [tbConfig]="optionFes"
+    [dataTable]="ctgCfgInterestRateDtl"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [actions]="!isView ? actions : []"
+    [isDisable]="isView ? true : false"
+  />
+</div>

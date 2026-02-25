@@ -1,0 +1,11 @@
+<fieldset fxFlex="100">
+  <legend>Thông tin Role</legend>
+  <mat-tab-group animationDuration="0ms">
+    <mat-tab label="Details">
+      <lib-role-detail [name]="name" [mode]="mode"></lib-role-detail>
+    </mat-tab>
+    <mat-tab label="Users in Role">
+      <lib-list-user-in-role [name]="name"></lib-list-user-in-role>
+    </mat-tab>
+  </mat-tab-group>
+</fieldset>

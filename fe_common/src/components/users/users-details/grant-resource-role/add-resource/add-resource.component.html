@@ -1,0 +1,21 @@
+<h3 class="p-3">Chọn danh sách tài nguyên</h3>
+<div mat-dialog-content class="container-fluid">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="dataTable"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalItems"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    (searchChanged)="onSearchChanged($event)"
+    (selectedChange)="onSelectedChange($event)"
+  />
+</div>
+<div mat-dialog-actions class="dialog-actions action gap-1">
+  <lib-btn customType="save" (clicked)="add()">Chọn</lib-btn>
+  <lib-btn customType="back" (clicked)="onClose()">Quay lại</lib-btn>
+</div>
+
+
+

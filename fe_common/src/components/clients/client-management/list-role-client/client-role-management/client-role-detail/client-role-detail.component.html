@@ -1,0 +1,26 @@
+<div class="card-flex">
+  <form [formGroup]="formGroup">
+    <div mat-dialog-content class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-12">
+          <label for="name" class="form-label required">Role name:</label>
+          <mat-form-field appearance="outline" class="form-field small-input w-100">
+            <input matInput id="name" formControlName="name">
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="col-12">
+          <label for="description" class="form-label">Description:</label>
+          <mat-form-field appearance="outline" class="form-field small-input w-100">
+            <input matInput id="description" formControlName="description">
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div mat-dialog-actions class="d-flex gap-2 justify-content-end p-3 border-top">
+    <lib-btn customType="save" (clicked)="saveData()" [disabled]="formGroup.invalid">Lưu thông tin</lib-btn>
+    <lib-btn customType="back" (clicked)="onBack()">Quay lại</lib-btn>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+/* Thu nhỏ toàn bộ checkbox */
+::ng-deep .mat-mdc-checkbox .mdc-checkbox {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  padding: 0;
+}
+
+/* Thu nhỏ phần nền */
+::ng-deep .mat-mdc-checkbox .mdc-checkbox__background {
+  width: 14px;
+  height: 14px;
+}
+
+/* Thu nhỏ dấu tick */
+::ng-deep .mat-mdc-checkbox .mdc-checkbox__checkmark {
+  transform: scale(0.7);
+  transform-origin: center;
+}
+
+.checkbox-deposit {
+  margin-left: 160px;
+  display: flex;
+  align-items: center;
+}

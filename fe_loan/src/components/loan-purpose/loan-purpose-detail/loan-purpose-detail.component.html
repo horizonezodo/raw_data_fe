@@ -1,0 +1,151 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <form
+    [formGroup]="formGroup"
+    class="modal-body"
+    style="overflow-y: auto; max-height: 70vh"
+  >
+    <div class="card m-2 p-2">
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            [labelWidth]="'150px'"
+            label="Mã mục đích vay "
+            for="purposeCode"
+            [control]="getControl('purposeCode')"
+            required
+          >
+            <input type="text" id="purposeCode" formControlName="purposeCode" />
+          </lib-form-field>
+
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+
+          <lib-form-field
+            [labelWidth]="'150px'"
+            label="Tên mục đích vay "
+            labelRight
+            for="purposeName"
+            [control]="getControl('purposeName')"
+            required
+          >
+            <input type="text" id="purposeName" formControlName="purposeName" [ngClass]="{ disabled: isView }"/>
+          </lib-form-field>
+
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+
+          <lib-form-field
+            [labelWidth]="'150px'"
+            label="Mã chi nhánh "
+            for="orgCode"
+            [control]="getControl('orgCode')"
+            required
+          >
+            <select id="orgCode" formControlName="orgCode">
+              <option value="">-- Chọn đơn vị tính --</option>
+              @for (x of organizations; track x.orgCode) {
+                <option [value]="x.orgCode">{{ x.orgName }}</option>
+              }
+            </select>
+          </lib-form-field>
+
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+
+          <lib-form-field
+            [labelWidth]="'150px'"
+            label="Hạn mức tối thiểu "
+            for="loanLimitMin"
+            [control]="getControl('loanLimitMin')"
+          >
+            <input type="text" id="loanLimitMin" [ngClass]="{ disabled: isView }"
+                   formControlName="loanLimitMin" />
+          </lib-form-field>
+
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+
+          <lib-form-field
+            [labelWidth]="'150px'"
+            label="Hạn mức tối đa "
+            labelRight
+            for="loanLimitMax"
+            [control]="getControl('loanLimitMax')"
+          >
+            <input type="text" id="loanLimitMax" [ngClass]="{ disabled: isView }"
+                   formControlName="loanLimitMax" />
+          </lib-form-field>
+
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 d-flex flex-column">
+
+          <lib-form-field
+            [labelWidth]="'150px'"
+            label="Mức độ rủi ro "
+            for="riskLevel"
+            [control]="getControl('riskLevel')"
+          >
+            <select id="riskLevel" formControlName="riskLevel" [ngClass]="{ disabled: isView }">
+              <option value="">-- Chọn đơn vị tính --</option>
+              @for (x of riskLevel; track x.commonCode) {
+                <option [value]="x.commonCode">{{ x.commonName }}</option>
+              }
+            </select>
+          </lib-form-field>
+
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+
+          <lib-form-field
+            [labelWidth]="'150px'"
+            label="Trạng thái "
+            labelRight
+            for="isActive"
+            [control]="getControl('isActive')"
+          >
+            <select id="isActive" formControlName="isActive" [ngClass]="{ disabled: isView }">
+              <option [ngValue]="true">Hiệu lực</option>
+              <option [ngValue]="false">Hết hiệu lực</option>
+            </select>
+          </lib-form-field>
+
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+
+          <lib-form-field
+            [labelWidth]="'150px'"
+            label="Mô tả "
+            for="description"
+            [control]="getControl('description')"
+          >
+            <textarea id="description" formControlName="description" rows="3"
+                      [ngClass]="{ disabled: isView }">
+            </textarea>
+          </lib-form-field>
+
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="modal-footer p-2 gap-2 ">
+  @if (!isView) {
+    <lib-btn  customType="save" (clicked)="onSubmit()"> Lưu</lib-btn>
+  }
+  <lib-btn customType="back" (clicked)="closeModal(false)"> Quay lại</lib-btn>
+</div>

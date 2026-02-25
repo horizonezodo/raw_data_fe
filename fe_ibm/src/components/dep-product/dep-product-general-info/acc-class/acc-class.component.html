@@ -1,0 +1,20 @@
+<div class="header-content">
+  <lib-title-flex [title]="title"></lib-title-flex>
+</div>
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="tableData"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [customHeightTable]="'40vh'"
+    (searchChanged)="onSearchChanged($event)"
+    (rowDoubleClick)="onPick($event)"
+  />
+  <div class="modal-footer">
+    <lib-btn customType="back" (click)="closeModal(false)" (keydown.enter)="$event.preventDefault();"> Quay lại</lib-btn>
+  </div>
+</div>

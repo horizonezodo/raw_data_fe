@@ -1,0 +1,138 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="card m-2 p-2">
+      <div class="row">
+        <!-- cột trái -->
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Mã tham số"
+            for="paramCode"
+            [control]="getControl('paramCode')"
+            [labelWidth]="'150px'"
+            required
+          >
+            <input id="paramCode" type="text" formControlName="paramCode" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Mã chi nhánh"
+            for="orgCode"
+            [control]="getControl('orgCode')"
+            [labelWidth]="'150px'"
+            labelRight
+            required
+          >
+            <select id="orgCode" formControlName="orgCode">
+              <option *ngFor="let org of organizations" [value]="org.orgCode">
+                {{ org.orgName }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <lib-form-field
+          label="Tên tham số"
+          for="paramName"
+          [control]="getControl('paramName')"
+          [labelWidth]="'150px'"
+          required
+        >
+          <input id="paramName" formControlName="paramName" />
+        </lib-form-field>
+      </div>
+
+      <div class="row">
+        <!-- cột trái -->
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Kiểu dữ liệu"
+            for="paramType"
+            [control]="getControl('paramType')"
+            [labelWidth]="'150px'"
+            required
+          >
+            <select id="paramType" formControlName="paramType">
+              <option
+                *ngFor="let paramType of paramTypes"
+                [value]="paramType.value"
+              >
+                {{ paramType.key }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+        <!-- cột phải -->
+      </div>
+      <div class="row">
+        <!-- cột trái -->
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Giá trị mặc định"
+            for="paramDefaultValue"
+            [control]="getControl('paramDefaultValue')"
+            [labelWidth]="'150px'"
+            required
+          >
+            <input id="paramDefaultValue" formControlName="paramDefaultValue" />
+          </lib-form-field>
+        </div>
+        <!-- cột phải -->
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Giá trị sử dụng"
+            for="paramValue"
+            [control]="getControl('paramValue')"
+            [labelWidth]="'150px'"
+            labelRight
+            required
+          >
+            <input
+              id="paramValue"
+              type="text"
+              formControlName="paramValue"
+              [value]="formGroup.get('paramValue')?.value"
+            />
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <lib-form-field
+          label="Mô tả"
+          for="valueDescription"
+          [control]="getControl('valueDescription')"
+          [labelWidth]="'150px'"
+        >
+          <lib-textarea
+            id="valueDescription"
+            formControlName="valueDescription"
+            [rows]="4"
+          ></lib-textarea>
+        </lib-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <lib-btn
+      *ngIf="!isView"
+      class="w-80px"
+      customType="save"
+      color="primary"
+      (clicked)="onSubmit()"
+    >
+      Lưu
+    </lib-btn>
+    <lib-btn
+      class="w-100px"
+      customType="back"
+      color="warning"
+      (clicked)="closeModal(false)"
+    >
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

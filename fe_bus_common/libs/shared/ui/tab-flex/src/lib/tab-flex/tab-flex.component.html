@@ -1,0 +1,21 @@
+<div class="tabs">
+  <div class="tab-header">
+    <div
+      *ngFor="let tab of tabs"
+      class="tab"
+      [class.active]="selectedTabId === tab.id"
+      [class.disabled]="tab.disabled"
+      [ngClass]="tab.customClass"
+      [ngStyle]="{
+            'background-color': getBackgroundColor(tab),
+            'color': getTextColor(tab)
+          }"
+      (click)="!tab.disabled && onTabChange(tab.id)"
+    >
+      {{ tab.label }}
+    </div>
+  </div>
+  <div class="tab-content">
+    <ng-content></ng-content>
+  </div>
+</div>

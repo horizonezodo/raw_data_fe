@@ -1,0 +1,229 @@
+* {
+  box-sizing: border-box;
+}
+
+table {
+  width: 90%;
+  padding: 0;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: scroll;
+  overflow-y: hidden;
+}
+
+.mat-mdc-header-row {
+  background-color: whitesmoke;
+  color: black;
+  height: 40px;
+}
+
+::ng-deep .mat-sort-header-arrow {
+  color: black;
+}
+
+::ng-deep.mat-mdc-form-field-subscript-wrapper {
+  height: 5px;
+}
+
+.mat-mdc-row {
+  height: 35px;
+}
+
+.mat-mdc-row:nth-child(even) {
+  height: 35px;
+  background-color: whitesmoke;
+}
+
+.mat-cell {
+  padding-top: 15px;
+  text-align: center;
+}
+
+
+.search-icon {
+  font-size: 2rem !important;
+  height: 2rem !important;
+  position: fixed;
+  top: 10px;
+  right: 4px;
+
+}
+
+@media (min-width: 740px) {
+  .grid-row {
+    position: relative;
+    padding: 0 5px 0 10px;
+  }
+
+  .lib-button-group {
+    display: flex;
+    position: absolute;
+    right: 0.88rem;
+    bottom: 7px;
+  }
+}
+
+.grid-col:nth-child(1) {
+  padding-right: 50px;
+}
+
+.grid-row {
+  padding: 0 5px 0 10px;
+}
+
+.lib-button-group {
+  display: flex;
+  margin-bottom: 5px;
+}
+
+.hide {
+  display: none;
+}
+
+::ng-deep.mat-sort-header-container {
+  min-width: 90px;
+}
+
+::ng-deep .custom-header {
+  display: block;
+  width: 100%;
+  align-items: center;
+  text-align: left;
+}
+
+::ng-deep .mat-sort-header-container {
+  width: 100% !important;
+}
+
+.action-button.mat-mdc-icon-button.mat-mdc-button-base {
+  --mdc-icon-button-state-layer-size: 44px;
+}
+
+.mat-action {
+  width: 180px;
+}
+
+::ng-deep.mat-mdc-text-field-wrapper {
+  height: 40px !important;
+}
+
+::ng-deep a {
+  text-decoration: none;
+  color: #000000DE;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+
+.mat-mdc-form-field-input-control.mat-mdc-form-field-input-control {
+  position: relative;
+  bottom: 6px !important;
+}
+
+.py-3 {
+  padding-top: 0.5rem !important;
+}
+
+.mat-elevation-z8 {
+  margin-left: 15px;
+  margin-right: 15px;
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+  background-color: #fff !important;
+}
+
+.check {
+  padding-right: 0 !important;
+
+  mat-icon {
+    color: #007BFF;
+    font-weight: bold !important;
+  }
+}
+
+
+.mat-mdc-form-field {
+  padding-left: 2px;
+}
+
+.lib-container-table {
+  height: calc(100vh - 377px);
+  min-height: 0;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.btn-download-excel {
+  position: relative;
+  top: 0.45rem;
+  left: 0.3rem;
+  color: #085394;
+  margin: 0;
+  width: 25px !important;
+  height: 30px !important;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.btn-view-column {
+  position: relative;
+  margin: 0 0 0 8px;
+  top: 0.5rem;
+  cursor: pointer;
+  color: #085394;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.btn-download-excel mat-icon {
+  font-size: 23px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.btn-view-column mat-icon{
+  font-size: 23px !important;
+
+}
+.table-select-column {
+  position: absolute;
+  top: 35px;
+  right: 15px;
+  min-width: 270px;
+}
+
+//.btn-hidden {
+//  width: 15px;
+//  height: 10px;
+//  z-index: 10;
+//  background-color: #f5f5f5;
+//  position: absolute;
+//  top: 45px;
+//  right: -5px;
+//}
+
+
+:host ::ng-deep .table-select-column .mat-mdc-select .mat-mdc-select-arrow {
+  display: none !important;
+}
+
+::ng-deep .mat-mdc-row {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: outline 0.2s ease;
+}
+
+::ng-deep .mat-mdc-row:hover {
+  outline: 2px solid rgba(106, 162, 246, 0.82); // viền sáng đều
+  cursor: pointer;
+}
+
+

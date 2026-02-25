@@ -1,0 +1,25 @@
+<lib-layout-sidebar-dynamic [isSidebarOpen]="isSidebarOpen">
+  <div sidebar-header>
+    <span class="sub-title">Danh sách Dashboard</span>
+  </div>
+
+  <div sidebar-body>
+    <lib-tree-dynamic
+      [treeData]="menuTreeData"
+      [displayType]="'arrow'"
+      (childClicked)="viewChild($event)"
+    >
+    </lib-tree-dynamic>
+  </div>
+
+  <div content-body>
+    <lib-title-flex [title]="title" [subtitle]="subtitle"> </lib-title-flex>
+    <ng-container *ngIf="selectedReport?.dataSourceType === 'TABLEAU'">
+      <lib-tableau-report [report]="selectedReport" />
+    </ng-container>
+
+    <ng-container *ngIf="selectedReport?.dataSourceType === 'MSBI'">
+      <lib-power-bi-report [report]="selectedReport" />
+    </ng-container>
+  </div>
+</lib-layout-sidebar-dynamic>

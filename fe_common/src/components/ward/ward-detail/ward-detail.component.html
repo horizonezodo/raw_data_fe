@@ -1,0 +1,68 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="form" [ngClass]="{ disabled: isView }" class="p-2">
+      <div class="row mb-2">
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            label="Mã Phường, Xã "
+            for="wardCode"
+            [control]="getControl('wardCode')"
+            required
+            labelWidth="150px"
+          >
+            <input type="text" id="wardCode" formControlName="wardCode" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-6 d-flex flex-column">
+          <lib-form-field
+            label="Tên Phường, Xã "
+            for="wardName"
+            [control]="getControl('wardName')"
+            required
+            labelWidth="150px"
+            labelRight
+          >
+            <input type="text" id="wardName" formControlName="wardName" />
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <lib-form-field
+          label="Mã Tỉnh, Thành phố "
+          for="provinceCode"
+          [control]="getControl('provinceCode')"
+          required
+          labelWidth="150px"
+        >
+          <select formControlName="provinceCode">
+            <option value="">-- Chọn Tỉnh/Thành phố --</option>
+            @for (province of provinces; track province.provinceCode) {
+              <option [value]="province.provinceCode">
+                {{ province.name }}
+              </option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+      <div class="row">
+        <lib-form-field
+          label="Mô tả "
+          for="description"
+          [control]="getControl('description')"
+          labelWidth="150px"
+        >
+          <lib-textarea [rows]="4" formControlName="description"></lib-textarea>
+        </lib-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn class="w-80px" customType="save" (click)="onSubmit()" [tabIndex]="0" (keydown.enter)="onSubmit()" (keydown.space)="onSubmit()"> Lưu </lib-btn>
+    }
+    <lib-btn class="w-100px" customType="back" (click)="closeModal(false)" [tabIndex]="0" (keydown.enter)="closeModal(false)" (keydown.space)="closeModal(false)"> Quay lại </lib-btn>
+  </div>
+</div>

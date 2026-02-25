@@ -1,0 +1,47 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <div class="modal-body">
+    <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="card p-2 m-2">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <lib-form-field label="Mã loại tài nguyên" [labelWidth]="'150px'" required>
+              <ng-select
+                [items]="listTaiNguyen"
+                bindLabel="label"
+                bindValue="value"
+                [searchable]="true"
+                [clearable]="true"
+                formControlName="resourceTypeCode"
+                (change)="onMaTaiNguyenChange($event)"
+              >
+              </ng-select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <lib-form-field label="Tên loại tài nguyên" [labelWidth]="'150px'" labelRight>
+              <input type="text" formControlName="resourceTypeName" />
+            </lib-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="row col-12">
+        <lib-form-field label="SQL" [labelWidth]="'150px'" required>
+          <lib-textarea [rows]="5" formControlName="resourceSql"></lib-textarea>
+        </lib-form-field>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-footer">
+    <lib-btn *ngIf="!isView" width="90px" customType="save" (click)="onSubmit()" [tabIndex]="0" (keydown.enter)="onSubmit()" (keydown.space)="onSubmit()"> Lưu </lib-btn>
+    <lib-btn width="90px" customType="back" (click)="closeModal(false)" [tabIndex]="0" (keydown.enter)="closeModal(false)" (keydown.space)="closeModal(false)"> Quay lại </lib-btn>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+.input-wrapper {
+  .icon-show {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      color: #111827;
+    }
+
+    &:focus {
+      outline: 2px solid #009ef7;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+}
+
+.text-danger {
+  font-size: small;
+}
+
+.help-icon {
+  margin-top: 6px;
+  font-size: 16px;
+  height: 16px;
+  width: 16px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #111827;
+  }
+}
+
+.ttc {
+  position: relative;
+  display: inline-block;
+}
+
+.ttt {
+  position: absolute;
+  top: 50%;
+  left: 140%;
+  transform: translateY(-50%);
+  min-width: 180px;
+  text-align: start !important;
+
+  background: #111827;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  z-index: 9999;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+/* Hover icon => hiện tooltip */
+.ttc:hover .ttt {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mũi tên */
+.ttt::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent #111827 transparent transparent;
+}

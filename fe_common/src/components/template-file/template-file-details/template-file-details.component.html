@@ -1,0 +1,246 @@
+﻿<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="formGroup" class="p-2">
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Mã File Template"
+            [control]="getControl('templateCode')"
+            [labelWidth]="'180px'"
+            required
+          >
+            <input type="text" formControlName="templateCode" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-6 mb-2">
+          <lib-form-field
+            label="Tên File Template"
+            [control]="getControl('fileName')"
+            [labelWidth]="'180px'"
+            labelRight
+            required
+          >
+            <input type="text" formControlName="fileName" />
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <lib-form-field
+          label="Mô tả"
+          [control]="getControl('description')"
+          [labelWidth]="'180px'"
+        >
+          <lib-textarea
+            formControlName="description"
+            [rows]="5"
+            [maxLength]="512"
+          ></lib-textarea>
+        </lib-form-field>
+      </div>
+      <div class="row mb-2">
+        <lib-form-field
+          label="Upload File Template"
+          [control]="getControl('file')"
+          [labelWidth]="'180px'"
+          required
+        >
+          <!-- Nếu chưa chọn file -->
+          @if (!selectedFile && fileSize === 0) {
+          <div
+            class="file-drop-zone"
+            (dragover)="onDragOver($event)"
+            (drop)="onFileDrop($event)"
+            [ngClass]="{
+              'is-invalid':
+                formGroup.get('file')?.invalid && formGroup.get('file')?.touched
+            }"
+          >
+            <div class="upload-instructions">
+              <mat-icon class="fs-4 text-primary">cloud_upload</mat-icon>
+              <p>Kéo & thả file vào đây</p>
+              <p>hoặc</p>
+              <p>
+                <span class="btn btn-primary btn-sm file-select-btn">
+                  Chọn từ máy tính
+                  <input
+                    type="file"
+                    (change)="onFileSelected($event)"
+                    accept=".doc,.docx,.pdf,.xlsx,.xls,.png,.jpeg,.jpg,.ppt,.pptx,.jrxml"
+                    [disabled]="isView"
+                  />
+                </span>
+              </p>
+              <small class="text-muted">
+                Tệp tin có các dạng: doc, docx, pdf, xls, xlsx, png, jpeg, jpg,
+                ppt, pptx, jrxml<br />
+                Tối đa 10MB/File
+              </small>
+            </div>
+          </div>
+          }
+
+          <!-- Nếu đã chọn file hoặc có file từ server -->
+          @if (selectedFile || fileSize > 0) {
+          <div
+            class="file-preview-box"
+            [ngClass]="{ 'disabled-upload': isView }"
+          >
+            <div class="file-info">
+              <div class="d-flex align-items-center gap-2">
+                <mat-icon
+                  [style.color]="
+                    getFileIconColor(
+                      selectedFile
+                        ? selectedFile.name
+                        : formGroup.get('filePath')?.value ?? ''
+                    )
+                  "
+                >
+                  {{
+                    getFileIcon(
+                      selectedFile
+                        ? selectedFile.name
+                        : formGroup.get('filePath')?.value ?? ''
+                    )
+                  }}
+                </mat-icon>
+                <span class="file-path">{{
+                  selectedFile
+                    ? selectedFile.name
+                    : formGroup.get('filePath')?.value
+                }}</span>
+              </div>
+              <span class="file-size">{{
+                selectedFile
+                  ? getFileSize(selectedFile.size / (1024 * 1024))
+                  : getFileSize(fileSize)
+              }}</span>
+              <div>
+                @if (isEdit || isView) {
+                <button type="button" class="btn-icon" (click)="downloadFile()">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </button>
+                } @if (!isView) {
+                <button type="button" class="btn-icon" (click)="removeFile()">
+                  <mat-icon class="text-danger">delete</mat-icon>
+                </button>
+                }
+              </div>
+            </div>
+          </div>
+          } @if ( formGroup.get('file')?.invalid &&
+          formGroup.get('file')?.touched ) {
+          <div class="text-danger mt-1">
+            <small>File template là bắt buộc.</small>
+          </div>
+          }
+        </lib-form-field>
+      </div>
+
+      <div class="row mb-2">
+        <lib-form-field
+          label="Upload File Mapping"
+          [control]="getControl('fileMappingPath')"
+          [labelWidth]="'180px'"
+        >
+          <!-- Nếu chưa chọn file -->
+          @if (!selectedFileMapping && !formGroup.get('fileMappingPath')?.value) {
+          <div
+            class="file-drop-zone"
+            (dragover)="onDragOver($event)"
+            (drop)="onMappingFileDrop($event)"
+            [ngClass]="{
+              'is-invalid':
+                formGroup.get('fileMappingPath')?.invalid &&
+                formGroup.get('fileMappingPath')?.touched
+            }"
+          >
+            <div class="upload-instructions">
+              <mat-icon class="fs-4 text-primary">cloud_upload</mat-icon>
+              <p>Kéo & thả file vào đây</p>
+              <p>hoặc</p>
+              <p>
+                <span class="btn btn-primary btn-sm file-select-btn">
+                  Chọn từ máy tính
+                  <input
+                    type="file"
+                    (change)="onMappingFileSelected($event)"
+                    accept=".json"
+                    [disabled]="isView"
+                  />
+                </span>
+              </p>
+              <small class="text-muted">
+                Tệp tin có các dạng: json<br />
+                Tối đa 10MB/File
+              </small>
+            </div>
+          </div>
+          }
+
+          <!-- Nếu đã chọn file hoặc có file từ server -->
+          @if (selectedFileMapping || formGroup.get('fileMappingPath')?.value) {
+          <div
+            class="file-preview-box"
+            [ngClass]="{ 'disabled-upload': isView }"
+          >
+            <div class="file-info">
+              <div class="d-flex align-items-center gap-2">
+                <mat-icon
+                  [style.color]="
+                    getFileIconColor(
+                      selectedFileMapping
+                        ? selectedFileMapping.name
+                        : formGroup.get('fileMappingPath')?.value ?? ''
+                    )
+                  "
+                >
+                  {{
+                    getFileIcon(
+                      selectedFileMapping
+                        ? selectedFileMapping.name
+                        : formGroup.get('fileMappingPath')?.value ?? ''
+                    )
+                  }}
+                </mat-icon>
+                <span class="file-path">{{
+                    selectedFileMapping
+                    ? selectedFileMapping.name
+                    : formGroup.get('fileMappingPath')?.value
+                }}</span>
+              </div>
+              @if (selectedFileMapping ) {
+              <span class="file-size">{{
+                  selectedFileMapping
+                  ? getFileSize(selectedFileMapping.size / (1024 * 1024))
+                  : getFileSize(0)
+              }}</span>
+              }
+              <div>
+                @if (isEdit || isView) {
+                <button type="button" class="btn-icon" (click)="downloadFileMapping()">
+                  <mat-icon class="text-primary">download</mat-icon>
+                </button>
+                } @if (!isView) {
+                <button type="button" class="btn-icon" (click)="removeFileMapping()">
+                  <mat-icon class="text-danger">delete</mat-icon>
+                </button>
+                }
+              </div>
+            </div>
+          </div>
+          }
+        </lib-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    @if (isEdit || isAdd) {
+    <lib-btn customType="save" (clicked)="saveData()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal(false)">Quay lại</lib-btn>
+  </div>
+</div>

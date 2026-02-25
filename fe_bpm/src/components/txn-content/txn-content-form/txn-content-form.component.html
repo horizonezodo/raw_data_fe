@@ -1,0 +1,115 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+
+  <div class="modal-body">
+    <form [formGroup]="form" class="card p-2 m-2">
+      <div class="card-flex pb-2">
+        <div class="p-0 m-0 fw-bold">Thông tin chung</div>
+        <div class="row">
+
+          <div class="col-md-6">
+            <lib-form-field [labelWidth]="'150px'" label="Mã cấu trúc" required [control]="getControl('contentCode')"
+                            [errorMap]="{
+            required: 'Mã cấu trúc là bắt buộc.',
+            contentCodeDuplicated: 'Mã cấu trúc đã tồn tại.'
+          }"
+            >
+              <input type="text" formControlName="contentCode" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6">
+            <lib-form-field [labelWidth]="'150px'" label="Mã chi nhánh"
+                            required
+                            labelRight
+                            [control]="getControl('orgCode')"
+                            [errorMap]="{
+                                required: 'Mã chi nhánh là bắt buộc.',
+                            }"
+            >
+              <select id="orgCode" formControlName="orgCode">
+                @for (organization of organizations; track organization.orgCode) {
+                  <option [value]="organization.orgCode">
+                    {{  organization.orgCode != '%'? organization.orgCode + " - " + organization.orgName : organization.orgName}}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <lib-form-field [labelWidth]="'150px'"
+                          label="Tên cấu trúc"
+                          required
+                          [control]="getControl('contentName')"
+                          [errorMap]="{
+                                required: 'Tên cấu trúc là bắt buộc.',
+                          }"
+          >
+
+            <input type="text" formControlName="contentName" />
+          </lib-form-field>
+        </div>
+        <div class="row">
+
+
+          <div class="col-md-6">
+            <lib-form-field [labelWidth]="'150px'" label="Độ dài" required
+                            [control]="getControl('length')"
+                            [errorMap]="{
+                                required: 'Độ dài là bắt buộc.',
+                            }"
+            >
+              <input type="number" formControlName="length" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-6">
+            <lib-form-field
+              label="Phân hệ nghiệp vụ"
+              [labelWidth]="'150px'"
+              for="moduleCode"
+              [control]="getControl('moduleCode')"
+              [errorMap]="{
+                required: 'Phân hệ nghiệp vụ là bắt buộc.',
+              }"
+              required
+              labelRight
+            >
+              <select id="moduleCode" formControlName="moduleCode">
+                @for (p of moduleCodes; track p.moduleCode) {
+                  <option [value]="p.moduleCode">
+                    {{ p.moduleCode }} - {{ p.moduleName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <lib-form-field [labelWidth]="'150px'" label="Nội dung hiển thị" [control]="getControl('contentText')">
+            <textarea rows="3" formControlName="contentText"></textarea>
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="mb-2 border-top"></div>
+
+      <app-txn-content-dtl
+        [data]="details"
+        [readonly]="isView"
+        (dataChange)="details = $event"
+        (contentTextChange)="getControl('contentText').setValue($event)"
+        [contentCode]="contentCode"
+      ></app-txn-content-dtl>
+    </form>
+
+  </div>
+
+
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (keydown.enter)="onSubmit()" (click)="onSubmit()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (keydown.enter)="close()" (click)="close()">Quay lại</lib-btn>
+  </div>
+</div>

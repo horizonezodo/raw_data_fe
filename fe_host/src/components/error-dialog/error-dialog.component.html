@@ -1,0 +1,48 @@
+<div class="errors-dialog-card">
+  <div class="errors-dialog-header">
+    {{ title }}
+  </div>
+  <div class="errors-dialog-body">
+    <div class="error-title-row">
+      <mat-icon>error</mat-icon>
+      <span>Có lỗi trong quá trình xử lý:</span>
+    </div>
+
+    @if (content) {
+      <div class="error-content-container">
+        <div class="vertical-line"></div>
+        <div class="message-text">
+          <!-- Nếu content là chuỗi -->
+          @if (!isArray(content)) {
+            <div>{{ content }}</div>
+          }
+
+          <!-- Nếu content là mảng -->
+          @if (isArray(content)) {
+            @for (item of content; track $index) {
+              <div>- {{ item }}</div>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    @if (requestId) {
+      <div class="trace-code-box">
+        <span class="label">Mã tra cứu:</span>
+        <span class="request-id">{{ requestId }}</span>
+        <button
+          type="button"
+          class="btn p-0 copy-btn d-flex align-items-center"
+          (click)="copyRequestId()"
+          title="Copy mã tra cứu"
+        >
+          <mat-icon>copy_all</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+  <div class="errors-dialog-footer d-flex justify-content-end">
+    <lib-btn customType="back" (clicked)="closeModel(false)"> Quay lại </lib-btn>
+  </div>
+</div>

@@ -1,0 +1,175 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <form class="modal-body" [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+    <div class="card p-2 m-2">
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            [labelWidth]="'160px'"
+            label="Mã khu vực"
+            for="areaCode"
+            [control]="getControl('areaCode')"
+            required
+            [errorMap]="{
+                    required: 'Mã khu vực là bắt buộc.',
+                  }"
+          >
+            <input type="text" id="areaCode" formControlName="areaCode" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field
+            [labelWidth]="'160px'"
+            label="Chi nhánh"
+            for="orgCode"
+            [control]="getControl('orgCode')"
+            required
+            [errorMap]="{
+                    required: 'Chi nhánh là bắt buộc.',
+            }"
+            labelRight
+          >
+            <select type="text" id="orgCode" formControlName="orgCode">
+              <option *ngFor="let org of organizations" [value]="org.orgCode">
+                {{ org.orgName }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <lib-form-field
+          [labelWidth]="'160px'"
+          label="Tên khu vực"
+          for="areaName"
+          [control]="getControl('areaName')"
+          required
+          [errorMap]="{
+                    required: 'Tên khu vực là bắt buộc.',
+          }"
+        >
+          <input type="text" id="areaName" formControlName="areaName" />
+        </lib-form-field>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <lib-form-field
+            [labelWidth]="'160px'"
+            label="Loại khu vực"
+            for="areaTypeCode"
+            [control]="getControl('areaTypeCode')"
+            required
+            [errorMap]="{
+                    required: 'Loại khu vực là bắt buộc.',
+            }"
+          >
+            <select type="text" id="areaTypeCode" formControlName="areaTypeCode">
+              <option *ngFor="let areaType of areaTypes" [value]="areaType.areaTypeCode">
+                {{ areaType.areaTypeName }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <lib-form-field
+            [labelWidth]="'160px'"
+            label="Phường/Xã"
+            for="wardCode"
+            [control]="getControl('wardCode')"
+            required
+            labelRight
+            [errorMap]="{
+                    required: 'Phường/Xã là bắt buộc.',
+            }"
+          >
+            <select type="text" id="wardCode" formControlName="wardCode">
+              <option *ngFor="let ward of wards" [value]="ward.wardCode">
+                {{ ward.wardName }}
+              </option>
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <lib-form-field label="Phân loại địa bàn" required labelWidth="160px">
+          <div class=" card">
+            <div *ngFor="let ruralArea of ruralAreas">
+              <!-- Parent checkbox (read-only, just reflects state) -->
+              <div class="form-check">
+                <mat-checkbox
+                  [checked]="selectedParentCode === ruralArea.commonCode"
+                  [value]="ruralArea.commonCode"
+                  [disabled]="true"
+                >
+                  {{ ruralArea.commonName }}
+                </mat-checkbox>
+              </div>
+
+              <!-- Child checkboxes -->
+              <div *ngFor="let child of ruralArea.children" class="nested-checks">
+                <div class="form-check">
+                  <mat-checkbox
+                    [checked]="selectedChildCode === child.commonCode"
+                    [value]="child.commonCode"
+                    [disabled]="
+                      isView ||
+                      (selectedChildCode !== null && selectedChildCode !== child.commonCode)
+                    "
+                    (change)="onChildChange(child)"
+                    (blur)="onTouched()"
+                  >
+                    {{ child.commonName }}
+                  </mat-checkbox>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check">
+              <mat-checkbox formControlName="isRuralArea" [disabled]="isView">
+                Địa bàn nông thôn
+              </mat-checkbox>
+            </div>
+            <div
+              *ngIf="
+                formGroup.get('selectedChildCode')?.invalid &&
+                formGroup.get('selectedChildCode')?.touched
+              "
+              [style.fontSize.px]="14"
+              [style.fontWeight]="500"
+              [style.color]="'#d32f2f'"
+            >
+              Phân loại địa bàn hoạt động là bắt buộc.
+            </div>
+          </div>
+        </lib-form-field>
+      </div>
+      <div class="row">
+        <lib-form-field
+          [labelWidth]="'160px'"
+          label="Mô tả"
+          for="description"
+          [control]="getControl('description')"
+        >
+          <textarea id="description" formControlName="description" rows="3"></textarea>
+        </lib-form-field>
+      </div>
+    </div>
+  </form>
+
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn class="w-80px" customType="save" color="primary" (clicked)="onSubmit()">
+        Lưu
+      </lib-btn>
+    }
+
+    <lib-btn class="w-100px" customType="back" color="warning" (clicked)="closeModal(false)">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

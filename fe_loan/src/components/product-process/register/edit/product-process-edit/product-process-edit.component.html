@@ -1,0 +1,24 @@
+<lib-bpm-tabs
+  title="Đăng ký sản phẩm"
+  [bpmData]="bpmData"
+  [businessTabs]="visibleBusinessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="productBaseService.downloadFile.bind(productBaseService)"
+  [mode]="'edit'"
+  [bpmActionConfig]="bpmActionConfig"
+  [showAudit]="false"
+  [showActivityLog]="true"
+  (taskFilesChange)="onTaskFilesChange($event)"
+  (deletedFileIdsChange)="onDeletedFileIdsChange($event)"
+  (tabChange)="handleTabChange($event)"
+>
+  <ng-template>
+    <app-general-info
+      [formBasicInfo]="formBasicInfo"
+      [isView]="false"
+      [expandAll]="true"
+      [initialDetails]="currentDetails"
+      (detailsChange)="onDetailsChange($event)"
+    />
+  </ng-template>
+</lib-bpm-tabs>

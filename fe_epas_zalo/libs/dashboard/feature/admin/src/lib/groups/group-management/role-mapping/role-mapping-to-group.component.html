@@ -1,0 +1,23 @@
+<lib-card-flex>
+  <table-flex
+    [data]=roleData
+    [columns]= columns
+    [options]="options"
+    [addText]="'Assign role'"
+    [deleteAllText]="'Unassign'"
+    (addClick)="assignRoles()"
+    (deleteAll)="unAssign($event)"
+    [isLoading]= isLoading>
+  </table-flex>
+  <div mat-dialog-actions class="dialog-actions action">
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Quay lại'"
+      [tooltip]="'Quay lại'"
+      [icon]="'keyboard_return'"
+      [size]="'medium'"
+      [color]="'accent'"
+      (onClick)="onBack()"
+    ></button-flex>
+  </div>
+</lib-card-flex>

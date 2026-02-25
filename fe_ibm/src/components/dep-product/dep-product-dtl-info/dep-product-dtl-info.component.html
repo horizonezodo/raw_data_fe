@@ -1,0 +1,22 @@
+<div class="header-content">
+  <lib-title-flex [title]="title">
+    @if (!isView) {
+      <lib-btn title-button customType="add" (click)="onAdd()" (keydown.enter)="$event.preventDefault(); onAdd()">Thêm mới</lib-btn>
+    }
+  </lib-title-flex>
+</div>
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="isView ? tbConfigView : tbConfig"
+    [dataTable]="tableData"
+    [columns]="columns"
+    [actions]="isView ? [] : actions"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    (downloadExcel)="downloadExcel($event)"
+    (searchChanged)="onSearchChanged($event)"
+    (rowDoubleClick)="onView($event)"
+  />
+</div>

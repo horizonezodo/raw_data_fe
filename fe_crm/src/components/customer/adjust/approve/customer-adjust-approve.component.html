@@ -1,0 +1,27 @@
+<lib-bpm-tabs
+  [title]="pageTitle"
+  [bpmData]="customerDetail?.bpmData"
+  [businessTabs]="businessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="bpmClientService.downloadFile"
+  [fieldNameMap]="customerManagerService.fieldNameMap"
+  [mode]="isViewOnly ? 'view' : 'approve'"
+  [bpmActionConfig]="bpmActionConfig"
+  [showAudit]="true"
+  (tabChange)="handleTabChange($event)"
+>
+  <ng-template #businessTab0>
+    <app-general-info
+      [formGroup]="mainFormGroup"
+      [customerType]="customerType"
+      [commonData]="commonData"
+      [action]="'approve'"
+      [type]="'adjust'"
+      [taskProcessFiles]="taskProcessFiles"
+    />
+  </ng-template>
+
+  <ng-template #businessTab1>
+    <app-cust-reln [customerRelations]="customerRelations" [action]="'approve'" />
+  </ng-template>
+</lib-bpm-tabs>

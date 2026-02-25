@@ -1,0 +1,88 @@
+<form [formGroup]="frame.formGroup" class="two-col-grid">
+  <ng-container *ngFor="let c of frame.meta">
+    <div
+      class="form-cell"
+      [style.gridColumn]="c.col + 1"
+      [style.gridRow]="c.row + 1"
+      [class.disabled]="!c.isEnabled"
+    >
+      <label class="form-label">{{ c.label }}</label>
+
+      <input
+        class="form-control form-control-sm"
+        *ngIf="c.controlType === 'TEXTBOX'"
+        type="text"
+        [formControlName]="c.code"
+      />
+
+      <input
+        class="form-control form-control-sm"
+        *ngIf="c.controlType === 'DATE'"
+        type="date"
+        [formControlName]="c.code"
+      />
+
+      <input
+        class="form-control form-control-sm"
+        *ngIf="c.controlType === 'MONTH'"
+        type="month"
+        [formControlName]="c.code"
+      />
+
+      <input
+        class="form-control form-control-sm"
+        *ngIf="c.controlType === 'DATE_END_AUTO'"
+        type="date"
+        [formControlName]="c.code"
+      />
+
+      <select
+        class="form-select form-select-sm"
+        *ngIf="c.controlType === 'COMBOBOX'"
+        [formControlName]="c.code"
+      >
+        <option value="" disabled selected>-- Vui lòng chọn --</option>
+        <option *ngFor="let o of c.options" [ngValue]="o.value">
+          {{ o.label }}
+        </option>
+      </select>
+
+      <mat-form-field
+        *ngIf="c.controlType === 'MULTI_COMBO'"
+        appearance="outline"
+        class="mat-form-field-sm"
+      >
+        <mat-select
+          [formControlName]="c.code"
+          multiple
+          placeholder="-- Vui lòng chọn --"
+        >
+          <mat-option *ngFor="let o of c.options" [value]="o.value">
+            {{ o.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-checkbox
+        *ngIf="c.controlType === 'CHECKBOX'"
+        [formControlName]="c.code"
+        class="form-checkbox"
+      >
+      </mat-checkbox>
+
+      <mat-radio-group
+        *ngIf="c.controlType === 'RADIOGROUP'"
+        [formControlName]="c.code"
+        class="form-radio-group"
+      >
+        <mat-radio-button
+          *ngFor="let o of c.options"
+          [value]="o.value"
+          class="form-radio-button"
+        >
+          {{ o.label }}
+        </mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </ng-container>
+</form>

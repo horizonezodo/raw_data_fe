@@ -1,0 +1,121 @@
+<form [formGroup]="formBasicInfo" class="d-flex">
+  <div class="col-md-12">
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'130px'"
+          [label]="'Mã lãi suất'"
+          [control]="getControl('interestRateCode')"
+          required
+          [errorMap]="{ required: 'Mã lãi suất là bắt buộc.' }"
+        >
+          <input
+            type="text"
+            formControlName="interestRateCode"
+            (blur)="onBlur('interestRateCode', 'Mã lãi suất')"
+          />
+        </lib-form-field>
+      </div>
+      <div class="col-md-8 mb-1">
+        <lib-form-field
+          [labelWidth]="'130px'"
+          [label]="'Chi nhánh'"
+          [control]="getControl('orgCode')"
+          required
+          labelRight
+        >
+          <select formControlName="orgCode" (blur)="onBlur('orgCode', 'Chi nhánh')">
+            @for (org of listOrg; track org.orgCode) {
+              <option value="{{ org.orgCode }}">{{ org.orgName }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 mb-1">
+        <lib-form-field
+          [labelWidth]="'130px'"
+          [label]="'Tên lãi suất'"
+          [control]="getControl('interestRateName')"
+          required
+          [errorMap]="{ required: 'Tên lãi suất là bắt buộc.' }"
+        >
+          <input
+            type="text"
+            formControlName="interestRateName"
+            (blur)="onBlur('interestRateName', 'Tên lãi suất')"
+          />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'130px'"
+          [label]="'Loại lãi suất'"
+          [control]="getControl('interestRateType')"
+          required
+          [errorMap]="{ required: 'Loại lãi suất là bắt buộc.' }"
+        >
+          <select
+            formControlName="interestRateType"
+            (blur)="onBlur('interestRateType', 'Loại lãi suất')"
+          >
+            @for (org of listRateType; track org.commonCode) {
+              <option value="{{ org.commonCode }}">{{ org.commonName }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'130px'"
+          [label]="'Loại tiền tệ'"
+          [control]="getControl('currencyCode')"
+          labelRight
+          required
+          [errorMap]="{ required: 'Loại tiền tệ là bắt buộc.' }"
+        >
+          <select formControlName="currencyCode" (blur)="onBlur('currencyCode', 'Loại tiền tệ')">
+            @for (org of listCurrency; track org.currencyCode) {
+              <option value="{{ org.currencyCode }}">{{ org.currencyCode }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'130px'"
+          [label]="'Trạng thái'"
+          [control]="getControl('isActive')"
+          labelRight
+          required
+        >
+          <select formControlName="isActive" (blur)="onBlur('isActive', 'Trạng thái')">
+            <option value="1">Hiệu lực</option>
+            <option value="0">Hết hiệu lực</option>
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-1">
+        <lib-form-field
+          [labelWidth]="'130px'"
+          [label]="'Áp dụng lãi suất'"
+          [control]="getControl('applyType')"
+          required
+          [errorMap]="{ required: 'Áp dụng lãi suất là bắt buộc.' }"
+        >
+          <select formControlName="applyType" (blur)="onBlur('applyType', 'Áp dụng lãi suất')">
+            @for (org of listApplyType; track org.commonCode) {
+              <option value="{{ org.commonCode }}">{{ org.commonName }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

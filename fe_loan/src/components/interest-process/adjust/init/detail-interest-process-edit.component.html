@@ -1,0 +1,26 @@
+<lib-bpm-tabs
+  title="Khởi tạo Điều chỉnh lãi suất"
+  [bpmData]="bpmData"
+  [businessTabs]="visibleBusinessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="interestAdjustService.downloadFile.bind(interestAdjustService)"
+  [mode]="'edit'"
+  [bpmActionConfig]="bpmActionConfig"
+  [showAudit]="true"
+  [showActivityLog]="false"
+  (taskFilesChange)="taskProcessFiles = $event"
+  (deletedFileIdsChange)="deletedFileIds = $event"
+  (tabChange)="handleTabChange($event)"
+>
+  <ng-template #businessTab0>
+    <app-general-info
+      #generalInfo
+      [action]="'init'"
+      [type]="'register'"
+      [formBasicInfo]="formBasicInfo"
+      [isView]="isView"
+      [taskProcessFiles]="taskProcessFiles"
+      (taskProcessFilesChange)="taskProcessFiles = $event"
+    />
+  </ng-template>
+</lib-bpm-tabs>

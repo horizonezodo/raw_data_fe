@@ -1,0 +1,72 @@
+<lib-layout-sidebar-dynamic class="h-100">
+  <div sidebar-header>
+    <form [formGroup]="sidebarFormGroup">
+      <select class="h-100" formControlName="orgCode" (change)="onOrgCodeChange($event)">
+        <option [value]="''">Tất cả chi nhánh</option>
+        <option *ngFor="let branch of organizations" [value]="branch.orgCode">
+          {{ branch.orgName }}
+        </option>
+      </select>
+    </form>
+  </div>
+  <div sidebar-body>
+    <div class="d-flex items-center justify-content-between">
+      <!-- Loại khu vực -->
+      <mat-checkbox
+        color="primary"
+        [checked]="isAllSelected()"
+        (change)="toggleSelectAll($event.checked)"
+      >
+        <b>Phân hệ</b>
+      </mat-checkbox>
+      <button mat-icon-button (click)="isExpandBusModule()" class="no-style-btn">
+        <mat-icon>
+          {{ busModulesExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
+      </button>
+    </div>
+    <div *ngIf="busModulesExpanded" style="margin-left: 16px">
+      <div *ngFor="let busModule of busModules">
+        <mat-checkbox
+          color="primary"
+          [checked]="moduleCodes.includes(busModule.moduleCode!)"
+          (change)="onBusModuleCheckboxChange(busModule.moduleCode!, $event.checked)"
+          >{{ busModule.moduleName }}
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+
+  <div content-body class="h-100 d-flex flex-column">
+    <lib-title-flex [title]="title" [subtitle]="subTitle">
+      <div title-button>
+        <div class="lib-title-button">
+          <lib-btn
+            customType="add"
+            (keydown.enter)="openModal(undefined, 'add')"
+            (keydown.space)="openModal(undefined, 'add')"
+            (clicked)="openModal(undefined, 'add')"
+          >
+            Thêm mới
+          </lib-btn>
+        </div>
+      </div>
+    </lib-title-flex>
+    <div class="p-2 h-100">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="ctgCfgInterestRate"
+        [columns]="columns"
+        [actions]="actions"
+        [isLoading]="isLoading"
+        [length]="totalElements"
+        [pageIndex]="pageIndex"
+        [pageSize]="pageSize"
+        [customHeightTable]="'calc(100vh - 240px)'"
+        (downloadExcel)="downloadExcel($event)"
+        (searchChanged)="onSearchChanged($event)"
+        (rowDoubleClick)="openModal($event, 'view')"
+      />
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

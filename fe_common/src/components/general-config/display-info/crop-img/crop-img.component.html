@@ -1,0 +1,41 @@
+<div class="upload-section">
+  <div class="custom-file-upload d-flex align-items-center">
+    <button *ngIf="!uploadedUrl && !croppedFileName" type="button" class="custom-file-label" (click)="openDialog()"
+      (keydown.enter)="openDialog()" (keydown.space)="openDialog(); $event.preventDefault()"
+      style="cursor: pointer">Chọn tệp</button>
+    <a *ngIf="uploadedUrl" class="custom-file-name flex-grow-1" [href]="uploadedUrl" target="_blank">{{ uploadedUrl
+      }}</a>
+    <span *ngIf="!uploadedUrl && !croppedFileName" class="custom-file-name flex-grow-1">
+      Chưa có tệp nào được chọn
+    </span>
+    <!-- Show file info and upload button after crop, before upload -->
+    <span *ngIf="croppedFileName && !uploadedUrl" class="custom-file-name flex-grow-1">
+      {{ croppedFileName }} | {{ croppedFileSizeText }}
+    </span>
+    <mat-icon *ngIf="croppedFileName && !uploadedUrl && !isUploading" class="upload-icon" role="button" tabindex="0"
+      (click)="uploadFile()" (keydown.enter)="uploadFile()"
+      (keydown.space)="uploadFile(); $event.preventDefault()">upload</mat-icon>
+    <mat-icon *ngIf="uploadedUrl" class="delete-icon" role="button" tabindex="0" (click)="deleteImage()"
+      (keydown.enter)="deleteImage()" (keydown.space)="deleteImage(); $event.preventDefault()">delete</mat-icon>
+  </div>
+
+  <!-- Upload Progress Bar -->
+  <div *ngIf="isUploading" class="upload-progress">
+    <div class="progress-info">
+      <span class="progress-text">Đang upload: {{ croppedFileName }}</span>
+      <span class="progress-percentage">{{ uploadProgress | number : '1.0-0' }}%</span>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" [style.width.%]="uploadProgress"></div>
+    </div>
+    <div class="progress-details">
+      <span class="file-size">{{ croppedFileSizeText }}</span>
+      <span class="upload-status">Đang tải lên...</span>
+    </div>
+  </div>
+  <span *ngIf="!uploadedUrl && !croppedFileName" class="custom-file-desc">
+    Chọn tệp tin {{ allowedTypes.join('/').toUpperCase() }} có kích thước tối đa
+    {{ maxOutputSize / 1024 }}KB và độ phân giải {{ width }}x{{ height }}
+    pixel.
+  </span>
+</div>

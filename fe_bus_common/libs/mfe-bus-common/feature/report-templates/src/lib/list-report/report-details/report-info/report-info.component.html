@@ -1,0 +1,544 @@
+<form [formGroup]="formReportInfo" class="form-body p-2">
+  <mat-accordion>
+    <mat-expansion-panel expanded>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Thông tin chung</mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm">Mã báo cáo (*):</label>
+              <div class="col-md-8">
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  formControlName="reportCode"
+                />
+                <div
+                  *ngIf="
+                    formReportInfo.get('reportCode')?.invalid &&
+                    formReportInfo.get('reportCode')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  <small
+                    *ngIf="formReportInfo.get('reportCode')?.errors?.['required']"
+                    >Mã báo cáo là bắt buộc.</small
+                  >
+                  <small
+                    *ngIf="formReportInfo.get('reportCode')?.errors?.['pattern']"
+                    >Mã báo cáo không đúng định dạng (chỉ gồm chữ, số, dấu chấm,
+                    dấu gạch dưới).</small
+                  >
+                  <small
+                    class="text-danger"
+                    *ngIf="
+          !formReportInfo.get('reportCode')?.errors?.['required'] &&
+          formReportInfo.get('reportCode')?.errors?.['isExist'] &&
+          formReportInfo.get('reportCode')?.touched
+        "
+                   
+                  >
+                    Mã báo cáo đã tồn tại.
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm text-md-end"
+                >Mã nhóm báo cáo (*):</label
+              >
+              <div class="col-md-8">
+                <ng-select
+                  [items]="listGroupReport"
+                  bindLabel="reportGroupDisplay"
+                  bindValue="reportGroupCode"
+                  formControlName="reportGroupCode"
+                  [searchable]="true"
+                  [clearable]="true"
+                  placeholder="Chọn nhóm báo cáo"
+                />
+                <div
+                  *ngIf="
+                    formReportInfo.get('reportGroupCode')?.invalid &&
+                    formReportInfo.get('reportGroupCode')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  <small
+                    *ngIf="formReportInfo.get('reportGroupCode')?.errors?.['required']"
+                    >Mã nhóm báo cáo là bắt buộc.</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="col-md-2 col-form-label-sm">Tên báo cáo (*):</label>
+          <div class="col-md-10">
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              formControlName="reportCodeName"
+            />
+            <div
+              *ngIf="
+                formReportInfo.get('reportCodeName')?.invalid &&
+                formReportInfo.get('reportCodeName')?.touched
+              "
+              class="text-danger mt-1"
+            >
+              <small
+                *ngIf="formReportInfo.get('reportCodeName')?.errors?.['required']"
+                >Tên báo cáo là bắt buộc.</small
+              >
+              <small
+                *ngIf="formReportInfo.get('reportCodeName')?.errors?.['maxlength']"
+                >Tên báo cáo không được vượt quá 256 ký tự.</small
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Tên báo cáo (EN) (*):</label>
+        <div class="col-md-10">
+          <input
+            type="text"
+            class="form-control form-control-sm"
+            formControlName="reportCodeNameEn"
+          />
+          <div
+            *ngIf="
+              formReportInfo.get('reportCodeNameEn')?.invalid &&
+              formReportInfo.get('reportCodeNameEn')?.touched
+            "
+            class="text-danger mt-1"
+          >
+            <small
+              *ngIf="formReportInfo.get('reportCodeNameEn')?.errors?.['required']"
+              >Tên báo cáo (EN) là bắt buộc.</small
+            >
+            <small
+              *ngIf="formReportInfo.get('reportCodeNameEn')?.errors?.['maxlength']"
+              >Tên báo cáo (EN) không được vượt quá 256 ký tự.</small
+            >
+          </div>
+        </div>
+      </div> -->
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm"
+                >Loại báo cáo (*):</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="reportType"
+                >
+                  <option
+                    *ngFor="let item of listReportTypes"
+                    [value]="item.commonCode"
+                  >
+                    {{ item.commonName }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="
+                    formReportInfo.get('reportType')?.invalid &&
+                    formReportInfo.get('reportType')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  <small
+                    *ngIf="formReportInfo.get('reportType')?.errors?.['required']"
+                    >Loại báo cáo là bắt buộc.</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                formControlName="isDisplayHomePage"
+              />
+              <label class="ms-2 col-form-label-sm"
+                >Hiển thị lên trang chủ</label
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm"
+                >Loại dữ liệu đầu vào (*):</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="dataSourceType"
+                >
+                  <option
+                    *ngFor="let value of dataSourceTypeValues"
+                    [value]="value"
+                  >
+                    {{ value }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="
+                    formReportInfo.get('dataSourceType')?.invalid &&
+                    formReportInfo.get('dataSourceType')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  <small
+                    *ngIf="formReportInfo.get('dataSourceType')?.errors?.['required']"
+                    >Loại dữ liệu đầu vào là bắt buộc.</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm text-md-end"
+                >Mã file template <span *ngIf="!isCM036001">(*)</span>:</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="templateCode"
+                >
+                  <option
+                    *ngFor="let item of listTemplateFile"
+                    [value]="item.templateCode"
+                  >
+                    {{ item.templateCode }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="
+                    formReportInfo.get('templateCode')?.invalid &&
+                    formReportInfo.get('templateCode')?.touched
+                  "
+                  class="text-danger mt-1"
+                >
+                  <small
+                    *ngIf="formReportInfo.get('templateCode')?.errors?.['required']"
+                    >Mã file template là bắt buộc.</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm">Thứ tự sắp xếp:</label>
+              <div class="col-md-8">
+                <input
+                  type="number"
+                  class="form-control form-control-sm text-end"
+                  formControlName="sortNumber"
+                  inputmode="numeric"
+                  pattern="^[1-9][0-9]*$"
+                  (keypress)="allowOnlyPositiveIntegers($event)"
+                  min="1"
+                  step="1"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row align-items-center">
+          <label class="col-md-2 col-form-label-sm label-long"
+            >Đường dẫn báo cáo / Nguồn dữ liệu:</label
+          >
+          <div class="col-md-10 mb-3">
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              formControlName="reportSource"
+            />
+            <div
+              *ngIf="
+                formReportInfo.get('reportSource')?.invalid &&
+                formReportInfo.get('reportSource')?.touched
+              "
+              class="text-danger mt-1"
+            >
+              <small
+                *ngIf="formReportInfo.get('reportSource')?.errors?.['maxlength']"
+                >Đường dẫn báo cáo không được vượt quá 4000 ký tự.</small
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="col-md-2 col-form-label-sm"
+            >Đường dẫn kiểm tra BC:</label
+          >
+          <div class="col-md-10">
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              formControlName="reportUrlCheck"
+            />
+            <div
+              *ngIf="
+                formReportInfo.get('reportUrlCheck')?.invalid &&
+                formReportInfo.get('reportUrlCheck')?.touched
+              "
+              class="text-danger mt-1"
+            >
+              <small
+                *ngIf="formReportInfo.get('reportUrlCheck')?.errors?.['maxlength']"
+                >Đường dẫn kiểm tra báo cáo không được vượt quá 512 ký
+                tự.</small
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="col-md-2 col-form-label-sm">Mô tả:</label>
+          <div class="col-md-10">
+            <textarea
+              class="form-control form-control-sm"
+              rows="3"
+              formControlName="description"
+            ></textarea>
+            <div
+              *ngIf="
+                formReportInfo.get('description')?.invalid &&
+                formReportInfo.get('description')?.touched
+              "
+              class="text-danger mt-1"
+            >
+              <small
+                *ngIf="formReportInfo.get('description')?.errors?.['maxlength']"
+                >Mô tả không được vượt quá 512 ký tự.</small
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Thông tin định dạng</mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm">Số làm tròn:</label>
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="roundingDigits"
+                >
+                  <option
+                    *ngFor="let item of listRoundingDigits"
+                    [value]="item.commonValue"
+                  >
+                    {{ item.commonValue }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm text-md-end"
+                >Dấu ngăn cách:</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="separator"
+                >
+                  <option
+                    *ngFor="let item of listSeparators"
+                    [value]="item.commonValue"
+                  >
+                    {{ item.commonValue }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm"
+                >Số chữ thập phân:</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="decimalPlaces"
+                >
+                  <option
+                    *ngFor="let item of listDecimalPlaces"
+                    [value]="item.commonValue"
+                  >
+                    {{ item.commonValue }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm text-md-end"
+                >Dấu thập phân:</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="decimalSeparator"
+                >
+                  <option
+                    *ngFor="let item of listDecimalSeparators"
+                    [value]="item.commonValue"
+                  >
+                    {{ item.commonValue }}
+                  </option>
+                </select>
+                <small
+                  class="text-danger"
+                  *ngIf="
+    formReportInfo.errors?.['decimalSameAsSeparator'] &&
+    (formReportInfo.get('decimalSeparator')?.touched ||
+      formReportInfo.get('separator')?.touched)
+  "
+                >
+                  Dấu thập phân không được trùng với dấu ngăn cách.
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm"
+                >Loại định dạng thập phân:</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="dataFormatType"
+                >
+                  <option
+                    *ngFor="let item of listDecimalFormatTypes"
+                    [value]="item.commonValue"
+                  >
+                    {{ item.commonValue }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm text-md-end"
+                >Định dạng phần thập phân:</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="decimalFormat"
+                >
+                  <option
+                    *ngFor="let item of listDecimalFormats"
+                    [value]="item.commonValue"
+                  >
+                    {{ item.commonValue }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm"
+                >Định dạng hiển thị số 0:</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="zeroDisplayFormat"
+                >
+                  <option
+                    *ngFor="let item of listZeroDisplayFormats"
+                    [value]="item.commonValue"
+                  >
+                    {{ item.commonValue }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-md-4 col-form-label-sm text-md-end"
+                >Định dạng hiển thị số âm:</label
+              >
+              <div class="col-md-8">
+                <select
+                  class="form-select form-select-sm"
+                  formControlName="negativeDisplayFormat"
+                >
+                  <option
+                    *ngFor="let item of listNegativeDisplayFormats"
+                    [value]="item.commonValue"
+                  >
+                    {{ item.commonValue }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</form>
+
+<div class="form-footer">
+  <btn *ngIf="!isView" customType="save" (onClick)="onSubmit()"> Lưu </btn>
+  <btn customType="back" (onClick)="closeModal(false)"> Quay lại </btn>
+</div>

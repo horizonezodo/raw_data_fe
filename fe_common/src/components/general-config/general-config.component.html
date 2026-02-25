@@ -1,0 +1,30 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subTitle">
+    <lib-btn title-button customType="save" (clicked)="onSubmit()">Lưu cấu hình</lib-btn>
+  </lib-title-flex>
+</div>
+<div class="body-content">
+  <lib-tab-flex [tabs]="tabs" [selectedTabId]="selectedTab" (tabChange)="handleTabChange($event)">
+    <div class="p-2 h-100">
+      @if (selectedTab === 0) {
+        <app-display-info #displayInfoTab />
+      }
+      @if (selectedTab === 1) {
+        <app-captcha-config #captchaConfigTab />
+      }
+      @if (selectedTab === 2) {
+        <app-security-config #securityConfigTab />
+      }
+      @if (selectedTab === 3) {
+        <app-favorites-count #favoritesCountTab />
+      }
+      @if (selectedTab === 4) {
+        <app-homepage-info #homepageInfoCountTab />
+      }
+    </div>
+  </lib-tab-flex>
+</div>
+<!--
+<div class="footer-content py-2 px-3 d-flex justify-content-end border-top">
+  <lib-btn customType="save" (clicked)="onSubmit()">Lưu cấu hình</lib-btn>
+</div> -->

@@ -1,0 +1,13 @@
+<div class="select-language-container">
+  <div (click)="toggleLanguageMenu()" class="img-flag toggle">
+    <img [src]="selectedLanguage.flagPath" [alt]="selectedLanguage.code" />
+  </div>
+  <div *ngIf="languageMenuVisible" class="language-menu">
+    <button *ngFor="let lang of languages" (click)="setLanguage(lang)" class="language-item">
+      <div class="img-flag">
+        <img [src]="lang.flagPath" [alt]="lang.code" />
+      </div>
+      <span>{{lang.name}}</span>
+    </button>
+  </div>
+</div>

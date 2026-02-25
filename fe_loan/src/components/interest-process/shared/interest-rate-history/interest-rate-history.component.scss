@@ -1,0 +1,21 @@
+.group-scroll {
+  max-height: 60vh; /* hoặc 400px / calc(100vh - 250px) */
+  overflow-y: auto;
+  padding-right: 4px; /* tránh che content bởi scrollbar */
+}
+
+.disabled {
+  pointer-events: none; /* không cho click, focus */
+  background-color: #f9f6f6;
+  color: rgba(0, 0, 0, 0.5019607843);
+  cursor: not-allowed;
+}
+
+.btn-all {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}

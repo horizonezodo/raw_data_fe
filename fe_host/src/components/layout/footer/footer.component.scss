@@ -1,0 +1,44 @@
+@use '@epas/core/styles/variables' as *;
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 265px;
+  right: 0;
+  width: calc(100% - 265px);
+  height: 40px;
+  background-color: $color-layout;
+  font-size: small;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+  z-index: 998;
+  transition: left 0.3s ease, width 0.3s ease;
+
+  &.sidebar-collapsed {
+    left: 60px;
+    width: calc(100% - 60px);
+  }
+
+  .footer-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .icon {
+      font-size: 16px !important;
+      width: 16px !important;
+      height: 16px !important;
+      margin-right: 4px;
+      color: #009ef7;
+    }
+  }
+}
+
+.isFullFooter {
+  left: 0;
+  z-index: 2000;
+  width: 100%;
+}

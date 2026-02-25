@@ -1,0 +1,39 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="form" class="card p-2 m-2">
+      <div class="row mb-2">
+        <lib-form-field
+          label="Tên nhóm người dùng"
+          for="groupName"
+          [control]="getControl('groupName')"
+          [labelWidth]="'160px'"
+          required
+        >
+          <input type="text" id="groupName" formControlName="groupName" />
+        </lib-form-field>
+      </div>
+      <div class="row">
+        <lib-form-field
+          label="Nhóm cấp cha"
+          for="parentId"
+          [control]="getControl('parentId')"
+          [labelWidth]="'160px'"
+        >
+          <select id="parentId" formControlName="parentId">
+            <option [ngValue]="null">-- Không có --</option>
+            @for (g of parentOptions; track g.id) {
+            <option [ngValue]="g.id">{{ g.name }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <lib-btn customType="save" (clicked)="saveData()">Lưu</lib-btn>
+    <lib-btn customType="back" (clicked)="closeModal()">Quay lại</lib-btn>
+  </div>
+</div>

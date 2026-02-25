@@ -1,0 +1,47 @@
+<div class="modal-container">
+  <div>
+    <lib-title-flex [title]="title" [subtitle]="subTitle"></lib-title-flex>
+  </div>
+
+  <div class="modal-body">
+    <lib-tab-flex [tabs]="tabs" [selectedTabId]="selectedTab" (tabChange)="handleTabChange($event)">
+      <div class="p-2 h-100">
+        @if (selectedTab === 0) {
+          <app-employee-general-info-tab [viewMode]="viewMode" />
+        }
+        @if (selectedTab === 1) {
+          <app-employee-family-info-tab [viewMode]="viewMode" />
+        }
+        @if (selectedTab === 2) {
+          <app-employee-authorization-info-tab [viewMode]="viewMode" />
+        }
+        @if (selectedTab === 3) {
+          <app-employee-attachments-tab />
+        }
+        @if (selectedTab === 4) {
+          <app-employee-transaction-history-tab />
+        }
+        @if (selectedTab === 5) {
+          <app-employee-activity-log-tab [viewMode]="viewMode" />
+        }
+      </div>
+    </lib-tab-flex>
+  </div>
+
+  <div class="modal-footer">
+    @if (isSaveMode()) {
+      <lib-btn color="success" icon="check" (clicked)="onSave()"> Hoàn thành </lib-btn>
+    }
+    @if (isRegisterMode()) {
+      <lib-btn color="success" icon="check" (clicked)="onComplete()"> Hoàn thành </lib-btn>
+      <lib-btn customType="cancel" (clicked)="onCancel()"> Hủy lệnh </lib-btn>
+      <lib-btn customType="save" (clicked)="onSaveDraft()"> Lưu tạm </lib-btn>
+    }
+    @if (isApproveRegisterMode()) {
+      <lib-btn color="success" icon="check" (clicked)="onApprove()"> Phê duyệt </lib-btn>
+      <lib-btn customType="cancel" (clicked)="onReject()"> Từ chối phê duyệt </lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="onBack()">Quay lại</lib-btn>
+  </div>
+</div>
+

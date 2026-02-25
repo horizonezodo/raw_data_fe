@@ -1,0 +1,146 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title">Danh sách hồ sơ tài liệu</h5>
+  </div>
+  <div class="card-body">
+    <lib-txn-table
+      [config]="mergedTableConfig"
+      [columns]="columns"
+      [data]="pagedAttachments"
+      [totalRecords]="totalRecords"
+      [cellTemplates]="cellTemplates"
+      [actionsTemplate]="actionsTemplate"
+      (pageChange)="onPageChange($event)"
+      (searchChange)="onSearchChange($event)"
+      (exportExcel)="onExportExcel()"
+    ></lib-txn-table>
+
+    <!-- Template cho cột Tên tài liệu -->
+    <ng-template #name let-row let-col="col" let_index="index">
+      <div class="d-flex align-items-center">
+        <span class="me-1"
+          >{{ row.name }} @if(row.required){ (<span class="text-danger">*</span
+          >) }</span
+        >
+      </div>
+    </ng-template>
+
+    <!-- Template cho cột File -->
+    <ng-template #file let-row let-col="col" let_index="index">
+      <!-- Nếu chưa có file nào (cả từ server và người dùng chọn) -->
+      @if ((!row.files || row.files.length === 0) && (!row.selectedFiles ||
+      row.selectedFiles.length === 0) && !disable) {
+      <div
+        class="file-drop-zone"
+        (dragover)="onDragOver($event)"
+        (drop)="onFileDrop($event, row)"
+      >
+        <div class="upload-instructions">
+          <mat-icon class="fs-4 text-primary">cloud_upload</mat-icon>
+          <p>Kéo & thả file vào đây</p>
+          <p>hoặc</p>
+          <p>
+            <span class="btn btn-primary btn-sm file-select-btn">
+              Chọn từ máy tính
+              <input
+                type="file"
+                multiple
+                (change)="onFileSelected($event, row)"
+                [accept]="'.' + row.allowedExtensions.split(',').join(',.')"
+                [disabled]="disable"
+              />
+            </span>
+          </p>
+          <small class="text-muted">
+            Tệp tin có các dạng: {{ row.allowedExtensions }}<br />
+            Tối đa {{ row.maxSizeMb }}MB/File
+          </small>
+        </div>
+      </div>
+      }
+
+      <!-- Nếu có file từ server hoặc file người dùng chọn -->
+      @if ((row.files && row.files.length > 0) || (row.selectedFiles &&
+      row.selectedFiles.length > 0)) {
+      <div class="file-list-container">
+        <!-- Files từ server -->
+        @if (row.files && row.files.length > 0) { @for (f of row.files; track
+        $index) {
+        <div class="file-item">
+          <div class="file-item-content">
+            <mat-icon
+              class="file-icon"
+              [style.color]="getFileIconColor(f.fileName)"
+            >
+              {{ getFileIcon(f.fileName) }}
+            </mat-icon>
+            <span class="file-name">{{ f.fileName }}</span>
+            <span class="file-size">{{ getFileSize(f.fileSizeMb) }}</span>
+            <button
+              type="button"
+              class="btn-icon"
+              (click)="onDownloadFile(f)"
+              matTooltip="Tải xuống"
+            >
+              <mat-icon class="text-primary">download</mat-icon>
+            </button>
+            @if (!disable) {
+            <button
+              type="button"
+              class="btn-icon"
+              (click)="removeExistingFile(row, $index)"
+              matTooltip="Xóa"
+            >
+              <mat-icon class="text-danger">delete</mat-icon>
+            </button>
+            }
+          </div>
+        </div>
+        } }
+
+        <!-- Files mới người dùng chọn -->
+        @if (row.selectedFiles && row.selectedFiles.length > 0) { @for (f of
+        row.selectedFiles; track $index) {
+        <div class="file-item">
+          <div class="file-item-content">
+            <mat-icon
+              class="file-icon"
+              [style.color]="getFileIconColor(f.name)"
+            >
+              {{ getFileIcon(f.name) }}
+            </mat-icon>
+            <span class="file-name">{{ f.name }}</span>
+            <span class="file-size"
+              >{{ getFileSize(f.size / (1024 * 1024)) }}</span
+            >
+            @if (!disable) {
+            <button
+              type="button"
+              class="btn-icon"
+              (click)="removeNewFile(row, $index)"
+              matTooltip="Xóa"
+            >
+              <mat-icon class="text-danger">delete</mat-icon>
+            </button>
+            }
+          </div>
+        </div>
+        } }
+      </div>
+      }
+    </ng-template>
+
+    <!-- Template cho cột Hành động: icon ghim để thêm file -->
+    <ng-template #actions let-row let-col="col" let_index="index">
+      <span class="btn-icon file-select-btn" matTooltip="Thêm file">
+        <mat-icon class="text-primary">attach_file</mat-icon>
+        <input
+          type="file"
+          multiple
+          (change)="onFileSelected($event, row)"
+          [accept]="'.' + row.allowedExtensions.split(',').join(',.')"
+        />
+      </span>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+{
+  "category": "http://localhost:4202",
+  "remote-dynamic": "http://localhost:4206",
+  "calculation": "http://localhost:4204/remoteEntry.mjs"
+}

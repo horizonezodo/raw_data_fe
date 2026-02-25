@@ -1,0 +1,15 @@
+<app-base-select-dialog
+  [headerText]="headerText"
+  [columns]="columns"
+  [tableData]="tableData"
+  [isLoading]="isLoading"
+  [totalItems]="totalItems"
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [selectedRow]="selectedRow"
+  (searchChanged)="onSearchChange($event)"
+  (rowClick)="onRowClick($event)"
+  (rowDoubleClick)="onRowDoubleClick($event)"
+  (save)="onSave()"
+  (cancelEvent)="onCancel()"
+></app-base-select-dialog>

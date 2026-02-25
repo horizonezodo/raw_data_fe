@@ -1,0 +1,318 @@
+<lib-side-bar-flex>
+  <div sidebar-header>
+    <form *ngIf="organizations?.length" [formGroup]="sidebarFormGroup">
+      <select
+        class="form-select form-select-sm form-profile"
+        formControlName="orgCode"
+        (change)="onOrgCodeChange()"
+      >
+        <option [value]="0">Tất cả chi nhánh</option>
+
+        <option
+          *ngFor="let organization of organizations"
+          [value]="organization.orgCode"
+        >
+          {{ organization.orgName }}
+        </option>
+      </select>
+    </form>
+  </div>
+  <div sidebar-body>
+    <div
+      style="margin-top: 8px; max-height: calc(100vh - 200px); overflow-y: auto"
+    >
+      <div class="d-flex items-center justify-content-between">
+        <!-- Loại khách hàng -->
+        <mat-checkbox
+          color="primary"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+          [checked]="isAllSelect"
+          (change)="toggleAllProcessGroups($event.checked)"
+        >
+          <b>Loại giao dịch</b>
+        </mat-checkbox>
+
+        <!-- Nút toggle -->
+        <button mat-icon-button (click)="isExpandProcessGroup()">
+          <mat-icon>
+            {{ typeGroup ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+          </mat-icon>
+        </button>
+      </div>
+
+      <!-- Danh sách nhóm loại giao dịch -->
+      <div *ngIf="typeGroup" style="margin-left: 16px">
+        <div *ngFor="let processGroup of processGroups">
+          <!-- Checkbox cấp 1 -->
+          <mat-checkbox
+            color="primary"
+            [checked]="isAllProcessTypeSelected(processGroup.processGroupCode)"
+            (change)="
+              initProcessTypeTree(processGroup.processGroupCode, $event.checked)
+            "
+          >
+            {{ processGroup.processGroupName }}
+          </mat-checkbox>
+
+          <!-- Checkbox con cấp 2 -->
+          <div style="margin-left: 16px; margin-top: 4px">
+            <ng-container *ngFor="let type of processTypes">
+              <mat-checkbox
+                *ngIf="type.processGroupCode === processGroup.processGroupCode"
+                color="primary"
+                class="d-block"
+                [checked]="
+                  this.processTypeListTree.includes(type.processTypeCode)
+                "
+                (change)="getProcessReq(type.processTypeCode, $event)"
+              >
+                {{ type.processTypeName }}
+              </mat-checkbox>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex items-center justify-content-between">
+        <mat-checkbox
+          color="primary"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+          [checked]="isAllSelectedStates"
+          (change)="initBusinessTree($event.checked)"
+        >
+          <b>Trạng thái giao dịch</b>
+        </mat-checkbox>
+        <button mat-icon-button (click)="isExpandState()">
+          <mat-icon>
+            {{
+              stateGroup ? 'keyboard_arrow_up' : 'keyboard_arrow_down'
+            }}</mat-icon
+          >
+        </button>
+      </div>
+      <div *ngIf="stateGroup" style="margin-left: 16px">
+        <mat-checkbox
+          *ngFor="let state of states"
+          color="primary"
+          style="display: block"
+          [checked]="this.businessStatusListTree.includes(state.code)"
+          (change)="searchTree(state.code, $event)"
+        >
+          {{ state.name }}
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+
+  <div content-body>
+    <lib-title-flex [title]="title" [subtitle]="subTitle" />
+    <div class="border-top p-4 card-table">
+      <div class="table-be-flex">
+        <div class="mat-accordion-header">
+          <mat-accordion multi>
+            <mat-expansion-panel class="custom-panel">
+              <mat-expansion-panel-header>
+                <div>
+                  <mat-panel-title>Tìm kiếm nâng cao</mat-panel-title>
+                </div>
+              </mat-expansion-panel-header>
+              <form [formGroup]="form" class="advanced-search-form">
+                <div class="grid wide">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <div class="item">
+                        <label class="label text-start">Mã giao dịch:</label>
+                        <input
+                          class="form-control form-control-sm"
+                          formControlName="processInstanceCode"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="item">
+                        <label class="label text-start">Loại giao dịch:</label>
+                        <select
+                          class="form-select form-select-sm"
+                          formControlName="processTypeCode"
+                        >
+                          <option value="">Tất cả loại giao dịch</option>
+                          <option
+                            *ngFor="let processType of processTypes"
+                            [value]="processType.processTypeCode"
+                          >
+                            {{ processType.processTypeName }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="item">
+                        <label class="label text-start"
+                          >Trạng thái giao dịch:</label
+                        >
+                        <select
+                          class="form-select form-select-sm"
+                          formControlName="businessStatus"
+                        >
+                          <option value="">Tất cả trạng thái</option>
+                          <option
+                            *ngFor="let state of states"
+                            [value]="state.code"
+                          >
+                            {{ state.name }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-4">
+                      <div class="item">
+                        <label class="label text-start">Mã khách hàng:</label>
+                        <input
+                          class="form-control form-control-sm"
+                          formControlName="customerCode"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="item">
+                        <label class="label text-start">Chi nhánh:</label>
+                        <select
+                          class="form-select form-select-sm"
+                          formControlName="orgCode"
+                        >
+                          <option value="">Tất cả chi nhánh</option>
+                          <option
+                            *ngFor="let organization of organizations"
+                            [value]="organization.orgCode"
+                          >
+                            {{ organization.orgName }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="item">
+                        <label class="label text-start">Trạng thái SLA:</label>
+                        <select
+                          class="form-select form-select-sm"
+                          formControlName="slaProcessColor"
+                        >
+                          <option value="">Tất cả trạng thái</option>
+                          <option
+                            *ngFor="let state of stateSlas"
+                            [value]="state.code"
+                          >
+                            {{ state.name }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-4">
+                      <div class="item">
+                        <label class="label text-start">Từ ngày(*):</label>
+
+                        <input
+                          type="date"
+                          class="form-control form-control-sm"
+                          formControlName="fromDate"
+                          [ngClass]="{
+                            'is-invalid':
+                              form.get('fromDate')?.invalid &&
+                              form.get('fromDate')?.touched
+                          }"
+                          style="width: 100%"
+                        />
+                      </div>
+                      <div
+                        class="text-danger text-end ps-1"
+                        *ngIf="
+                          form.get('fromDate')?.invalid &&
+                          form.get('fromDate')?.touched
+                        "
+                      >
+                        Vui lòng chọn ngày.
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="item">
+                        <label class="label text-start">Đến ngày(*):</label>
+
+                        <input
+                          type="date"
+                          class="form-control form-control-sm"
+                          formControlName="toDate"
+                          [ngClass]="{
+                            'is-invalid':
+                              form.get('toDate')?.invalid &&
+                              form.get('toDate')?.touched
+                          }"
+                        />
+                      </div>
+                      <div
+                        class="text-danger text-end ps-1"
+                        *ngIf="
+                          form.get('toDate')?.invalid &&
+                          form.get('toDate')?.touched
+                        "
+                      >
+                        Vui lòng chọn ngày.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+
+              <div class="search-action">
+                <btn
+                  colorTextHex="#ffffff"
+                  icon="search"
+                  bgColorHex="#007bff"
+                  (onClick)="onSubmit()"
+                >
+                  Tìm kiếm
+                </btn>
+                <btn
+                  colorTextHex="#ffffff"
+                  icon="autorenew"
+                  bgColorHex="#dc3545"
+                  (onClick)="onRefresh()"
+                >
+                  Làm mới
+                </btn>
+              </div>
+            </mat-expansion-panel>
+          </mat-accordion>
+        </div>
+      </div>
+    </div>
+    <div class="border-top p-2 pb-0 card-table">
+      <div class="table-be-flex">
+        <lib-tb-be-custom
+          [tbConfig]="tbConfig"
+          [dataTable]="process"
+          [columns]="columns"
+          [isLoading]="isLoading"
+          [length]="totalElements"
+          [pageIndex]="pageIndex"
+          [pageSize]="pageSize"
+          [customHeightTable]="'table-not-search'"
+          (searchChanged)="onSearchChanged($event)"
+          (rowDoubleClick)="onRowClick($event)"
+          (downloadExcel)="downloadExcel($event)"
+        />
+      </div>
+    </div>
+  </div>
+</lib-side-bar-flex>

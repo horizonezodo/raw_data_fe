@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ncf-uat-bus-common-fe-deployment
+  namespace: ncf-uat
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ncf-uat-bus-common-fe
+      environment: ncf-uat
+  template:
+    metadata:
+      labels:
+        app: ncf-uat-bus-common-fe
+        environment: ncf-uat
+    spec:
+      containers:
+      - name: epas-bus-common-fe
+        image: localhost:32000/epas-bus-common-fe:ncf-uat
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ncf-uat-bus-common-fe-service
+  namespace: ncf-uat
+spec:
+  selector:
+    app: ncf-uat-bus-common-fe
+    environment: ncf-uat
+  ports:
+  - port: 80
+    targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ncf-uat-bus-common-fe-ingress
+  namespace: ncf-uat
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+    nginx.ingress.kubernetes.io/use-regex: "true"
+spec:
+  ingressClassName: public
+  rules:
+  - host: "epas.dev.ngvgroup.vn"
+    http:
+      paths:
+      - path: /mfe-bus-common/(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: ncf-uat-bus-common-fe-service
+            port:
+              number: 80

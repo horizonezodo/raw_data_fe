@@ -1,0 +1,30 @@
+<lib-bpm-tabs
+  [title]="title"
+  [subTitle]="subtitle"
+  [bpmData]="singleEntryAcctResponse?.bpmData"
+  [businessTabs]="businessTabs"
+  [processFilesTemplate]="processFilesTemplate"
+  [downloadFileFn]="singleEntryAcctService.downloadFile"
+  [mode]="'approve'"
+  [showAudit]="true"
+  (tabChange)="handleTabChange($event)"
+  [bpmActionConfig]="bpmActionConfig"
+>
+  <ng-template #businessTab0>
+    <transaction-info
+      [formGroup]="formGroup"
+      [accountingInfoData]="accountingInfoData"
+      [action]="'approve'"
+      [taskProcessFiles]="taskProcessFiles"
+    >
+    </transaction-info>
+  </ng-template>
+  <lib-btn modal-footer-custom customType="add" icon="print" (clicked)="actionTriggered.emit('PRINT_VOUCHER')">
+    In phiếu kế toán
+  </lib-btn>
+
+  <lib-btn modal-footer-custom customType="add" icon="print" (clicked)="actionTriggered.emit('EXPORT_CASH')">
+    Bảng kê tiền mặt
+  </lib-btn>
+</lib-bpm-tabs>
+

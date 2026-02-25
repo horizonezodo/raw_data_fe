@@ -1,0 +1,25 @@
+<div class="dialog-title-cf"><h2>Xác nhận xóa</h2></div>
+<div mat-dialog-content class="content">
+  <p class="text">Bạn có chắc chắn muốn xóa không?</p>
+</div>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Hủy'"
+    [tooltip]="'Hủy'"
+    [icon]="'close'"
+    [size]="'small'"
+    [color]="'warn'"
+    (onClick) ="onCancel()"
+  ></button-flex>
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Xác nhận'"
+    [tooltip]="'Xác nhận'"
+    [icon]="'check'"
+    [size]="'small'"
+    [color]="'primary'"
+    (onClick) ="onConfirm()"
+  ></button-flex>
+</div>
+

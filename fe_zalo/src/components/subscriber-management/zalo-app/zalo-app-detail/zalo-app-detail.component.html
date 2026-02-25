@@ -1,0 +1,98 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <form class="modal-body" [formGroup]="formAppZalo" class="px-6 py-4">
+    <div class="row mb-3">
+      <label class="col-md-3 col-form-label-sm">Tên đơn vị:</label>
+      <div class="col-md-9">
+        <ng-select
+          bindLabel="tenDvi"
+          bindValue="maDvi"
+          formControlName="maDvi"
+          [items]="listDvi"
+          placeholder="Chọn đơn vị"
+          [searchable]="true"
+          [clearable]="true"
+          [readonly]="isEdit || isView"
+        ></ng-select>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-md-3 col-form-label-sm">Mã đơn vị:</label>
+      <div class="col-md-9">
+        <input
+          type="text"
+          class="form-control form-control-sm disabled"
+          [value]="formAppZalo.get('maDvi')?.value"
+          readonly
+        />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-md-3 col-form-label-sm">ID APP:</label>
+      <div class="col-md-9">
+        <input type="text" class="form-control form-control-sm" formControlName="appId" />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-md-3 col-form-label-sm">Tên APP:</label>
+      <div class="col-md-9">
+        <input type="text" class="form-control form-control-sm" formControlName="appName" />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-md-3 col-form-label-sm">App secret:</label>
+      <div class="col-md-9">
+        <input type="text" class="form-control form-control-sm" formControlName="appSecret" />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label class="col-md-3 col-form-label-sm">Wh secret:</label>
+      <div class="col-md-9">
+        <input type="text" class="form-control form-control-sm" formControlName="webhookSecret" />
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <label class="col-md-3 col-form-label-sm">Wh_verification_content:</label>
+      <div class="col-md-9">
+        <textarea
+          type="text"
+          class="form-control form-control-sm"
+          formControlName="webhookVerificationContent"
+          rows="5"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <label class="col-md-3 col-form-label-sm">Wh_verification_file:</label>
+      <div class="col-md-9">
+        <textarea
+          type="text"
+          class="form-control form-control-sm"
+          formControlName="webhookVerificationFile"
+          rows="3"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="col-md-3 col-form-label-sm">URL Webhook:</label>
+      <div class="col-md-9">
+        <input type="text" class="form-control form-control-sm" formControlName="pcfWhUrl" />
+      </div>
+    </div>
+  </form>
+
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn class="w-80px" icon="save" color="success" (clicked)="onSubmit()"> Lưu </lib-btn>
+    }
+
+    <lib-btn class="w-80px" icon="cancel" color="secondary" (clicked)="closeModal(false)">
+      Đóng
+    </lib-btn>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <lib-tb-fe
+      #table
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [pageSize]="pageSize"
+      [customHeightTable]="'50vh'"
+      (rowClick)="choseParent($event)"
+    ></lib-tb-fe>
+  </div>
+  <div class="modal-footer">
+    <lib-btn onKeyDown="" icon="arrow_back" bgColorHex="#ffc107" size="sm" (click)="closeModal()">
+      Quay lại
+    </lib-btn>
+  </div>
+</div>

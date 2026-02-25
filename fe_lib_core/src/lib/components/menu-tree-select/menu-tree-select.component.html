@@ -1,0 +1,11 @@
+<ul class="ul-tree-root">
+  @for (node of treeData; track node.uniqueKey) {
+  <li>
+    <lib-menu-tree-node
+      [node]="node"
+      [checkedMap]="checkedMap"
+      (checkChange)="onCheckChanged()"
+    ></lib-menu-tree-node>
+  </li>
+  }
+</ul>

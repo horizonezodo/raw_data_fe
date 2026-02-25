@@ -1,0 +1,54 @@
+<lib-layout-sidebar-dynamic class="h-100">
+    <div sidebar-header>
+      Danh sách sản phẩm
+    </div>
+    <div sidebar-body class="h-100">
+      <div style="margin-left: 16px">
+          <!-- Checkbox cấp 1 -->
+          <mat-checkbox
+            color="primary"
+            [checked]="isSelectAll"
+            (change)="toggleAllDepProductType($event.checked)"
+          >
+            Loại tiền gửi
+          </mat-checkbox>
+
+          <!-- Checkbox con cấp 2 -->
+          <div style="margin-left: 16px; margin-top: 4px">
+            <ng-container *ngFor="let depProductType of depProductTypeList">
+              <mat-checkbox
+                color="primary"
+                class="d-block"
+                [checked]="depProductTypeListTree.includes(depProductType.ibmDepProductCode)"
+                (change)="onSearchTreeByDepProductType(depProductType.ibmDepProductCode, $event)"
+              >
+                {{ depProductType.ibmDepProductName }}
+              </mat-checkbox>
+            </ng-container>
+          </div>
+      </div>
+    </div>
+
+    <!-- ======= CONTENT BODY (TABLE) ======= -->
+    <div content-body class="h-100 d-flex flex-column">
+      <lib-title-flex [title]="title" [subtitle]="subtitle">
+        <lib-btn title-button customType="add" (click)="onAdd()" (keydown.enter)="$event.preventDefault(); onAdd()">Thêm mới</lib-btn>
+      </lib-title-flex>
+      <!-- TABLE -->
+      <div class="body-content p-2">
+        <lib-tb-be
+          [tbConfig]="tbConfig"
+          [dataTable]="tableData"
+          [columns]="columns"
+          [isLoading]="isLoading"
+          [actions]="actions"
+          [length]="totalItems"
+          [pageIndex]="pageIndex"
+          [pageSize]="pageSize"
+          (searchChanged)="onSearchChanged($event)"
+          (downloadExcel)="downloadExcel($event)"
+          (rowDoubleClick)="onView($event)"
+        />
+      </div>
+    </div>
+  </lib-layout-sidebar-dynamic>

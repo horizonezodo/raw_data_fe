@@ -1,0 +1,12 @@
+<lib-tb-be
+  [tbConfig]="tbConfig"
+  [dataTable]="dataTable"
+  [columns]="columns"
+  [isLoading]="isLoading"
+  [length]="totalItems"
+  [pageIndex]="currentPage"
+  [pageSize]="pageSize"
+  (searchChanged)="onSearchChanged($event)"
+  (rowDoubleClick)="openModal($event)"
+  (downloadExcel)="downloadExcel($event)"
+/>

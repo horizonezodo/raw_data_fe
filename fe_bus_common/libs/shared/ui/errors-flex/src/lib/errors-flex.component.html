@@ -1,0 +1,16 @@
+
+<mat-error *ngIf="control?.invalid && control?.touched">
+  <ng-container *ngIf="control?.hasError('required')">
+    Vui lòng nhập {{ label }}.
+  </ng-container>
+  <ng-container *ngIf="control?.hasError('maxlength')">
+    {{ label }} không được vượt quá {{ control.errors?.['maxlength']?.requiredLength }} ký tự.
+  </ng-container>
+  <ng-container *ngIf="control?.hasError('minlength')">
+    {{ label }} phải có ít nhất {{ control.errors?.['minlength']?.requiredLength }} ký tự.
+  </ng-container>
+  <ng-container *ngIf="control?.hasError('pattern')">
+    {{ label }} không hợp lệ.
+  </ng-container>
+</mat-error>
+

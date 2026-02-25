@@ -1,0 +1,19 @@
+<div class="title-filter-date">
+  <div class="tfd-text-title">{{ title }}</div>
+  <ng-container *ngIf="options.length">
+    <button class="filter-btn" (click)="toggleMenu()">
+      <mat-icon class="icon-filter">filter_alt</mat-icon>
+    </button>
+
+    <div class="tfd-menu" *ngIf="menuOpened">
+      <div
+        class="tfd-menu-item"
+        *ngFor="let option of options"
+        [class.active]="option.value === activeOption?.value"
+        (click)="selectOption(option)"
+      >
+        {{ option.label }}
+      </div>
+    </div>
+  </ng-container>
+</div>

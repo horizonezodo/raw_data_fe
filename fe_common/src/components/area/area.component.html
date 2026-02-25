@@ -1,0 +1,70 @@
+<lib-layout-sidebar-dynamic class="h-100">
+  <div sidebar-header>
+    <form [formGroup]="sidebarFormGroup">
+      <select formControlName="orgCode" (change)="onOrgCodeChange($event)">
+        @if (orgResource.length > 1) {
+          <option [value]="''">Tất cả chi nhánh</option>
+        }
+        @for (branch of orgResource; track branch.resourceCode) {
+          <option [value]="branch.resourceCode">
+            {{ branch.resourceName }}
+          </option>
+        }
+      </select>
+    </form>
+  </div>
+  <div sidebar-body>
+    <div class="h-100">
+      <div class="d-flex items-center justify-content-between">
+        <!-- Loại khu vực -->
+        <mat-checkbox
+          color="primary"
+          [checked]="isAllSelected()"
+          (change)="toggleSelectAll($event.checked)"
+        >
+          <b>Loại khu vực</b>
+        </mat-checkbox>
+        <button mat-icon-button (click)="isExpandAreaType()" class="no-style-btn">
+          <mat-icon>
+            {{ areaTypeTypesExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+          </mat-icon>
+        </button>
+      </div>
+      <div *ngIf="areaTypeTypesExpanded" style="margin-left: 16px">
+        <div *ngFor="let areaType of comAreaTypes">
+          <mat-checkbox
+            color="primary"
+            [checked]="selectedAreaTypeCodes.includes(areaType.areaTypeCode!)"
+            (change)="onAreaTypeCheckboxChange(areaType.areaTypeCode!, $event.checked)"
+          >{{ areaType.areaTypeName }}
+          </mat-checkbox>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div content-body class="d-flex flex-column h-100">
+    <lib-title-flex [title]="title" [subtitle]="subtitle">
+      <div title-button>
+        <div class="header-content">
+          <lib-btn customType="add" (clicked)="openModal()"> Thêm mới</lib-btn>
+        </div>
+      </div>
+    </lib-title-flex>
+    <div class="p-2">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="dataTable"
+        [columns]="columns"
+        [actions]="actions"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        [pageIndex]="currentPage"
+        [pageSize]="pageSize"
+        [customHeightTable]="'calc(100vh - 230px)'"
+        (downloadExcel)="downloadExcel($event)"
+        (searchChanged)="onSearchChanged($event)"
+        (rowDoubleClick)="onView($event)"
+      />
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

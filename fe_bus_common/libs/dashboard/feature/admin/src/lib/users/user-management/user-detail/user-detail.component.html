@@ -1,0 +1,72 @@
+<lib-card-flex>
+  <mat-expansion-panel-header>
+    <div class="sub-title">
+      <mat-panel-title>Thông tin chung</mat-panel-title>
+    </div>
+  </mat-expansion-panel-header>
+
+  <form [formGroup]="formGroup">
+  <div mat-dialog-content class="grid wide">
+    <div class="grid-row">
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+          <label class="label  w-auto" for="username">User ID(*):</label>
+        <input type="text" [ngClass]="{'disabled': isView}" class="form-control form-control-sm" id="username" formControlName="username">
+        </div>
+        <errors-flex [control]="getControl('username')" [label]="'Tên người dùng'">
+        </errors-flex>
+      </div>
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+          <label class="label  w-auto" for="password" >Password(*):</label>
+        <input type="password" [ngClass]="{'disabled': isView}" class="form-control form-control-sm" id="password" formControlName="password">
+        </div>
+      </div>
+       <errors-flex [control]="getControl('password')" [label]="'Mật khẩu'">
+        </errors-flex>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+          <label class="label  w-auto" for="lastName" >Tên người dùng(*):</label>
+        <input type="text" [ngClass]="{'disabled': isView}" class="form-control form-control-sm" id="lastName" formControlName="lastName">
+        </div>
+        <errors-flex [control]="getControl('lastName')" [label]="'Tên người dùng'">
+        </errors-flex>
+      </div>
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+          <label class="label  w-auto" for="email" >Email:</label>
+        <input type="text" [ngClass]="{'disabled': isView}" class="form-control form-control-sm" id="email" formControlName="email">
+        </div>
+        <errors-flex [control]="getControl('email')" [label]="'Email'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-6 g-md-6 g-sm-6">
+        <div class="item">
+        <label  class="label  w-auto" for="enabled" >Trạng thái:</label>
+          <select [ngClass]="{'disabled': isView}" class="form-select form-select-sm flex-grow-1" formControlName="enabled">
+                      <option value="true">Hoạt động</option>
+                      <option value="false">Không hoạt động</option>
+                    </select>
+
+        </div>
+        <errors-flex [control]="getControl('enabled')" [label]="'Trạng thái'">
+        </errors-flex>
+      </div>
+    </div>
+  </div>
+</form>
+  <div mat-dialog-actions class="dialog-actions action">
+    <div *ngIf="!isView">
+      <button-flex [type]="'mat-raised'" [text]="'Lưu thông tin'" [tooltip]="'Lưu thông tin'" [icon]="'save'"
+      [size]="'medium'" [color]="'primary'" (onClick)="saveData()" [disabled]=formGroup.invalid></button-flex>
+    </div>
+    
+    <button-flex [type]="'mat-raised'" [text]="'Quay lại'" [tooltip]="'Quay lại'" [icon]="'keyboard_return'"
+      [size]="'medium'" [color]="'accent'" (onClick)="onBack()"></button-flex>
+
+  </div>
+</lib-card-flex>

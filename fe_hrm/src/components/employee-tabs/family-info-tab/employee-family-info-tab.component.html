@@ -1,0 +1,18 @@
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Thông tin gia đình & người phụ thuộc</div>
+    @if (isEditable) {
+      <lib-btn customType="add" (clicked)="addFamilyInfoRow()">Thêm mới</lib-btn>
+    }
+  </div>
+  <div class="card-body">
+    <lib-tb-fe
+      [tbConfig]="tbConfig"
+      [dataTable]="familyInfo"
+      [columns]="columnsFamilyInfo"
+      [isLoading]="isLoading"
+      [actions]="isEditable ? actionsFamilyInfo : []"
+      (rowDoubleClick)="viewFamilyInfoRow($any($event))"
+    />
+  </div>
+</div>

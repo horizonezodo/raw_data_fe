@@ -1,0 +1,107 @@
+@use '@epas/core/styles/variables.scss' as *;
+
+.home-layout {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: $color-layout;
+
+  .main-content {
+    margin-left: 265px;
+    margin-top: 50px;
+    margin-bottom: 30px;
+    margin-right: 8px;
+    width: calc(100% - 265px);
+    height: calc(100vh - 90px);
+    transition:
+      margin-left 0.3s ease,
+      width 0.3s ease;
+    background-color: #ffffff;
+    overflow: hidden; /* Thay đổi từ auto sang hidden để chỉ body-content cuộn */
+
+    /* Đảm bảo router-outlet không tạo hộp chiếm chiều cao */
+    router-outlet {
+      display: contents;
+    }
+
+    /* Bố cục cho trang con có header-content và body-content */
+    display: flex;
+    flex-direction: column;
+
+    /* Khiến component được route trực tiếp chiếm toàn bộ diện tích */
+    > :not(router-outlet) {
+      display: block;
+      flex: 1; /* Chiếm toàn bộ chiều cao còn lại */
+      width: 100%; /* Chiếm toàn bộ chiều rộng */
+      height: 100%; /* Đảm bảo chiếm hết chiều cao */
+      min-height: 0; /* Quan trọng để flex child có thể shrink */
+      min-width: 0; /* Cho phép phần tử con tính toán chiều rộng đúng trong flex */
+    }
+
+    /* Đảm bảo :host của component remote chiếm hết không gian */
+    ::ng-deep > :not(router-outlet) {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+  }
+
+  &:not(.sidebar-open) .main-content {
+    margin-left: 60px;
+    width: calc(100% - 60px);
+  }
+}
+
+.no-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  /* Router-outlet không tạo box, chỉ là placeholder */
+  router-outlet {
+    display: contents;
+  }
+
+  /* Component được route vào chiếm toàn bộ không gian */
+  > :not(router-outlet):not(app-loading) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  /* Đảm bảo :host của component remote chiếm hết không gian */
+  ::ng-deep > :not(router-outlet):not(app-loading) {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+  }
+
+  /* Loading component overlay */
+  app-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    pointer-events: none;
+
+    &:has(.progress-loader:not([hidden])) {
+      pointer-events: auto;
+    }
+  }
+}

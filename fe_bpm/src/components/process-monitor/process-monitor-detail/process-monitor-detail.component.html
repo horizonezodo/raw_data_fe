@@ -1,0 +1,101 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <div class="p-3 modal-body">
+
+    <mat-accordion multi>
+      <mat-expansion-panel [expanded]="true" class="mb-2">
+        <mat-expansion-panel-header>
+          <div>
+            <mat-panel-title>Thông tin quy trình</mat-panel-title>
+          </div>
+        </mat-expansion-panel-header>
+        <div class="row mt-3 ms-3">
+          <div class="col-2">
+            <label for="id">ID quy trình:</label>
+          </div>
+          <div class="col-10" *ngIf="historicProcessInst">
+            <label for="id">{{ historicProcessInst.id }}</label>
+          </div>
+        </div>
+
+        <div class="row mt-3 ms-3">
+          <div class="col-2">
+            <label for="processDefinitionName">Quy trình:</label>
+          </div>
+          <div class="col-10" *ngIf="historicProcessInst">
+            <label for="processDefinitionName">{{
+                historicProcessInst.processDefinitionName
+              }}</label>
+          </div>
+        </div>
+
+        <div class="row mt-3 ms-3">
+          <div class="col-2">
+            <label for="state">Trạng thái:</label>
+          </div>
+          <div class="col-10" *ngIf="historicProcessInst">
+            <label for="state">{{ historicProcessInst.state }}</label>
+          </div>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+
+    <mat-accordion multi>
+      <mat-expansion-panel class="mb-2">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Chi tiết quy trình</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="mt-3">
+          <div class="zoom-control">
+            <button class="zoom-btn" (click)="zoomIn()">+</button>
+            <button class="zoom-btn label">
+              {{ currentZoomDisplay }}
+            </button>
+
+            <button class="zoom-btn" (click)="zoomOut()">−</button>
+          </div>
+        </div>
+
+        <!-- Nội dung hiển thị khi mở -->
+
+        <app-bpmn-view
+          #bpmnViewer
+          [bpmnXml]="bpmnXml"
+          [historicActivityInstance]="historicActivityInstance"
+        ></app-bpmn-view>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <mat-accordion multi>
+      <mat-expansion-panel class="mb-2">
+        <mat-expansion-panel-header>
+          <mat-panel-title>Chi tiết dữ liệu quy trình</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <!-- Nội dung hiển thị khi mở -->
+        <div class="p-3">
+          <pre class="json-scroll">{{ jsonString }}</pre>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <mat-accordion multi>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Danh sách bước quy trình</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <app-step [id]="historicProcessInst.id" [typeService]="typeService"></app-step>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <div class="modal-footer mb-1 m-3">
+    <lib-btn class="w-100px" customType="back" (click)="close()" (keydown.enter)="close()"
+             (keydown.space)="close()"> Quay lại
+    </lib-btn>
+  </div>
+</div>

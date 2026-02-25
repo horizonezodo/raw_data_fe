@@ -1,0 +1,50 @@
+<div class="da-main">
+  <div class="da-title border-bottom">
+    <lib-title-flex [title]="title" [subtitle]="subtitle">
+      <div title-button>
+        <select
+          class="form-select form-select-sm"
+          [disabled]="listBranch.length === 0"
+          [(ngModel)]="selectedBranch"
+        >
+          <option *ngIf="listBranch.length > 1" [ngValue]="''">
+            Tất cả chi nhánh
+          </option>
+          <option
+            *ngFor="let branch of listBranch"
+            [ngValue]="branch.resourceCode"
+          >
+            {{ branch.resourceName }}
+          </option>
+        </select>
+      </div>
+    </lib-title-flex>
+  </div>
+  <div class="da-sections">
+    <div class="left-section">
+      <lib-general-activities
+        [orgCode]="selectedBranch"
+        class="general-activities"
+      />
+      <lib-task-overdue class="task-overdue" [orgCode]="selectedBranch" />
+    </div>
+    <div class="right-section">
+      <div class="task-charts">
+        <div class="task-combined">
+          <lib-task-assignment
+            class="task-assignment"
+            [orgCode]="selectedBranch"
+          />
+          <lib-task-state-chart
+            class="task-state-chart"
+            [orgCode]="selectedBranch"
+          />
+        </div>
+        <lib-task-percentage-chart
+          class="task-percentage-chart"
+          [orgCode]="selectedBranch"
+        />
+      </div>
+    </div>
+  </div>
+</div>

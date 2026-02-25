@@ -1,0 +1,13 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"> </lib-title-flex>
+<div class="p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="dataTable"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalItems"
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    [customHeightTable]="'calc(100vh - 550px)'"
+  />
+</div>

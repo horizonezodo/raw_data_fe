@@ -1,0 +1,150 @@
+<div mat-dialog-title class="dialog-title">
+  <span class="text-tile">Cấu hình tham số mẫu ZNS</span>
+</div>
+
+<form [formGroup]="formData" class="form-body">
+  <div class="p-4">
+    <mat-accordion multi>
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <div class="panel-header">Thông tin chung</div>
+        </mat-expansion-panel-header>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-12 col-md-4 col-form-label-sm">Đơn vị:</label>
+              <div class="col-md-8">
+                <input
+                  type="text"
+                  formControlName="tenDvi"
+                  class="form-control form-control-sm"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-12 col-md-4 col-form-label-sm">Tên ZOA:</label>
+              <div class="col-md-8">
+                <input
+                  type="text"
+                  formControlName="zoaId"
+                  class="form-control form-control-sm"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-12 col-md-2 col-form-label-sm">Tên mẫu ZNS:</label>
+          <div class="col-md-10">
+            <input
+              type="text"
+              formControlName="tenMau"
+              class="form-control form-control-sm"
+            />
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-12 col-md-4 col-form-label-sm">Mã mẫu:</label>
+              <div class="col-md-8">
+                <input
+                  type="text"
+                  formControlName="maMau"
+                  class="form-control form-control-sm"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="row mb-3">
+              <label class="col-12 col-md-4 col-form-label-sm"
+                >Mã mẫu đối tác:</label
+              >
+              <div class="col-md-8">
+                <input
+                  type="text"
+                  formControlName="maMauDtac"
+                  class="form-control form-control-sm"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-expansion-panel>
+
+      <div class="mb-4"></div>
+
+      <mat-accordion multi>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <div class="panel-header">Gửi duyệt</div>
+          </mat-expansion-panel-header>
+          <div class="row mbb">
+            <div class="col-md-12">
+              <div class="row mb-2">
+                <div class="col-md-6 param-title">Tên tham số</div>
+                <div class="col-md-6 param-title">Gán giá trị tham số</div>
+              </div>
+            </div>
+            <div
+              class="col-md-12"
+              *ngFor="let control of caiDatTSoControls; let i = index"
+              [formGroup]="control"
+            >
+              <div class="row mb-3">
+                <div class="col-md-6 mb-2">
+                  <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    formControlName="tenTso"
+                    [disabled]="true"
+                  />
+                </div>
+
+                <div class="col-md-6 z-1000">
+                  <ng-select
+                    [items]="listCtaoTso"
+                    bindLabel="name"
+                    bindValue="value"
+                    [searchable]="true"
+                    [clearable]="false"
+                    formControlName="maCtaoGtriTso"
+                    [ngClass]="{
+                      'is-invalid':
+                        control.get('maCtaoGtriTso')?.invalid &&
+                        (control.get('maCtaoGtriTso')?.touched ||
+                          control.get('maCtaoGtriTso')?.dirty)
+                    }"
+                    placeholder="-- Chọn cấu tạo giá trị --"
+                  >
+                    <ng-template ng-option-tmp let-item="item">
+                      {{ item.value }} - {{ item.name }}
+                    </ng-template>
+                  </ng-select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </mat-accordion>
+    <div class="space"></div>
+  </div>
+
+  <div class="form-footer">
+    <btn class="w-80px" icon="save" color="primary" (onClick)="saveData()">
+      Lưu
+    </btn>
+    <btn
+      class="w-80px"
+      icon="cancel"
+      color="secondary"
+      (onClick)="closeModal()"
+    >
+      Đóng
+    </btn>
+  </div>
+</form>

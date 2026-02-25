@@ -1,0 +1,153 @@
+<div class="modal-container">
+  <div class="modal-container-title">
+    {{ title }}
+  </div>
+  <form
+    [formGroup]="formGroup"
+    class="form-body"
+    style="overflow-y: auto; max-height: 70vh"
+  >
+    <div class="card-body m-3 border border-secondary p-3 rounded">
+      <div class="row mt-4">
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mã ngành kinh tế (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{
+                  'is-invalid':
+                    formGroup.get('industryCode')?.invalid &&
+                    formGroup.get('industryCode')?.touched
+                }"
+                formControlName="industryCode"
+                class="form-control form-control-sm"
+              />
+              <div
+                *ngIf="
+      formGroup.get('industryCode')?.errors?.['required'] &&
+      formGroup.get('industryCode')?.touched
+    "
+                class="error-message"
+              >
+                Mã ngành kinh tế là bắt buộc.
+              </div>
+
+              <div
+                *ngIf="
+      !formGroup.get('industryCode')?.errors?.['required'] &&
+      formGroup.get('industryCode')?.errors?.['isExist'] &&
+      formGroup.get('industryCode')?.touched
+    "
+                class="error-message"
+              >
+                Mã ngành kinh tế đã tồn tại.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label start">Tên ngành kinh tế (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{
+                  'is-invalid':
+                    formGroup.get('industryName')?.invalid &&
+                    formGroup.get('industryName')?.touched
+                }"
+                formControlName="industryName"
+                class="form-control form-control-sm"
+              />
+              <div
+                *ngIf="
+                  formGroup.get('industryName')?.invalid &&
+                  formGroup.get('industryName')?.touched
+                "
+                class="error-message"
+              >
+                Tên ngành kinh tế là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mã chi nhánh (*):</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="orgCode"
+              >
+                <option
+                  *ngFor="let branch of organizations"
+                  [value]="branch.orgCode"
+                >
+                  {{ branch.orgName }}
+                </option>
+              </select>
+              <div
+                class="error-message"
+                *ngIf="
+                  formGroup.get('orgCode')?.invalid &&
+                  formGroup.get('orgCode')?.touched
+                "
+              >
+                Mã chi nhánh là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Trạng thái (*):</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="isActive"
+              >
+                <option [ngValue]="true">Hiệu lực</option>
+                <option [ngValue]="false">Hết hiệu lực</option>
+              </select>
+              <div
+                class="error-message"
+                *ngIf="
+                  formGroup.get('isActive')?.invalid &&
+                  formGroup.get('isActive')?.touched
+                "
+              >
+                Trạng thái là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mô tả:</label>
+            <div class="control-container">
+              <textarea
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                class="form-control form-control-sm"
+                formControlName="description"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="form-footer d-flex gap-1">
+  <btn *ngIf="!isView" customType="save" (onClick)="onSubmit()"> Lưu</btn>
+  <btn customType="back" (onClick)="closeModal(false)"> Quay lại</btn>
+</div>

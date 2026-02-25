@@ -1,0 +1,96 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle"
+  ><div title-button>
+    <div class="lib-title-button">
+      <lib-btn customType="add" (clicked)="openModal()"> Thêm mới </lib-btn>
+    </div>
+  </div>
+</lib-title-flex>
+<div class="mat-accordion-header p-2">
+  <mat-accordion multi>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header> Điều kiện tìm kiếm </mat-expansion-panel-header>
+      <form [formGroup]="formSearch">
+        <div class="row mb-3">
+          <label class="col-md-2 col-form-label-sm">Tên đơn vị:</label>
+          <div class="col-md-6">
+            <ng-select
+              bindLabel="tenDvi"
+              bindValue="maDvi"
+              formControlName="maDvi"
+              [items]="listDvi"
+              placeholder="Chọn đơn vị"
+              [searchable]="true"
+              [clearable]="false"
+            ></ng-select>
+          </div>
+        </div>
+        <!-- <div class="row">
+          <label class="col-md-2 col-form-label-sm"
+            >Trạng thái hoạt động:</label
+          >
+          <div class="col-md-3">
+            <select
+              class="form-select form-select-sm"
+              formControlName="tthaiNvu"
+            >
+              <option *ngFor="let hd of listTThaiHDong" [value]="hd.value">
+                {{ hd.name }}
+              </option>
+            </select>
+          </div>
+        </div> -->
+        <div class="row">
+          <label class="col-md-2 col-form-label-sm">App ID:</label>
+          <div class="col-md-6">
+            <input type="text" class="form-control form-control-sm" formControlName="appId" />
+          </div>
+        </div>
+      </form>
+
+      <div class="search-action">
+        <lib-btn
+          [type]="'normal'"
+          [tooltip]="'Tìm kiếm'"
+          [icon]="'search'"
+          [size]="'md'"
+          [color]="'primary'"
+          (clicked)="onSearch()"
+          >Tìm kiếm</lib-btn
+        >
+        <lib-btn
+          [type]="'normal'"
+          [tooltip]="'Làm mới'"
+          [icon]="'refresh'"
+          [size]="'md'"
+          [color]="'danger'"
+          (clicked)="onRefresh()"
+          >Làm mới</lib-btn
+        >
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>
+
+<div class="p-2 hv-75">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="data"
+    [columns]="columns"
+    [actions]="actions"
+    [isLoading]="isLoading"
+    [length]="length"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    (downloadExcel)="downloadExcel($event)"
+    (searchChanged)="onSearchChanged($event)"
+  />
+</div>
+<!--
+<mat-paginator
+  (page)="handlePageEvent($event)"
+  [length]="length"
+  [pageSize]="pageSize"
+  [pageIndex]="pageIndex"
+  [pageSizeOptions]="pageSizeOptions"
+>
+</mat-paginator> -->

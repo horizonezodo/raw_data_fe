@@ -1,0 +1,58 @@
+<form class="pb-2" [formGroup]="formGroup">
+  <mat-expansion-panel [expanded]="true" hideToggle>
+    <mat-expansion-panel-header style="pointer-events: none"
+      >Thông tin chung</mat-expansion-panel-header
+    >
+    <app-basic-info
+      [formGroup]="$any(formGroup.get('formBasicInfo'))"
+      [action]="action"
+      [type]="type"
+      [customerTypeList]="commonData?.customerTypeList || []"
+      [orgList]="commonData?.orgList || []"
+      [economicTypeList]="commonData?.economicTypeList || []"
+      [industryList]="commonData?.industryList || []"
+      [taskProcessFiles]="taskProcessFiles"
+      (taskProcessFilesChange)="onTaskProcessFilesChange($event)"
+    />
+  </mat-expansion-panel>
+
+  <mat-accordion>
+    <mat-expansion-panel class="mt-2">
+      <mat-expansion-panel-header>Thông tin định danh</mat-expansion-panel-header>
+      @if (shouldShowPersonalIdentity) {
+        <app-identity-info-personal
+          [formGroup]="$any(formGroup.get('formIdentificationInfo'))"
+          [genderList]="commonData?.genderList || []"
+          [ethnicityList]="commonData?.ethnicityList || []"
+          [maritalStatusList]="commonData?.maritalStatusList || []"
+          [professionTypeList]="commonData?.professionTypeList || []"
+          [eduLevelList]="commonData?.eduLevelList || []"
+          [eduBackgroundList]="commonData?.eduBackgroundList || []"
+          [identificationTypeList]="commonData?.identificationTypeList || []"
+        />
+      }
+      @if (shouldShowCompanyIdentity) {
+        <app-identity-info-company [formGroup]="$any(formGroup.get('formIdentificationInfo'))" />
+      }
+    </mat-expansion-panel>
+    <mat-expansion-panel class="mt-2">
+      <mat-expansion-panel-header>Thông tin địa chỉ</mat-expansion-panel-header>
+      <app-address-info
+        [formArray]="$any(formGroup.get('formAddressInfo'))"
+        [provinces]="commonData?.provinces || []"
+        [action]="action"
+      />
+    </mat-expansion-panel>
+    @if (shouldShowExtendedInfo) {
+      <mat-expansion-panel class="mt-2">
+        <mat-expansion-panel-header>Thông tin mở rộng</mat-expansion-panel-header>
+        <app-extended-info
+          [formGroup]="$any(formGroup.get('formExtendedInfo'))"
+          [segmentTypeList]="commonData?.segmentTypeList || []"
+          [segmentCodeList]="commonData?.segmentCodeList || []"
+          [segmentRankCodeList]="commonData?.segmentRankCodeList || []"
+        />
+      </mat-expansion-panel>
+    }
+  </mat-accordion>
+</form>

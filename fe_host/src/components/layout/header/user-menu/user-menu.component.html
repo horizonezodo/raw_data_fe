@@ -1,0 +1,37 @@
+<!-- User Info Section -->
+<button
+  class="user-info-wrapper"
+  [matMenuTriggerFor]="userMenu"
+  [matTooltip]="getTooltipText()"
+  type="button"
+>
+  <div class="user-info">
+    <!-- Placeholder cho ảnh bên trái - user sẽ tự thêm -->
+    <div class="user-image-placeholder">
+      <ng-content></ng-content>
+    </div>
+
+  </div>
+</button>
+
+<!-- User Menu -->
+<mat-menu #userMenu="matMenu" class="user-menu-custom" xPosition="before">
+  <div class="user-menu-header">
+    <div class="user-menu-name">{{ userName || 'User' }}</div>
+    <div class="user-menu-email" *ngIf="userEmail">{{ userEmail }}</div>
+  </div>
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="openProfile()">
+    <mat-icon>person</mat-icon>
+    <span>Thông tin cá nhân</span>
+  </button>
+  <button mat-menu-item (click)="openSettings()">
+    <mat-icon>settings</mat-icon>
+    <span>Cài đặt</span>
+  </button>
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="logout()" class="logout-item">
+    <mat-icon>logout</mat-icon>
+    <span>Đăng xuất</span>
+  </button>
+</mat-menu>

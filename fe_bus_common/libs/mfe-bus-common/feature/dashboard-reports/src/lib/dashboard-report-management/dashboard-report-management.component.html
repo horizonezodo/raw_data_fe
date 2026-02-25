@@ -1,0 +1,78 @@
+<lib-layout-sidebar-dynamic [isSidebarOpen]="isSidebarOpen">
+  <div sidebar-header>
+    <span class="sub-title">Danh sách Dashboard</span>
+  </div>
+
+  <div sidebar-body>
+    <ul class="tree-view">
+      <li *ngFor="let parent of menuTreeData">
+        <div
+          class="item parent ps-1"
+          (click)="handleNodeClick(parent)"
+          [class.leaf]="!parent.children || parent.children.length === 0"
+          [class.active]="hasActiveChild(parent)"
+        >
+          <ng-container *ngIf="displayType === 'arrow'">
+            <mat-icon class="icon" *ngIf="hasChildren(parent)">{{
+              parent.expanded ? 'expand_more' : 'chevron_right'
+            }}</mat-icon>
+            <span class="icon-placeholder" *ngIf="!hasChildren(parent)"></span>
+          </ng-container>
+
+          <mat-checkbox
+            *ngIf="displayType === 'checkbox'"
+            [(ngModel)]="parent.selected"
+            (click)="$event.stopPropagation()"
+          >
+          </mat-checkbox>
+          <span class="parent-name">{{ parent.name }}</span>
+        </div>
+
+        <ul
+          *ngIf="
+            parent.children &&
+            (displayType === 'arrow' ? parent.expanded : true)
+          "
+        >
+          <li *ngFor="let child of parent.children">
+            <span
+              class="ms-8 item"
+              [class.active]="
+                selectedReport && selectedReport.reportCode === child.reportCode
+              "
+              (click)="viewChild(child)"
+            >
+              <mat-checkbox
+                *ngIf="displayType === 'checkbox'"
+                [(ngModel)]="child.selected"
+                (click)="$event.stopPropagation()"
+                (change)="toggleChildSelection(child, parent)"
+              >
+              </mat-checkbox>
+              {{ child.name }}
+            </span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div content-body>
+    <lib-title-flex
+      *ngIf="selectedReport?.dataSourceType !== 'CORE'"
+      [title]="title"
+      [subtitle]="subtitle"
+    />
+    <ng-container *ngIf="selectedReport?.dataSourceType === 'CORE'">
+      <lib-core-report [report]="selectedReport" />
+    </ng-container>
+
+    <ng-container *ngIf="selectedReport?.dataSourceType === 'TABLEAU'">
+      <lib-tableau-report [report]="selectedReport" />
+    </ng-container>
+
+    <ng-container *ngIf="selectedReport?.dataSourceType === 'MSBI'">
+      <lib-power-bi-report [report]="selectedReport" />
+    </ng-container>
+  </div>
+</lib-layout-sidebar-dynamic>

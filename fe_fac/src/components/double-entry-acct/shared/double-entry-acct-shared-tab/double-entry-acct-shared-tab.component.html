@@ -1,0 +1,339 @@
+<mat-accordion multi="true">
+  <mat-expansion-panel [expanded]="true" [hideToggle]="true">
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        {{ titleTransaction }}
+      </mat-panel-title>
+
+      <mat-panel-description class="header-right">
+        {{ titleControl }}
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+
+    <div class="row">
+      <div class="col-9-25 p-0 row-custom-padding">
+        <form [formGroup]="formTransaction">
+          <div class="row">
+            <div class="col-md-4-5">
+              <lib-form-field
+                label="Loại phiếu"
+                for="voucherTypeCode"
+                required
+                [control]="formTransaction.get('voucherTypeCode')"
+                [errorMap]="{
+                  required: 'Loại phiếu là bắt buộc.',
+                  paramCodeDuplicated: 'Loại phiếu đã tồn tại.',
+                }"
+                labelWidth="120px"
+              >
+                <select
+                  id="voucherTypeCode"
+                  formControlName="voucherTypeCode"
+                  (change)="onTypeChange($event)"
+                >
+                  @for (code of commonVoucher; track code.commonValue) {
+                    <option [value]="code.commonValue">
+                      {{ code.commonName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+            <div class="col-md-4-5">
+              <lib-form-field
+                label="Loại chứng từ"
+                for="entryTypeCode"
+                required
+                [control]="formTransaction.get('entryTypeCode')"
+                [errorMap]="{
+                  required: 'Loại chứng từ là bắt buộc.',
+                }"
+                labelWidth="120px"
+                labelRight
+              >
+                <div class="d-flex gap-1">
+                  <select class="entryTypeCode" type="text" formControlName="entryTypeCode">
+                    <option value="">-- Chọn --</option>
+                    @for (code of commonEntry; track code.commonCode) {
+                      <option [ngValue]="code.commonCode">
+                        {{ code.commonName }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </lib-form-field>
+            </div>
+            <div class="col-md-3">
+              <lib-form-field
+                label="Ngày giao dịch"
+                labelRight
+                labelWidth="87px"
+                [control]="formTransaction.get('txnDate')"
+                for="txnDate"
+              >
+                <input type="text" formControlName="txnDate" />
+              </lib-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4-5">
+              <lib-form-field
+                label="Tổng phát sinh nợ"
+                for="totalForeignAmt"
+                [control]="formTransaction.get('totalForeignAmt')"
+                labelWidth="120px"
+              >
+                <input
+                  id="totalForeignAmt"
+                  type="text"
+                  formControlName="totalForeignAmt"
+                  formatNumber
+                  [ngStyle]="{
+                    'text-align': 'right',
+                  }"
+                />
+              </lib-form-field>
+            </div>
+            <div class="col-md-4-5">
+              <lib-form-field
+                label="Tổng phát sinh có"
+                for="totalForeignAmt"
+                [control]="formTransaction.get('totalForeignAmt')"
+                labelWidth="120px"
+                labelRight
+              >
+                <input
+                  type="text"
+                  formControlName="totalForeignAmt1"
+                  formatNumber
+                  [ngStyle]="{
+                    'text-align': 'right',
+                  }"
+                />
+              </lib-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field
+                label="Diễn giải"
+                for="txnContent"
+                [control]="formTransaction.get('txnContent')"
+                labelWidth="120px"
+                required
+                [errorMap]="{
+                  required: 'Diễn giải là bắt buộc.',
+                }"
+              >
+                <textarea id="txnContent" formControlName="txnContent" rows="3"></textarea>
+              </lib-form-field>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-2-75 p-0 card-custom">
+        <form [formGroup]="formControl" class="row-control-custom-padding">
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field
+                label="Chi nhánh"
+                for="orgCode"
+                [control]="formObject.get('orgCode')"
+                labelWidth="80px"
+              >
+                <input id="orgCode" type="text" formControlName="orgCode" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field
+                label="Trạng thái"
+                for="status"
+                [control]="formObject.get('status')"
+                labelWidth="80px"
+              >
+                <input id="status" type="text" formControlName="status" [disabled]="true" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field
+                label="Người nhập"
+                for="username"
+                [control]="formObject.get('username')"
+                labelWidth="80px"
+              >
+                <input id="username" type="text" formControlName="username" />
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <lib-form-field
+                label="Ngày nhập"
+                for="txnTime"
+                [control]="formObject.get('txnTime')"
+                labelWidth="80px"
+              >
+                <input id="txnTime" type="date" formControlName="txnTime" />
+              </lib-form-field>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel class="mt-2" [expanded]="true" [hideToggle]="true">
+    <mat-expansion-panel-header>{{ titleObject }}</mat-expansion-panel-header>
+    <form [formGroup]="formObject" class="row-custom-padding">
+      <div class="row">
+        <div class="col-3-375">
+          <lib-form-field
+            label="Loại đối tượng"
+            for="objectTypeCode"
+            required
+            [control]="formObject.get('objectTypeCode')"
+            [errorMap]="{
+              required: 'Loại đối tượng là bắt buộc.',
+              paramCodeDuplicated: 'Loại đối tượng đã tồn tại.',
+            }"
+            labelWidth="120px"
+          >
+            <select id="objectTypeCode" formControlName="objectTypeCode">
+              <option value="">-- Chọn --</option>
+              @for (o of listObjectType; track o.value) {
+                <option [value]="o.value">
+                  {{ o.label }}
+                </option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Mã người giao dịch"
+            for="objectTxnCode"
+            [control]="formObject.get('objectTxnCode')"
+            labelWidth="140px"
+            labelRight
+            required
+          >
+            <div class="d-flex gap-1">
+              <input id="objectTxnCode" type="text" formControlName="objectTxnCode" />
+              <lib-btn
+                onKeyDown=""
+                disabled="isView"
+                colorTextHex="#ffffff"
+                bgColorHex="#17a2b8"
+                size="sm"
+                (click)="action !== 'APPROVE' && openModel()"
+                [disabled]="action === 'APPROVE'"
+              >
+                ...
+              </lib-btn>
+            </div>
+          </lib-form-field>
+        </div>
+        <div class="col">
+          <lib-form-field
+            label="Tên người giao dịch"
+            for="objectTxnName"
+            [control]="formObject.get('objectTxnName')"
+            [errorMap]="{
+              required: 'Tên người giao dịch là bắt buộc.',
+            }"
+            required
+            labelWidth="140px"
+            labelRight
+          >
+            <input id="objectTxnName" type="text" formControlName="objectTxnName" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-3-375">
+          <lib-form-field
+            label="Số CCCD"
+            for="identificationId"
+            [control]="formObject.get('identificationId')"
+            [errorMap]="{
+              required: 'Số CCCD là bắt buộc.',
+            }"
+            required
+            labelWidth="120px"
+          >
+            <input id="identificationId" type="text" formControlName="identificationId" />
+          </lib-form-field>
+        </div>
+        <div class="col-md-4">
+          <lib-form-field
+            label="Ngày cấp"
+            for="issueDate"
+            [control]="formObject.get('issueDate')"
+            [errorMap]="{
+              required: 'Ngày cấp là bắt buộc.',
+            }"
+            required
+            labelWidth="140px"
+            labelRight
+          >
+            <input id="issueDate" type="date" formControlName="issueDate" />
+          </lib-form-field>
+        </div>
+        <div class="col">
+          <lib-form-field
+            label="Nơi cấp"
+            for="issuePlace"
+            [control]="formObject.get('issuePlace')"
+            [errorMap]="{
+              required: 'Nơi cấp là bắt buộc.',
+            }"
+            required
+            labelWidth="140px"
+            labelRight
+          >
+            <input id="issuePlace" type="text" formControlName="issuePlace" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Địa chỉ"
+            for="address"
+            [control]="formObject.get('address')"
+            [errorMap]="{
+              required: 'Địa chỉ là bắt buộc.',
+            }"
+            required
+            labelWidth="120px"
+          >
+            <input id="address" type="text" formControlName="address" />
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="mt-2" [expanded]="true" [hideToggle]="true">
+    <mat-expansion-panel-header>{{ titleAccounting }}</mat-expansion-panel-header>
+    <div class="">
+
+      <input-table-config
+        [columns]="columns"
+        [config]="config"
+        [data]="dataTable"
+        [actions]="action !== 'APPROVE' ? actions : []"
+        (changeSelect)="changeSelect($event)"
+        (inputChange)="changeInput()"
+      />
+    </div>
+  </mat-expansion-panel>
+</mat-accordion>

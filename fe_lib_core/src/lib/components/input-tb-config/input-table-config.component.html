@@ -1,0 +1,330 @@
+@if (config.showToolbar) {
+  <div class="tbbe-table-toolbar">
+    <div class="toolbar-title">
+      {{ config.toolbarTitle }}
+    </div>
+    <div class="toolbar-actions">
+      @if (config.showToolbarAdd && !isView) {
+        <lib-btn customType="add" (clicked)="onToolbarAdd()"> Thêm mới</lib-btn>
+      }
+      @if (config.showToolbarDelete && !isView) {
+        <lib-btn customType="delete" (clicked)="onToolbarDelete()">
+          Xóa
+        </lib-btn>
+      }
+    </div>
+  </div>
+}
+
+<div class="tbbe-input-table">
+  <!-- Search -->
+  @if (config.showHeader) {
+    <div class="tbbe-header">
+      @if (config.search) {
+        <div class="tbbe-search">
+          <input
+            type="text"
+            placeholder="Tìm kiếm..."
+            [(ngModel)]="searchText"
+            (input)="onSearchChange()"
+          />
+          <mat-icon class="search-icon">search</mat-icon>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Table wrapper -->
+  <div
+    class="tbbe-table-wrapper"
+    [class.no-pagination]="config.paginator === false"
+  >
+    <table>
+      <thead>
+        <tr>
+          @if (config.showExpandButton) {
+            <th class="col-expand"></th>
+          }
+          @if (config.showCheckBox) {
+            <th class="col-checkbox"></th>
+          }
+          @if (config.stt) {
+            <th class="col-stt">TT</th>
+          }
+          @for (col of columns; track col.key) {
+            <th [style.width]="col.width || '120px'">
+              {{ col.label }}
+            </th>
+          }
+          @if (actions.length > 0 && !isView) {
+            <th class="tbbe-actions-th" [style.width]="'120px'">Hành động</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of pagedRowIndices; let i = $index; track item) {
+          @let row = data[item];
+          <tr [formGroup]="getRowForm(item)">
+            @if (config.showExpandButton) {
+              <td class="expand-toggle-cell">
+                <button
+                  class="expand-btn"
+                  type="button"
+                  (click)="toggleExpand(i)"
+                >
+                  @if (isExpanded(i)) {
+                    ▼
+                  } @else {
+                    ▶
+                  }
+                </button>
+              </td>
+            }
+            @if (config.showCheckBox) {
+              <td class="col-checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="isSelected(item)"
+                  (change)="onCheckBoxChange(item, $event)"
+                />
+              </td>
+            }
+            @if (config.stt) {
+              <td class="col-stt">
+                <span style="visibility: visible">
+                  {{ config.paginator ? pageIndex * pageSize + i + 1 : i + 1 }}
+                </span>
+              </td>
+            }
+            @for (col of columns; track col.key) {
+              @if (!isColumnHidden(col, data[item])) {
+                <td [style.width]="col.width || '120px'">
+                  <div
+                    class="input-wrapper"
+                    [class.view-mode]="isView"
+                    [class.error]="
+                      !isView && hasError(getRowForm(item), col, item)
+                    "
+                    [attr.title]="
+                      !isView && hasError(getRowForm(item), col, item)
+                        ? getErrorMessage(getRowForm(item), col)
+                        : ''
+                    "
+                  >
+                    <div
+                      class="input-wrapper"
+                      [class.error]="hasError(getRowForm(item), col, item)"
+                      [attr.title]="
+                        hasError(getRowForm(item), col, item)
+                          ? getErrorMessage(getRowForm(item), col)
+                          : ''
+                      "
+                    >
+                      @switch (col.type) {
+                        @case ("checkbox") {
+                          <input
+                            type="checkbox"
+                            [formControlName]="col.key"
+                            (blur)="onCellBlur(item, col.key)"
+                            (change)="commitRow(i)"
+                          />
+                        }
+                        @case ("date") {
+                          <input
+                            type="date"
+                            [formControlName]="col.key"
+                            (blur)="onCellBlur(item, col.key)"
+                            (change)="commitRow(i)"
+                          />
+                        }
+                        @case ("number") {
+                          <input
+                            type="text"
+                            inputmode="numeric"
+                            [formControlName]="col.key"
+                            (blur)="onCellBlur(item, col.key)"
+                            (change)="commitRow(i)"
+                          />
+                        }
+                        @case ("currency") {
+                          <input
+                            type="text"
+                            inputmode="numeric"
+                            formatNumber
+                            [formControlName]="col.key"
+                            (blur)="onCellBlur(item, col.key)"
+                            (change)="commitRow(i)"
+                            (ngModelChange)="changeInput()"
+                            [ngStyle]="{
+                              'text-align': 'right',
+                            }"
+                          />
+                        }
+                        <!-- HiepNH fix EPAS-2241 -->
+                        @case ("select") {
+                          <select
+                            class="tbbe-select"
+                            [formControlName]="col.key"
+                            (blur)="onSelectBlur(i, col.key)"
+                            (mousedown)="$event.stopPropagation()"
+                          >
+                            <option [ngValue]="null">-- Chọn --</option>
+
+                            @for (
+                              opt of getCellOptions(col, item);
+                              track opt.value
+                            ) {
+                              <option [value]="opt.value">
+                                {{ opt.label }}
+                              </option>
+                            }
+                          </select>
+                          <!-- end fix EPAS-2241 -->
+                        }
+                        @case ("combobox") {
+                          <select
+                            (change)="onSelect($event, row, col.nameCode, i)"
+                            class="form-select-sm"
+                            [disabled]="col.disabled ?? false"
+                          >
+                            <option [value]="">-- Chọn --</option>
+                            <option
+                              *ngFor="let opt of row[col.key]"
+                              [value]="opt.code"
+                              [selected]="opt.code === row[col.nameCode!]"
+                            >
+                              {{ opt.name }}
+                            </option>
+                          </select>
+                        }
+                        @case ("time") {
+                          <input
+                            type="time"
+                            [formControlName]="col.key"
+                            (blur)="onCellBlur(item, col.key)"
+                            (change)="commitRow(i)"
+                          />
+                        }
+                        @default {
+                          <input
+                            type="text"
+                            [formControlName]="col.key"
+                            (blur)="onCellBlur(item, col.key)"
+                            (change)="commitRow(i)"
+                            (mouseenter)="onHover($event)"
+                          />
+                        }
+                      }
+                    </div>
+                  </div>
+                </td>
+              }
+            }
+            @if (actions.length > 0 && !isView) {
+              <td class="tbbe-actions-td">
+                <div class="tbbe-action-group">
+                  @for (action of actions; track action.type) {
+                    <button
+                      class="tbbe-btn-action"
+                      [class.btn-add]="action.type === 'add'"
+                      [class.btn-delete]="action.type === 'delete'"
+                      [class.btn-edit]="action.type === 'edit'"
+                      [disabled]="isView && action.type !== 'view'"
+                      (click)="onActionClick(action, i)"
+                    >
+                      <mat-icon>{{ action.icon }}</mat-icon>
+                    </button>
+                  }
+                </div>
+              </td>
+            }
+          </tr>
+
+          @if (isExpanded(i)) {
+            <tr class="expand-row">
+              <td class="expand-cell" [attr.colspan]="getColspan()">
+                <div class="expand-content">
+                  <ng-container
+                    *ngTemplateOutlet="
+                      expandTemplate;
+                      context: {
+                        $implicit: data[pagedRowIndices[i]],
+                        rowIndex: i,
+                        masterIndex: pagedRowIndices[i],
+                      }
+                    "
+                  >
+                  </ng-container>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  @if (config.paginator) {
+    <div class="tbbe-pagination">
+      <div class="total-record">Tổng cộng: {{ length }} bản ghi</div>
+
+      <div class="pagination-controls">
+        <span class="label">Items per page:</span>
+
+        <select
+          [value]="pageSize"
+          (change)="
+            onPageChange({ pageIndex: 0, pageSize: +$any($event.target).value })
+          "
+        >
+          @for (size of pageSizeOptions; track size) {
+            <option [value]="size">{{ size }}</option>
+          }
+        </select>
+
+        <button class="btn-all" (click)="onViewAll()">All</button>
+
+        <span class="range">
+          {{ length ? pageIndex * pageSize + 1 : 0 }}
+          -
+          {{ length ? Math.min((pageIndex + 1) * pageSize, length) : 0 }}
+          of {{ length }}
+        </span>
+
+        <button
+          class="icon-btn"
+          (click)="pageIndex = 0"
+          [disabled]="pageIndex === 0"
+        >
+          <mat-icon>first_page</mat-icon>
+        </button>
+
+        <button
+          class="icon-btn"
+          (click)="prevPage()"
+          [disabled]="pageIndex === 0"
+        >
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button
+          class="icon-btn"
+          (click)="nextPage()"
+          [disabled]="pageIndex >= totalPages - 1"
+        >
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+        <button
+          class="icon-btn"
+          (click)="pageIndex = totalPages - 1"
+          [disabled]="pageIndex >= totalPages - 1"
+        >
+          <mat-icon>last_page</mat-icon>
+        </button>
+      </div>
+    </div>
+  }
+</div>

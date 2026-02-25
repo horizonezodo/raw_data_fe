@@ -1,0 +1,16 @@
+<lib-card-flex
+  [title]="'Danh sách Client'"
+  class="d-flex flex-column h-100 p-0"
+>
+  <div class="flex-grow-1 d-flex flex-column h-100 m-0">
+    <table-flex
+      class="flex-grow-1 overflow-auto table-no-gap"
+      [data]="clientData"
+      [columns]="columns"
+      [options]="options"
+      (addClick)="onAdd()"
+      [isLoading]="isLoading"
+    >
+    </table-flex>
+  </div>
+</lib-card-flex>

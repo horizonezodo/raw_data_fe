@@ -1,0 +1,26 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <div class="card-body p-2">
+      <form [formGroup]="formHoliday" class="card">
+        <div>
+          <input-table-config
+            [columns]="columns"
+            [config]="config"
+            [actions]="actions"
+            [data]="rows"
+            (dataChange)="onTableChange($event)"
+            [pageSize]="10"
+          />
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-footer p-2">
+    <lib-btn onKeyUp="" customType="save" (click)="create()">Lưu</lib-btn>
+    <lib-btn onKeyUp="" customType="back" (click)="closeModal(false)">Quay lại</lib-btn>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+@use "../../styles/variables.scss" as *;
+
+.title-content {
+  display: flex;
+  align-items: center;
+  min-width: 0; /* allow text truncate */
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $color-text-primary;
+  margin-left: 8px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title-divider {
+  height: 16px;
+  width: 1px;
+  background-color: $color-border-default;
+  margin: 0 10px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: $color-text-secondary;
+  max-width: 50vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

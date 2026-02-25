@@ -1,0 +1,71 @@
+<lib-layout-sidebar-dynamic class="flex-grow-1 p-2">
+  <div sidebar-header>
+    <div class="sidebar-header-container">
+      <div class="title-sidebar">Danh sách loại lãi suất</div>
+    </div>
+  </div>
+
+  <div sidebar-body class="wv-60">
+    <div class="h-100">
+      <div class="d-flex justify-content-between align-items-center">
+        <mat-checkbox
+          color="accent"
+          [checked]="isAllChildChecked(listInterestType)"
+          (change)="onToggleAllChild(listInterestType, $event.checked)"
+        >
+          <b>Loại lãi suất</b>
+        </mat-checkbox>
+        <button
+          type="button"
+          class="d-flex align-items-center bg-transparent border-0 p-0 shadow-none"
+          (click)="toggleAreasExpand()"
+          aria-expanded="{{ areasExpandedInterest }}"
+        >
+          <mat-icon>
+            {{ areasExpandedInterest ? 'keyboard_arrow_right' : 'keyboard_arrow_down' }}
+          </mat-icon>
+        </button>
+      </div>
+      @if (areasExpandedInterest) {
+        <div class="ps-4 d-flex flex-column">
+          @for (c of listInterestType; track c.commonCode) {
+            <mat-checkbox
+              color="accent"
+              [checked]="c.isChecked"
+              (change)="onChildChecked(c, $event.checked)"
+              (keydown.space)="$event.stopPropagation()"
+            >
+              {{ c.commonName }}
+            </mat-checkbox>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div content-body class="d-flex flex-column h-100">
+    <lib-title-flex [title]="title" [subtitle]="subtitle">
+      <div title-button>
+        <div class="d-flex gap-1">
+          <lib-btn icon="add" customType="add" (clicked)="onAdd()">Thêm mới</lib-btn>
+        </div>
+      </div>
+    </lib-title-flex>
+    <div style="height: 83vh" class="pt-1 px-2">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="tableData"
+        [actions]="actions"
+        [columns]="columns"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        [pageIndex]="currentPage"
+        [pageSize]="pageSize"
+        (downloadExcel)="onExportExcel()"
+        (searchChanged)="onSearchChange($event)"
+        [customHeightTable]="'calc(100vh - 240px)'"
+        (rowDoubleClick)="openView($event)"
+      ></lib-tb-be>
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

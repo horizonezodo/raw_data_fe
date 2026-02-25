@@ -1,0 +1,59 @@
+:host ::ng-deep .custom-button {
+  border: none !important;
+  color: white !important;
+  padding: 8px 16px !important;
+  margin-right: 8px !important;
+  font-size: 14px !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+:host ::ng-deep .info-button {
+  background-color: #17a2b8 !important;
+}
+
+:host ::ng-deep .warning-button {
+  background-color: #ffc107 !important;
+  color: black !important;
+}
+
+:host ::ng-deep .custom-button mat-icon {
+  font-size: 18px !important;
+}
+
+:host ::ng-deep .form-footer {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+  padding: 10px 16px !important;
+  border: none !important;
+}
+
+:host ::ng-deep .custom-padding {
+  padding: 10px 0px 0px 10px !important;
+  border: 1px solid #ccc !important;
+}
+
+:host ::ng-deep .card-custom {
+  padding-top: 16px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  padding-bottom: 0px !important; /* 👈 sửa lại từ -6px vì giá trị âm không hợp lệ */
+}
+
+:host ::ng-deep .col-sm-custom-2-5 {
+  flex: 0 0 20.8333% !important;
+}
+
+:host ::ng-deep .custom-col-9-25 {
+  flex: 0 0 auto !important;
+  width: 77.08% !important;
+}
+
+:host ::ng-deep .custom-col-6-5 {
+  flex: 0 0 auto !important;
+  width: 54.17% !important;
+}

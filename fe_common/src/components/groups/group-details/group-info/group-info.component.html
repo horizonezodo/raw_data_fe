@@ -1,0 +1,45 @@
+<form [formGroup]="detailFormGroup" class="card">
+  <div class="card-header">
+    <span class="card-title">Thông tin chung</span>
+  </div>
+  <div class="p-2 hv-60">
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Tên nhóm"
+          [control]="getControl('groupName')"
+          [labelWidth]="'140px'"
+          required
+        >
+          <input type="text" formControlName="groupName" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Nhóm cấp cha"
+          [control]="getControl('parentGroupId')"
+          [labelWidth]="'140px'"
+        >
+          <select formControlName="parentGroupId">
+            <option [ngValue]="null">-- Không có --</option>
+            @for (group of parentGroups; track group.id) {
+              <option [ngValue]="group.id">{{ group.name }}</option>
+            }
+          </select>
+        </lib-form-field>
+      </div>
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Số người dùng"
+          [control]="getControl('userCount')"
+          [labelWidth]="'140px'"
+          labelRight
+        >
+          <input type="text" formControlName="userCount" [readonly]="true" />
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

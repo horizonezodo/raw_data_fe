@@ -1,0 +1,69 @@
+<lib-title-flex [title]="'Ngày nghỉ'" [subtitle]="subtitle"></lib-title-flex>
+<div class="header-content p-2">
+  <div class="card">
+    <div class="card-header">
+      Tìm kiếm
+    </div>
+    <form class="p-2 pb-0" [formGroup]="formGroup">
+      <div class="mt-1">
+        <div class="row mb-1">
+          <div class="col-md-4">
+            <lib-form-field label="Chi nhánh " for="orgCode" [control]="getControl('orgCode')" required>
+              <select  id="orgCode" formControlName="orgCode" (change)="onSearchOrgCode($event)">
+                <option [ngValue]="''">Tất cả</option>
+                @for (organization of lstOrganization; track organization.orgCode) {
+                  <option [value]="organization.orgCode">
+                    {{ organization.orgCode }} - {{ organization.orgName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-3">
+            <lib-form-field label="Năm làm việc" for="year" [control]="getControl('year')" [labelWidth]="'100px'" labelRight>
+              <select id="year" formControlName="year" (change)="onSearchYear($event)">
+                @for (year of years; track year) {
+                  <option [value]="year">
+                    {{ year }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-3">
+            <lib-form-field label="Loại nghỉ lễ " for="holidayType" [control]="getControl('holidayType')" required>
+              <select  id="holidayType" formControlName="holidayType" (change)="onSearchHolidayType($event)">
+                <option [ngValue]="''">Tất cả</option>
+                @for (x of lstCommon; track x.commonCode) {
+                  <option [value]="x.commonCode">
+                    {{ x.commonCode }} - {{ x.commonName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div>
+    <lib-title-flex [title]="'Danh sách ngày nghỉ'">
+      <lib-btn onKeyUp="" title-button customType="add" (click)="onAdd()">Thêm mới</lib-btn>
+    </lib-title-flex>
+  </div>
+</div>
+<div class="body-content p-2">
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="tableData"
+    [columns]="columns"
+    [actions]="actions"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    (downloadExcel)="downloadExcel($event)"
+    (searchChanged)="onSearchChanged($event)"
+    (rowDoubleClick)="onView($event)"
+  />
+</div>

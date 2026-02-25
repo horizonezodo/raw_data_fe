@@ -1,0 +1,13 @@
+@use "../../styles/variables.scss" as *;
+
+.modal-header {
+  background-color: $color-light-primary;
+  color: $color-neutral-white;
+}
+
+.modal-textarea {
+  lib-textarea {
+    display: block;
+    width: 100%;
+  }
+}

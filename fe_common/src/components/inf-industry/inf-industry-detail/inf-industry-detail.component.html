@@ -1,0 +1,94 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="formGroup" class="p-2">
+      <div class="card m-2 mb-0 p-2">
+        <div class="row">
+          <div class="col-md-6">
+            <lib-form-field
+              label="Mã ngành kinh tế "
+              for="industryCode"
+              [control]="getControl('industryCode')"
+              [labelWidth]="'150px'"
+              required
+            >
+              <input type="text" id="industryCode" formControlName="industryCode" />
+            </lib-form-field>
+          </div>
+
+          <div class="col-md-6">
+            <lib-form-field
+              label="Tên ngành kinh tế "
+              for="industryName"
+              [control]="getControl('industryName')"
+              [labelWidth]="'150px'"
+              required
+            >
+              <input type="text" id="industryName" formControlName="industryName" />
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <lib-form-field
+              label="Mã chi nhánh"
+              for="orgCode"
+              [control]="getControl('orgCode')"
+              [labelWidth]="'150px'"
+              required
+            >
+              <select [ngClass]="{ disabled: isView }" formControlName="orgCode">
+                @for (branch of listOrg; track branch.orgCode) {
+                  <option [value]="branch.orgCode">
+                    {{ branch.orgName }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-6">
+            <lib-form-field
+              label="Trạng thái"
+              for="isActive"
+              [control]="getControl('isActive')"
+              [labelWidth]="'150px'"
+              labelRight
+              required
+            >
+              <select [ngClass]="{ disabled: isView }" formControlName="isActive">
+                <option [ngValue]="1">Hiệu lực</option>
+                <option [ngValue]="0">Hết hiệu lực</option>
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <lib-form-field
+              label="Mô tả "
+              for="description"
+              [control]="getControl('description')"
+              [labelWidth]="'150px'"
+            >
+              <textarea
+                id="description"
+                [ngClass]="{ disabled: isView }"
+                formControlName="description"
+                rows="3"
+              ></textarea>
+            </lib-form-field>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer d-flex gap-2">
+    @if (!isView) {
+      <lib-btn customType="save" (clicked)="onSubmit()"> Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal(false)"> Quay lại</lib-btn>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<form [formGroup]="formGroup">
+  <ng-container *ngIf="!isEdit">
+    <h3 mat-dialog-title class="dialog-title">Thêm mới Job</h3>
+  </ng-container>
+  <ng-container *ngIf=isEdit>
+    <h3 mat-dialog-title class="dialog-title">Cập nhật Job</h3>
+  </ng-container>
+
+  <div mat-dialog-content class="grid wide">
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="jobName" class="custom-label required">Name Job:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="jobName" formControlName="jobName" >
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('Name job')"
+          [label]="'Name job'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="cronExpression" class="custom-label required">CronExpression:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="cronExpression" formControlName="cronExpression" >
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('CronExpression')"
+          [label]="'CronExpression'">
+        </errors-flex>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div class="grid-col g-l-12 g-md-12 g-sm-12">
+        <label for="topic" class="custom-label required">Topic:</label>
+        <mat-form-field appearance="outline" class="form-field small-input">
+          <input matInput id="topic" formControlName="topic" >
+        </mat-form-field>
+        <errors-flex
+          [control]="getControl('topic')"
+          [label]="'topic'">
+        </errors-flex>
+      </div>
+    </div>
+  </div>
+</form>
+<div mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Cancel'"
+    [tooltip]="'Cancel'"
+    [icon]="'close'"
+    [size]="'medium'"
+    (onClick)="closeModal()"
+  ></button-flex>
+  <ng-container *ngIf="!isEdit">
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Thêm mới'"
+      [tooltip]="'Thêm mới'"
+      [icon]="'save'"
+      [size]="'medium'"
+      [color]="'primary'"
+      (onClick)="onAdd()"
+      [disabled]=formGroup.invalid
+    ></button-flex>
+  </ng-container>
+  <ng-container *ngIf="isEdit">
+    <button-flex
+      [type]="'mat-raised'"
+      [text]="'Cập nhật'"
+      [tooltip]="'Cập nhật'"
+      [icon]="'save'"
+      [size]="'medium'"
+      [color]="'primary'"
+      (onClick)="onUpdate(formGroup.value)"
+      [disabled]=formGroup.invalid
+    ></button-flex>
+  </ng-container>
+</div>
+

@@ -1,0 +1,51 @@
+.address-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.card {
+  flex: 1;
+}
+
+.address-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  gap: 0.5rem;
+  margin: auto;
+  margin-right: 10px;
+}
+
+.icon-action {
+  background: none;
+  border: none;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &.icon-add {
+    color: #0d6efd;
+  }
+
+  &.icon-delete {
+    color: #dc3545;
+  }
+
+  &:hover:not(:disabled) {
+    cursor: pointer;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0d6efd;
+    outline-offset: 2px;
+  }
+}

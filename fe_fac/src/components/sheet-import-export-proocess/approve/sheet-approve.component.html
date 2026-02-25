@@ -1,0 +1,16 @@
+<div class="h-100">
+  <app-sheet-process-layout
+    [inputBpmData]="bpmDataDetail()"
+    [title]="title"
+    mode="APPROVE"
+    [(taskProcessFiles)]="taskProcessFiles"
+    [downloadFileFn]="downloadFileFn"
+    [selectedTabId]="selectedTab"
+    [taskId]="taskId"
+    [taskComments]="taskComments()"
+    [taskInboxes]="taskInboxes()"
+    [bpmActionConfig]="bpmActionConfig"
+    (tabChange)="selectedTab = $event"
+  >
+  </app-sheet-process-layout>
+</div>

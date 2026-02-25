@@ -1,0 +1,10 @@
+<mat-accordion [multi]="true">
+  <mat-expansion-panel [expanded]="true">
+    <mat-expansion-panel-header>Danh sách comments</mat-expansion-panel-header>
+    <lib-tb-comment [taskComments]="formattedTaskComments" />
+  </mat-expansion-panel>
+  <mat-expansion-panel class="mt-2" [expanded]="true">
+    <mat-expansion-panel-header>Danh sách lưu vết</mat-expansion-panel-header>
+    <lib-tb-tracking [taskTrackings]="formattedTaskTrackings" />
+  </mat-expansion-panel>
+</mat-accordion>

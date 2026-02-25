@@ -1,0 +1,26 @@
+<footer class="footer"  [ngClass]="{
+    'sidebar-collapsed': (isSidebarOpen$ | async) === false,
+    'isFullFooter': isFullFooter
+  }">
+  <div class="footer-wrapper">
+    <!-- Left: System Name -->
+    <div class="text-dark fw-semibold">{{ footer }}</div>
+
+    <!-- Center: Current Date -->
+    <div class="text-dark text-lg-center text-end flex-grow-1 current-date">
+      Ngày giao dịch: <strong>{{ currentDateStr }}</strong>
+    </div>
+
+    <!-- Right: Support Info -->
+    <div class="d-none d-lg-flex align-items-center">
+      <span class="me-4 d-flex align-items-center">
+        <mat-icon class="icon">phone</mat-icon>
+        <strong>Hỗ trợ: </strong> &nbsp;{{ supportPhone }}
+      </span>
+      <span class="d-flex align-items-center">
+        <mat-icon class="icon">email</mat-icon>
+        <strong>Email: </strong> &nbsp;{{ supportEmail }}
+      </span>
+    </div>
+  </div>
+</footer>

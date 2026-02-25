@@ -1,0 +1,62 @@
+<div class="profile-dialog">
+  <div class="profile-header">
+    <div class="profile-title">Thông tin cá nhân</div>
+    <button class="close-btn" (click)="closeDialog()" aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="profile-content">
+    <!-- Avatar Section -->
+    <div class="profile-avatar-section">
+      <div class="profile-avatar">
+        <img
+          *ngIf="userAvatarUrl"
+          [src]="userAvatarUrl"
+          [alt]="userName || 'User'"
+        />
+        <span *ngIf="!userAvatarUrl" class="avatar-fallback">
+          {{ getAvatarInitials() }}
+        </span>
+      </div>
+      <button class="avatar-edit-btn" type="button" aria-label="Edit avatar">
+        <mat-icon>camera_alt</mat-icon>
+      </button>
+    </div>
+
+    <!-- User Info Section -->
+    <div class="profile-info-section">
+      <div class="profile-info-item">
+        <span class="profile-label">Tên đầy đủ</span>
+        <div class="profile-value">{{ userName || 'N/A' }}</div>
+      </div>
+
+      <div class="profile-info-item">
+        <span class="profile-label">Tên đăng nhập</span>
+        <div class="profile-value">{{ username || 'N/A' }}</div>
+      </div>
+
+      <div class="profile-info-item">
+        <span class="profile-label">Email</span>
+        <div class="profile-value">{{ userEmail || 'N/A' }}</div>
+      </div>
+
+      <div class="profile-info-item">
+        <span class="profile-label">Tổ chức</span>
+        <div class="profile-value">{{ orgName || 'N/A' }}</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="profile-actions">
+      <button class="profile-btn profile-btn--primary" type="button" (click)="openEditProfileModal()">
+        <mat-icon>edit</mat-icon>
+        <span>Chỉnh sửa thông tin</span>
+      </button>
+      <button class="profile-btn profile-btn--secondary" type="button" (click)="openChangePasswordModal()">
+        <mat-icon>lock</mat-icon>
+        <span>Đổi mật khẩu</span>
+      </button>
+    </div>
+  </div>
+</div>

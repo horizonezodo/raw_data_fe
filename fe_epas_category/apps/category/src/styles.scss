@@ -1,0 +1,65 @@
+/* You can add global styles to this file, and also import other style files */
+.card-table {
+  border-radius: 0 !important;
+}
+
+.advanced-search-form {
+  padding: 1rem 1rem 0 1rem !important;
+}
+
+.mat-expansion-panel-header {
+  background-color: #e9eef6 !important;
+}
+
+.table-divider {
+  border-top: 1px solid #ccc;
+  margin: 12px 0 0 0;
+  position: relative;
+}
+
+::ng-deep.mat-expansion-panel-body {
+  padding: 0 12px 12px !important;
+}
+
+::ng-deep.mat-accordion-header {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.lib-button-group {
+  display: flex !important;
+  gap: 3px !important;
+  margin-right: 10px !important;
+}
+
+
+.mat-expansion-panel-header.mat-expanded {
+  height: 48px !important;
+}
+
+::ng-deep mat-expansion-panel {
+  box-shadow: none !important;
+}
+
+.mat-expansion-panel:not([class*=mat-elevation-z]) {
+  box-shadow: none !important;
+  border: solid 1px #3a3a7029;
+}
+
+
+.mdc-checkbox__native-control:enabled:checked~.mdc-checkbox__background, .mdc-checkbox .mdc-checkbox__native-control:enabled:indeterminate~.mdc-checkbox__background, .mdc-checkbox .mdc-checkbox__native-control[data-indeterminate=true]:enabled~.mdc-checkbox__background {
+  border-color: #120f0f6e !important;
+  background-color: #ffffff !important;
+}
+
+.mdc-checkbox .mdc-checkbox__native-control:enabled~.mdc-checkbox__background .mdc-checkbox__checkmark {
+  color: #000000 !important;
+}
+
+.table-search {
+    height: calc(100vh - 358px) !important;
+}
+
+.table-not-search {
+    height: calc(100vh - 280px) !important;
+}

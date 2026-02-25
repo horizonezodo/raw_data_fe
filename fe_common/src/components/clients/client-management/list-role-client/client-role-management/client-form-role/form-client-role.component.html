@@ -1,0 +1,28 @@
+<form [formGroup]="formGroup">
+  <h3 mat-dialog-title class="p-3">Tạo mới Role</h3>
+
+  <div mat-dialog-content class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-12">
+        <label for="roleName" class="form-label required">Role name:</label>
+        <mat-form-field appearance="outline" class="form-field small-input w-100">
+          <input matInput id="roleName" formControlName="roleName" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row mb-2">
+      <div class="col-12">
+        <label for="description" class="form-label">Description:</label>
+        <mat-form-field appearance="outline" class="form-field small-input w-100">
+          <input matInput id="description" formControlName="description" />
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+</form>
+<div mat-dialog-actions class="d-flex gap-2 justify-content-end p-3 border-top">
+  <lib-btn customType="back" (clicked)="closeModal()">Cancel</lib-btn>
+  <lib-btn customType="save" (clicked)="saveData()" [disabled]="formGroup.invalid"
+    >Thêm mới</lib-btn
+  >
+</div>

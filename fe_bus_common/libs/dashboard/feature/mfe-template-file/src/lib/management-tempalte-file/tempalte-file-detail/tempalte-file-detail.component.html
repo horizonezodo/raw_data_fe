@@ -1,0 +1,112 @@
+<div class="tf-form-container">
+  <div class="tf-form-title">
+    {{ title }}
+  </div>
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+    <div class="form-content">
+      <div class="row">
+        <!-- Cột trái -->
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Mã File Template: (*)</label>
+            <div class="col-md-8">
+              <input type="text" class="form-control form-control-sm" formControlName="templateCode"
+                [ngClass]="{'is-invalid': formGroup.get('templateCode')?.invalid && formGroup.get('templateCode')?.touched}" />
+              <div *ngIf="formGroup.get('templateCode')?.invalid && formGroup.get('templateCode')?.touched"
+                class="text-danger mt-1">
+                <small *ngIf="formGroup.get('templateCode')?.errors?.['required']">Mã file template là bắt buộc.</small>
+                <small *ngIf="formGroup.get('templateCode')?.errors?.['pattern']">Mã file template không đúng định dạng
+                  (chỉ gồm chữ, số, dấu chấm, dấu gạch dưới).</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải -->
+        <div class="col-md-6">
+          <div class="row mb-3">
+            <label class="col-md-4 col-form-label-sm">Tên File Template: (*)</label>
+            <div class="col-md-8">
+              <input type="text" class="form-control form-control-sm" formControlName="fileName"
+                [value]="formGroup.get('fileName')?.value"
+                [ngClass]="{'is-invalid': formGroup.get('fileName')?.invalid && formGroup.get('fileName')?.touched}" />
+              <div *ngIf="formGroup.get('fileName')?.invalid && formGroup.get('fileName')?.touched"
+                class="text-danger mt-1">
+                <small *ngIf="formGroup.get('fileName')?.errors?.['required']">Tên file template là bắt
+                  buộc.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Mô tả:</label>
+        <div class="col-md-10">
+          <textarea class="form-control form-control-sm" rows="3" formControlName="description"></textarea>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-md-2 col-form-label-sm">Upload File Template: (*)</label>
+        <div class="col-md-10">
+          <!-- Nếu chưa chọn file -->
+          <div *ngIf="!selectedFile && fileSize === 0" class="file-drop-zone" (dragover)="onDragOver($event)"
+            (drop)="onFileDrop($event)"
+            [ngClass]="{'is-invalid': formGroup.get('file')?.invalid && formGroup.get('file')?.touched}">
+            <div class="upload-instructions">
+              <i class="bi bi-cloud-arrow-up fs-4 text-primary"></i>
+              <p>Kéo & thả file vào đây</p>
+              <p>hoặc</p>
+              <p>
+                <span class="btn btn-primary btn-sm file-select-btn">
+                  Chọn từ máy tính
+                  <input type="file" (change)="onFileSelected($event)"
+                    accept=".doc,.docx,.pdf,.xlsx,.xls,.png,.jpeg,.jpg,.ppt,.pptx,.jrxml" [disabled]="isView" />
+                </span>
+              </p>
+              <small class="text-muted">
+                Tệp tin có các dạng: doc, docx, pdf, xls, xlsx, png, jpeg, jpg, ppt, pptx, jrxml<br />
+                Tối đa 10MB/File
+              </small>
+            </div>
+          </div>
+
+          <!-- Nếu đã chọn file hoặc có file từ server -->
+          <div *ngIf="selectedFile || fileSize > 0" class="file-preview-box" [ngClass]="{'disabled-upload': isView}">
+            <div class="file-info">
+              <div>
+                <i class="fa"
+                  [ngClass]="getFileIcon(selectedFile ? selectedFile.name : formGroup.get('filePath')?.value ?? '')"></i>
+                <span class="file-path">{{ selectedFile ? selectedFile.name : formGroup.get('filePath')?.value }}</span>
+              </div>
+              <span class="file-size">{{ selectedFile ? getFileSize(selectedFile.size / (1024 * 1024)) :
+                getFileSize(fileSize) }}</span>
+              <div>
+                <button type="button" class="btn-icon" (click)="downloadFile()" *ngIf="isEdit || isView">
+                  <i class="fa fa-download text-primary"></i>
+                </button>
+                <button type="button" class="btn-icon" (click)="removeFile()" *ngIf="!isView">
+                  <i class="fa fa-trash text-danger"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="formGroup.get('file')?.invalid && formGroup.get('file')?.touched" class="text-danger mt-1">
+            <small>File template là bắt buộc.</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
+  <div class="form-footer">
+    <btn *ngIf="!isView" class="w-80px" icon="save" color="success" (onClick)="onSubmit()">
+      Lưu
+    </btn>
+    <btn class="w-100px" icon="cancel" color="secondary" (onClick)="closeModal(false)">
+      Quay lại
+    </btn>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Danh sách tài nguyên</span>
+  </div>
+  <div class="p-2 hv-60">
+    <lib-tb-fe
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [isLoading]="isLoading"
+      [preSelectedField]="preSelectedField"
+      (searchChanged)="onSearchChanged($event)"
+      (selectedChange)="onSelectedChange($event)"
+    />
+  </div>
+</div>

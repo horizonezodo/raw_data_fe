@@ -1,0 +1,21 @@
+<fieldset fxFlex="100">
+  <legend>Thông tin Client</legend>
+  <mat-tab-group animationDuration="0ms">
+    <mat-tab label="Settings">
+      <lib-client-detail-setting [id]="id"></lib-client-detail-setting>
+    </mat-tab>
+    <ng-container *ngIf="secret">
+      <mat-tab label="Credentials">
+        <lib-client-secret [clientSecret]="secret"></lib-client-secret>
+      </mat-tab>
+    </ng-container>
+    <ng-container *ngIf="isServiceAccount">
+      <mat-tab label="Role Mapping">
+        <lib-list-role-client [id]="id" [isServiceAccount] = "isServiceAccount"></lib-list-role-client>
+      </mat-tab>
+    </ng-container>
+  </mat-tab-group>
+
+</fieldset>
+
+

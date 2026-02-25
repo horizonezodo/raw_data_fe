@@ -1,0 +1,59 @@
+.title-filter-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 30px;
+  border: 0.5px solid #010892b1;
+  background-color: #010892b1;
+  position: relative;
+
+  .tfd-text-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    margin-left: 12px;
+  }
+
+  .filter-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    .icon-filter {
+      color: white;
+    }
+  }
+
+  .tfd-menu {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    width: 200px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+
+    .tfd-menu-item {
+      padding: 0.5rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #f0f0f0;
+      }
+
+      &.active {
+        background-color: #007bff;
+        color: white;
+        font-weight: bold;
+      }
+    }
+  }
+}

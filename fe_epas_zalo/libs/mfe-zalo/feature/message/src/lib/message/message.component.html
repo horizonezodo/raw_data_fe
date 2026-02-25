@@ -1,0 +1,117 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle" />
+<div class="border-top"></div>
+<div class="m-4 border-top">
+  <mat-accordion multi>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <div class="search-title">
+          <mat-icon>search</mat-icon>
+          <mat-panel-title>Điều kiện tìm kiếm</mat-panel-title>
+        </div>
+      </mat-expansion-panel-header>
+      <form [formGroup]="formSearch">
+        <div class="grid wide">
+          <div class="form-container">
+            <div class="form-col">
+              <div class="form-row form-row-date">
+                <div class="form-row">
+                  <label>Tin từ ngày:</label>
+                  <input
+                    type="date"
+                    class="form-input"
+                    formControlName="tuNgay"
+                  />
+                </div>
+                <div class="form-row">
+                  <label class="text-align">Đến ngày:</label>
+                  <input
+                    type="date"
+                    class="form-input"
+                    formControlName="denNgay"
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Đơn vị:</label>
+                <ng-select
+                  [items]="listTenDonVi"
+                  bindLabel="name"
+                  bindValue="value"
+                  class="form-select"
+                  [searchable]="true"
+                  [clearable]="false"
+                  formControlName="maDvi"
+                  (change)="onMaDviChange($event)"
+                >
+                </ng-select>
+              </div>
+            </div>
+            <div class="form-col">
+              <div class="form-row">
+                <label>Dịch vụ:</label>
+                <select
+                  class="form-input form-input-icon"
+                  formControlName="maDvu"
+                >
+                  <option
+                    *ngFor="let tenDichVu of listTenDichVu"
+                    [value]="tenDichVu.value"
+                  >
+                    {{ tenDichVu.name }}
+                  </option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Trạng thái tin:</label>
+                <select
+                  class="form-input form-input-icon"
+                  formControlName="tthaiGuizns"
+                >
+                  <option
+                    *ngFor="let tthai of listTrangThai"
+                    [value]="tthai.value"
+                  >
+                    {{ tthai.name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="search-action">
+        <button-flex
+          [type]="'mat-raised'"
+          [text]="'Tìm kiếm'"
+          [tooltip]="'Tìm kiếm'"
+          [icon]="'search'"
+          [size]="'medium'"
+          [color]="'primary'"
+          (onClick)="onSearch()"
+        />
+        <button-flex
+          [type]="'mat-raised'"
+          [text]="'Làm mới'"
+          [tooltip]="'Làm mới'"
+          [icon]="'refresh'"
+          [size]="'medium'"
+          [color]="'accent'"
+          (onClick)="onRefresh()"
+        />
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>
+<table-be-flex
+  [data]="data"
+  [columns]="columns"
+  [options]="options"
+  [pageSize]="pageSize"
+  [isLoading]="isLoading"
+  [totalItems]="totalItems"
+  [statisticsList]="statisticsList"
+  (searchItems)="onSearchAll($event)"
+  (pageChange)="onPageChange($event)"
+  (downloadExcel)="downloadExcel($event)"
+/>

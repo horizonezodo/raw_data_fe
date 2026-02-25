@@ -1,0 +1,38 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="formGroup" class="card m-2 p-2">
+      <div class="row mb-2">
+        <div class="col-md-12">
+          <lib-form-field label="Remote name" [control]="getControl('remoteName')" [labelWidth]="'140px'" required>
+            <input type="text" formControlName="remoteName" />
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="col-md-12">
+          <lib-form-field label="Remote path" [control]="getControl('remotePath')" [labelWidth]="'140px'" required>
+            <input type="text" formControlName="remotePath" />
+          </lib-form-field>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field label="Remote Url" [control]="getControl('remoteUrl')" [labelWidth]="'140px'" required>
+            <input type="text" formControlName="remoteUrl" />
+          </lib-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    @if (!isView) { @if (isEdit) {
+    <lib-btn customType="save" (clicked)="onUpdate(formGroup.value)" [disabled]="formGroup.invalid">Cập nhật</lib-btn>
+    } @else {
+    <lib-btn customType="save" (clicked)="onAdd(formGroup.value)" [disabled]="formGroup.invalid">Thêm mới</lib-btn>
+    } }
+    <lib-btn customType="back" (clicked)="closeModal()">Quay lại</lib-btn>
+  </div>
+</div>

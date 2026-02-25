@@ -1,0 +1,16 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle" />
+<div class="m-4">
+  <table-be-flex
+  [data]="data"
+  [columns]="columns"
+  [options]="options"
+  [pageSize]="pageSize"
+  [isLoading]="isLoading"
+  [totalItems]="totalItems"
+  [statisticsList]="statisticsList"
+  (addClick)="openModal()"
+  (searchItems)="onSearchAll($event)"
+  (pageChange)="onPageChange($event)"
+  (downloadExcel)="downloadExcel($event)"
+/>
+</div>

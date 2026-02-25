@@ -1,0 +1,17 @@
+<div class="pb-2 mb-2 border">
+  <lib-title-filter-date
+    [title]="title"
+  />
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="tableData"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [length]="totalElements"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [customHeightTable]="'40vh'"
+    (searchChanged)="onSearchChanged($event)"
+    (rowClick)="onView($event)"
+  />
+</div>

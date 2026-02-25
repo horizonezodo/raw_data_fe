@@ -1,0 +1,102 @@
+<div class="service-form-container">
+  <div class="form-container">
+    <div class="mat-accordion-header">
+      <div
+        class="search-title"
+        style="padding: 16px; border-bottom: 1px solid #ccc"
+      >
+        <strong>{{ title }}</strong>
+      </div>
+
+      <div style="padding: 16px">
+        <!-- Giống như nội dung mở rộng -->
+        <form [formGroup]="form">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-12 col-sm-4 col-form-label-sm text-nowrap">
+                  Mã nhóm báo cáo (*) :
+                </label>
+                <div class="col-sm-8">
+                  <input
+                    type="text"
+                    class="form-control form-control-sm custom-input-width"
+                    [ngClass]="{
+                      'is-invalid':
+                        form.get('reportGroupCode')?.invalid &&
+                        form.get('reportGroupCode')?.touched
+                    }"
+                    formControlName="reportGroupCode"
+                  />
+                </div>
+                <div
+                  class="text-danger"
+                  *ngIf="
+                    form.get('reportGroupCode')?.invalid &&
+                    form.get('reportGroupCode')?.touched
+                  "
+                >
+                  Mã nhóm báo cáo là bắt buộc.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="row mb-3">
+                <label class="col-12 col-sm-4 col-form-label-sm text-nowrap">
+                  Tên nhóm báo cáo (*) :
+                </label>
+                <div class="col-sm-8">
+                  <input
+                    type="text"
+                    class="form-control form-control-sm custom-input-width"
+                    formControlName="reportGroupName"
+                    [ngClass]="{
+                      'is-invalid':
+                        form.get('reportGroupName')?.invalid &&
+                        form.get('reportGroupName')?.touched
+                    }"
+                  />
+                </div>
+                <div
+                  class="text-danger"
+                  *ngIf="
+                    form.get('reportGroupName')?.invalid &&
+                    form.get('reportGroupName')?.touched
+                  "
+                >
+                  Tên nhóm báo cáo là bắt buộc.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="col-12 col-md-2 col-form-label-sm">Mô tả:</label>
+            <div class="col-md-10">
+              <textarea
+                class="form-control form-control-sm custom-input-width"
+                formControlName="description"
+                rows="4"
+              ></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <btn
+      *ngIf="!isView"
+      class="w-80px"
+      customType="save"
+      (onClick)="onSubmit()"
+    >
+      Lưu
+    </btn>
+    <btn class="w-100px" customType="back" (onClick)="closeModal(false)">
+      Quay lại
+    </btn>
+  </div>
+</div>

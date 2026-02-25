@@ -1,0 +1,56 @@
+{
+  "name": "@epas/core",
+  "version": "1.1.23",
+  "description": "Shared Angular components, services, models, enums, and utilities for EPAS applications.",
+  "author": "hoanlc.ngv",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "fesm2022/",
+    "index.d.ts",
+    "package.json",
+    "README.md",
+    "styles/**/*.scss",
+    "fonts/**/*",
+    "scripts/**/*.js",
+    "scripts/**/*.md"
+  ],
+  "scripts": {
+    "build": "ng build core --configuration production",
+    "release": "node tools/release-core.cjs",
+    "release:core": "node tools/release-core.cjs",
+    "release:beta": "node tools/release-core.cjs --tag beta"
+  },
+  "peerDependencies": {
+    "@angular/cdk": "~20.2.12",
+    "@angular/common": "~20.3.0",
+    "@angular/core": "~20.3.0",
+    "@angular/forms": "~20.3.0",
+    "@angular/material": "~20.2.12",
+    "@angular/router": "~20.3.0",
+    "ngx-image-cropper": "~9.1.5",
+    "ngx-toastr": "^19.1.0",
+    "@ng-select/ng-select": "^20.7.0"
+  },
+  "dependencies": {
+    "tslib": "~2.3.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "~20.3.10",
+    "@angular/cdk": "~20.2.12",
+    "@angular/cli": "~20.3.10",
+    "@angular/common": "~20.3.0",
+    "@angular/compiler": "~20.3.0",
+    "@angular/compiler-cli": "~20.3.0",
+    "@angular/core": "~20.3.0",
+    "@angular/material": "~20.2.12",
+    "@angular/router": "~20.3.0",
+    "@types/node": "^20.12.7",
+    "ng-packagr": "~20.3.1",
+    "rxjs": "~7.8.1",
+    "typescript": "~5.9.2"
+  }
+}

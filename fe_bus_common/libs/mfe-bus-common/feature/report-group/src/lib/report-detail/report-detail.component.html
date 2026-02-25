@@ -1,0 +1,152 @@
+<div class="service-form-container">
+  <div class="form-container">
+    <div class="mat-accordion-header">
+      <div
+        class="search-title"
+        style="padding: 16px; border-bottom: 1px solid #ccc"
+      >
+        <strong>{{ title }}</strong>
+      </div>
+
+      <div class="card-custom">
+        <!-- Giống như nội dung mở rộng -->
+        <form [formGroup]="form">
+          <div class="card custom-padding">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="row mb-3">
+                  <label class="col-12 col-sm-4 col-form-label-sm text-nowrap">
+                    Mã nhóm báo cáo (*):
+                  </label>
+                  <div class="col-sm" style="flex: 0 0 56.25%">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      [ngClass]="{
+                        'is-invalid':
+                          form.get('reportGroupCode')?.invalid &&
+                          form.get('reportGroupCode')?.touched
+                      }"
+                      formControlName="reportGroupCode"
+                    />
+                    <div
+                      class="text-danger"
+                      *ngIf="
+          form.get('reportGroupCode')?.errors?.['required'] &&
+          form.get('reportGroupCode')?.touched
+        "
+                      
+                    >
+                      Mã nhóm báo cáo là bắt buộc.
+                    </div>
+
+                    <div
+                      class="text-danger"
+                      *ngIf="
+          !form.get('reportGroupCode')?.errors?.['required'] &&
+          form.get('reportGroupCode')?.errors?.['isExist'] &&
+          form.get('reportGroupCode')?.touched
+        "
+                     
+                    >
+                      Mã nhóm báo cáo đã tồn tại.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="row">
+                  <label
+                    class="col-12 col-sm-5 col-form-label-sm text-nowrap text-end ps-2"
+                  >
+                    Thứ tự sắp xếp:
+                  </label>
+                  <div class="col-sm" style="flex: 0 0 56.25%">
+                    <input
+                      type="number"
+                      class="form-control form-control-sm text-end"
+                      formControlName="sortNumber"
+                      inputmode="numeric"
+                      pattern="^[1-9][0-9]*$"
+                      (keypress)="allowOnlyPositiveIntegers($event)"
+                      min="1"
+                      step="1"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-12 col-md-2 col-form-label-sm text-nowrap"
+                >Tên nhóm báo cáo (*):</label
+              >
+              <div class="col-sm" style="flex: 0 0 82.2917%">
+                <input
+                  class="form-control form-control-sm"
+                  formControlName="reportGroupName"
+                  rows="4"
+                  [ngClass]="{
+                    'is-invalid':
+                      form.get('reportGroupName')?.invalid &&
+                      form.get('reportGroupName')?.touched
+                  }"
+                />
+                <div
+                  class="text-danger"
+                  *ngIf="
+                    form.get('reportGroupName')?.invalid &&
+                    form.get('reportGroupName')?.touched
+                  "
+                >
+                  Tên nhóm báo cáo là bắt buộc.
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <label class="col-12 col-md-2 col-form-label-sm text-nowrap"
+                >Tên tiếng anh:</label
+              >
+              <div class="col-sm" style="flex: 0 0 82.2917%">
+                <input
+                  class="form-control form-control-sm"
+                  formControlName="nameEng"
+                  rows="4"
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+              <label class="col-12 col-md-2 col-form-label-sm text-nowrap"
+                >Mô tả:</label
+              >
+              <div class="col-sm" style="flex: 0 0 82.2917%">
+                <textarea
+                  class="form-control form-control-sm"
+                  formControlName="description"
+                  rows="4"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <btn
+      *ngIf="!isView"
+      class="w-80px"
+      customType="save"
+      (onClick)="onSubmit()"
+    >
+      Lưu
+    </btn>
+    <btn class="w-100px" customType="back" (onClick)="closeModal(false)">
+      Quay lại
+    </btn>
+  </div>
+</div>

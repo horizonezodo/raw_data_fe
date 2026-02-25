@@ -1,0 +1,391 @@
+<form [formGroup]="formBasicInfo">
+  <!-- THÔNG TIN CHUNG -->
+  <div class="row fw-bold mb-2 border-bottom">Thông tin chung</div>
+
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Loại phương án"
+        [control]="getControl('planType')"
+        [labelWidth]="'140px'"
+      >
+        <select id="planType" formControlName="planType">
+          @for (item of listPlanType; track item.commonCode) {
+            <option [value]="item.commonCode">
+              {{ item.commonName }}
+            </option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <lib-form-field
+        label="Đơn vị quản lý"
+        [control]="getControl('managingUnit')"
+        [labelWidth]="'140px'"
+        labelRight
+      >
+        <select id="managingUnit" formControlName="managingUnit">
+          @for (item of listManagingUnit; track item.commonCode) {
+            <option [value]="item.commonCode">
+              {{ item.commonName }}
+            </option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Ngày lập đề nghị"
+        labelRight
+        [control]="getControl('requestDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="requestDate" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-9">
+      <lib-form-field
+        label="Tên phương án"
+        [control]="getControl('planName')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="planName" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Mã phương án"
+        labelRight
+        [control]="getControl('planCode')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="planCode" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Chủ dự án"
+        [control]="getControl('projectOwner')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="projectOwner" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-9">
+      <lib-form-field
+        label="Chức vụ"
+        labelRight
+        [control]="getControl('ownerPosition')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="ownerPosition" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field label="Số CCCD" [control]="getControl('idNumber')" [labelWidth]="'140px'">
+        <input type="text" libNumberFormatDirective formControlName="idNumber" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Ngày cấp"
+        labelRight
+        [control]="getControl('idIssueDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="idIssueDate" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <lib-form-field
+        label="Nơi cấp"
+        labelRight
+        [control]="getControl('idIssuePlace')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="idIssuePlace" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <lib-form-field
+        label="Địa chỉ thường trú"
+        [control]="getControl('permanentAddress')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="permanentAddress" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Số điện thoại"
+        labelRight
+        [control]="getControl('phoneNumber')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="phoneNumber" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Địa chỉ dự án"
+        [control]="getControl('projectAddress')"
+        [labelWidth]="'140px'"
+      >
+        <select id="projectAddress" formControlName="projectAddress">
+          @for (item of listProjectAddress; track item.commonCode) {
+            <option [value]="item.commonCode">
+              {{ item.commonName }}
+            </option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Phường | Xã"
+        labelRight
+        [control]="getControl('ward')"
+        [labelWidth]="'140px'"
+      >
+        <select id="ward" formControlName="ward">
+          @for (item of listWard; track item.commonCode) {
+            <option [value]="item.commonCode">
+              {{ item.commonName }}
+            </option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-6">
+      <lib-form-field
+        label="Khu vực chi tiết"
+        labelRight
+        [control]="getControl('areaDetail')"
+        [labelWidth]="'140px'"
+      >
+        <select id="areaDetail" formControlName="areaDetail">
+          @for (item of listAreaDetail; track item.commonCode) {
+            <option [value]="item.commonCode">
+              {{ item.commonName }}
+            </option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <lib-form-field
+        label="Địa chỉ chi tiết"
+        [control]="getControl('detailAddress')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="detailAddress" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Số hội viên"
+        [control]="getControl('memberCount')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="memberCount" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Thời gian dự án"
+        labelRight
+        [control]="getControl('projectDuration')"
+        [labelWidth]="'140px'"
+      >
+        <div class="d-flex gap-1">
+          <input type="text" libNumberFormatDirective formControlName="projectDuration" />
+          <select id="projectDuration" formControlName="projectDuration">
+            @for (item of listProjectDuration; track item.commonCode) {
+              <option [value]="item.commonCode">
+                {{ item.commonName }}
+              </option>
+            }
+          </select>
+        </div>
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Thời gian từ"
+        labelRight
+        [control]="getControl('projectStartDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="projectStartDate" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Thời gian đến"
+        labelRight
+        [control]="getControl('projectEndDate')"
+        [labelWidth]="'140px'"
+      >
+        <input type="date" formControlName="projectEndDate" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Tổng số vốn"
+        [control]="getControl('totalCapital')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="totalCapital" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Vốn tự có"
+        labelRight
+        libNumberFormatDirective
+        [control]="getControl('ownCapital')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="ownCapital" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Số tiền đề nghị vay"
+        labelRight
+        [control]="getControl('requestedLoan')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="requestedLoan" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Số hộ vay ngân hàng"
+        [control]="getControl('bankLoanHouseholds')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" formControlName="bankLoanHouseholds" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Dư nợ ngân hàng"
+        labelRight
+        [control]="getControl('bankOutstandingDebt')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="bankOutstandingDebt" />
+      </lib-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <lib-form-field
+        label="Cán bộ quản lý"
+        [control]="getControl('managerOfficer')"
+        [labelWidth]="'140px'"
+      >
+        <select id="managerOfficer" formControlName="managerOfficer">
+          @for (item of listManagerOfficer; track item.commonCode) {
+            <option [value]="item.commonCode">
+              {{ item.commonName }}
+            </option>
+          }
+        </select>
+      </lib-form-field>
+    </div>
+  </div>
+
+  <!-- THÔNG TIN DỰ TOÁN -->
+  <div class="row fw-bold mt-3 mb-2 border-bottom">Thông tin dự toán</div>
+
+  <div class="row">
+    <div class="col-md-3">
+      <lib-form-field
+        label="Chi phí từ PA"
+        [control]="getControl('estimatedCost')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="estimatedCost" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Doanh thu từ PA"
+        labelRight
+        [control]="getControl('estimatedRevenue')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="estimatedRevenue" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Lợi nhuận từ PA"
+        labelRight
+        [control]="getControl('estimatedProfit')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="estimatedProfit" />
+      </lib-form-field>
+    </div>
+
+    <div class="col-md-3">
+      <lib-form-field
+        label="Lợi nhuận hộ/năm"
+        labelRight
+        [control]="getControl('annualHouseholdProfit')"
+        [labelWidth]="'140px'"
+      >
+        <input type="text" libNumberFormatDirective formControlName="annualHouseholdProfit" />
+      </lib-form-field>
+    </div>
+  </div>
+</form>

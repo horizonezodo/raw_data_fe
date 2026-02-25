@@ -1,0 +1,198 @@
+.tbbe-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .tbbe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin-bottom: 4px;
+
+    .input-group-text {
+      background-color: white;
+    }
+
+    .right-header {
+      position: relative;
+
+      .button-group {
+        display: flex;
+        gap: 10px;
+        margin-right: 4px;
+
+        .btn-download-excel {
+          color: #2a75d5;
+        }
+
+        .btn-view-column {
+          color: #071437;
+        }
+
+        .btn-download-excel,
+        .btn-view-column {
+          cursor: pointer;
+
+          &:hover {
+            opacity: 0.8;
+          }
+        }
+      }
+
+      .menu-select-column {
+        position: absolute;
+        right: 10px;
+        top: 40px;
+        width: 300px;
+      }
+    }
+  }
+
+  .tbbe-body {
+    flex: 1;
+    overflow-y: auto;
+
+    .action-group {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+
+      .btn-action {
+        border: none;
+        background-color: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+
+        &:hover {
+          opacity: 0.8;
+          transition: all 0.1s ease-in-out;
+          background-color: #ecedfb;
+          border-radius: 50%;
+        }
+      }
+
+      .action-icon {
+        width: 20px !important;
+        height: 20px !important;
+        font-size: 20px !important;
+        margin: 0 !important;
+      }
+
+      .action-add {
+        color: #3f51b5;
+      }
+
+      .action-view {
+        color: #3f51b5;
+      }
+
+      .action-edit {
+        color: #3f51b5;
+      }
+
+      .action-delete {
+        color: #f44336;
+      }
+
+      .action-custom {
+        color: var(--custom-color, #000);
+      }
+    }
+
+    .mat-mdc-header-row {
+      height: 35px;
+      background-color: whitesmoke;
+    }
+
+    .mat-mdc-row {
+      height: 35px;
+      outline: 2px solid transparent;
+      outline-offset: -2px;
+      transition: outline 0.2s ease;
+
+      &:nth-child(odd) {
+        background-color: white;
+      }
+      &:nth-child(even) {
+        background-color: whitesmoke;
+      }
+      &:hover {
+        outline: 2px solid rgba(106, 162, 246, 0.82);
+      }
+    }
+  }
+
+  .tbbe-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    width: 100%;
+    overflow: hidden;
+
+    .pagination-container {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+
+      .pagination-left {
+        font-weight: bold;
+      }
+
+      .pagination-right {
+        display: flex;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .pagination-select {
+          height: 32px;
+          padding: 2px 8px;
+          font-size: 13px;
+          width: 60px;
+        }
+
+        .pagination-btn {
+          height: 32px;
+          padding: 0 12px;
+          font-size: 13px;
+          min-width: 36px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #071437 !important;
+        }
+
+        .pagination-icon-btn {
+          width: 32px;
+          height: 32px;
+          min-width: 32px;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep #mat-select-0 .mat-mdc-select-trigger {
+  height: 0 !important;
+}
+
+::ng-deep a {
+  text-decoration: none;
+  color: #000000de;
+  position: relative;
+  transition: color 0.3s ease;
+}

@@ -1,0 +1,602 @@
+/* You can add global styles to this file, and also import other style files */
+.grid {
+  width: 100%;
+  display: block;
+  padding: 0;
+}
+
+.grid-wide {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -4px;
+  margin-right: -4px;
+}
+
+.grid-row-no-gutters {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.grid-col {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.grid-row-no-gutters .grid-col {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.g-sm-0 {
+  display: none;
+}
+
+.g-sm-1 {
+  flex: 0 0 8.33333%;
+  max-width: 8.33333%;
+}
+
+.g-sm-2 {
+  flex: 0 0 16.66667%;
+  max-width: 16.66667%;
+}
+
+.g-sm-3 {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+.g-sm-4 {
+  flex: 0 0 33.33333%;
+  max-width: 33.33333%;
+}
+
+.g-sm-5 {
+  flex: 0 0 41.66667%;
+  max-width: 41.66667%;
+}
+
+.g-sm-6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+.g-sm-7 {
+  flex: 0 0 58.33333%;
+  max-width: 58.33333%;
+}
+
+.g-sm-8 {
+  flex: 0 0 66.66667%;
+  max-width: 66.66667%;
+}
+
+.g-sm-9 {
+  flex: 0 0 75%;
+  max-width: 75%;
+}
+
+.g-sm-10 {
+  flex: 0 0 83.33333%;
+  max-width: 83.33333%;
+}
+
+.g-sm-11 {
+  flex: 0 0 91.66667%;
+  max-width: 91.66667%;
+}
+
+.g-sm-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.g-sm-o-1 {
+  margin-left: 8.33333%;
+}
+
+.g-sm-o-2 {
+  margin-left: 16.66667%;
+}
+
+.g-sm-o-3 {
+  margin-left: 25%;
+}
+
+.g-sm-o-4 {
+  margin-left: 33.33333%;
+}
+
+.g-sm-o-5 {
+  margin-left: 41.66667%;
+}
+
+.g-sm-o-6 {
+  margin-left: 50%;
+}
+
+.g-sm-o-7 {
+  margin-left: 58.33333%;
+}
+
+.g-sm-o-8 {
+  margin-left: 66.66667%;
+}
+
+.g-sm-o-9 {
+  margin-left: 75%;
+}
+
+.g-sm-o-10 {
+  margin-left: 83.33333%;
+}
+
+.g-sm-o-11 {
+  margin-left: 91.66667%;
+}
+
+/* >= Tablet */
+@media (min-width: 740px) {
+  .grid-row {
+    margin-left: -8px ;
+    margin-right: -8px;
+  }
+
+  .grid-col {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .g-md-0 {
+    display: none;
+  }
+
+  .g-md-1,
+  .g-md-2,
+  .g-md-3,
+  .g-md-4,
+  .g-md-5,
+  .g-md-6,
+  .g-md-7,
+  .g-md-8,
+  .g-md-9,
+  .g-md-10,
+  .g-md-11,
+  .g-md-12 {
+    display: block;
+  }
+
+  .g-md-1 {
+    flex: 0 0 8.33333%;
+    max-width: 8.33333%;
+  }
+
+  .g-md-2 {
+    flex: 0 0 16.66667%;
+    max-width: 16.66667%;
+  }
+
+  .g-md-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+
+  .g-md-4 {
+    flex: 0 0 33.33333%;
+    max-width: 33.33333%;
+  }
+
+  .g-md-5 {
+    flex: 0 0 41.66667%;
+    max-width: 41.66667%;
+  }
+
+  .g-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .g-md-7 {
+    flex: 0 0 58.33333%;
+    max-width: 58.33333%;
+  }
+
+  .g-md-8 {
+    flex: 0 0 66.66667%;
+    max-width: 66.66667%;
+  }
+
+  .g-md-9 {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+
+  .g-md-10 {
+    flex: 0 0 83.33333%;
+    max-width: 83.33333%;
+  }
+
+  .g-md-11 {
+    flex: 0 0 91.66667%;
+    max-width: 91.66667%;
+  }
+
+  .g-md-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .g-md-o-1 {
+    margin-left: 8.33333%;
+  }
+
+  .g-md-o-2 {
+    margin-left: 16.66667%;
+  }
+
+  .g-md-o-3 {
+    margin-left: 25%;
+  }
+
+  .g-md-o-4 {
+    margin-left: 33.33333%;
+  }
+
+  .g-md-o-5 {
+    margin-left: 41.66667%;
+  }
+
+  .g-md-o-6 {
+    margin-left: 50%;
+  }
+
+  .g-md-o-7 {
+    margin-left: 58.33333%;
+  }
+
+  .g-md-o-8 {
+    margin-left: 66.66667%;
+  }
+
+  .g-md-o-9 {
+    margin-left: 75%;
+  }
+
+  .g-md-o-10 {
+    margin-left: 83.33333%;
+  }
+
+  .g-md-o-11 {
+    margin-left: 91.66667%;
+  }
+}
+
+/* PC medium resolution > */
+@media (min-width: 1113px) {
+  .grid-row {
+    margin-left: -12px;
+    margin-right: -12px;
+  }
+
+  .grid-row-sm-gutter {
+    margin-left: -5px;
+    margin-right: -5px;
+  }
+
+  .grid-col {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .grid-row-sm-gutter .grid-col {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .g-l-0 {
+    display: none;
+  }
+
+  .g-l-1,
+  .g-l-2,
+  .g-l-2-4,
+  .g-l-3,
+  .g-l-4,
+  .g-l-5,
+  .g-l-6,
+  .g-l-7,
+  .g-l-8,
+  .g-l-9,
+  .g-l-10,
+  .g-l-11,
+  .g-l-12 {
+    display: block;
+  }
+
+  .g-l-1 {
+    flex: 0 0 8.33333%;
+    max-width: 8.33333%;
+  }
+
+  .g-l-2 {
+    flex: 0 0 16.66667%;
+    max-width: 16.66667%;
+  }
+
+  .g-l-2-4 {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+
+  .g-l-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+
+  .g-l-4 {
+    flex: 0 0 33.33333%;
+    max-width: 33.33333%;
+  }
+
+  .g-l-5 {
+    flex: 0 0 41.66667%;
+    max-width: 41.66667%;
+  }
+
+  .g-l-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .g-l-7 {
+    flex: 0 0 58.33333%;
+    max-width: 58.33333%;
+  }
+
+  .g-l-8 {
+    flex: 0 0 66.66667%;
+    max-width: 66.66667%;
+  }
+
+  .g-l-9 {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+
+  .g-l-10 {
+    flex: 0 0 83.33333%;
+    max-width: 83.33333%;
+  }
+
+  .g-l-11 {
+    flex: 0 0 91.66667%;
+    max-width: 91.66667%;
+  }
+
+  .g-l-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .g-l-o-1 {
+    margin-left: 8.33333%;
+  }
+
+  .g-l-o-2 {
+    margin-left: 16.66667%;
+  }
+
+  .g-l-o-3 {
+    margin-left: 25%;
+  }
+
+  .g-l-o-4 {
+    margin-left: 33.33333%;
+  }
+
+  .g-l-o-5 {
+    margin-left: 41.66667%;
+  }
+
+  .g-l-o-6 {
+    margin-left: 50%;
+  }
+
+  .g-l-o-7 {
+    margin-left: 58.33333%;
+  }
+
+  .g-l-o-8 {
+    margin-left: 66.66667%;
+  }
+
+  .g-l-o-9 {
+    margin-left: 75%;
+  }
+
+  .g-l-o-10 {
+    margin-left: 83.33333%;
+  }
+
+  .g-l-o-11 {
+    margin-left: 91.66667%;
+  }
+}
+
+/* Tablet - PC low resolution */
+@media (min-width: 740px) and (max-width: 1023px) {
+  .wide {
+    width: 644px;
+  }
+}
+
+/* > PC low resolution */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .wide {
+    width: 984px;
+  }
+
+  .wide .grid-row {
+    margin-left: -12px;
+    margin-right: -12px;
+  }
+
+  .wide .grid-row.sm-gutter {
+    margin-left: -5px;
+    margin-right: -5px;
+  }
+
+  .wide .grid-col {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .wide .grid-row.sm-gutter .grid-col {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .wide .g-l-0 {
+    display: none;
+  }
+
+  .wide .g-l-1,
+  .wide .g-l-2,
+  .wide .g-l-2-4,
+  .wide .g-l-3,
+  .wide .g-l-4,
+  .wide .g-l-5,
+  .wide .g-l-6,
+  .wide .g-l-7,
+  .wide .g-l-8,
+  .wide .g-l-9,
+  .wide .g-l-10,
+  .wide .g-l-11,
+  .wide .g-l-12 {
+    display: block;
+  }
+
+  .wide .g-l-1 {
+    flex: 0 0 8.33333%;
+    max-width: 8.33333%;
+  }
+
+  .wide .g-l-2 {
+    flex: 0 0 16.66667%;
+    max-width: 16.66667%;
+  }
+
+  .wide .g-l-2-4 {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+
+  .wide .g-l-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+
+  .wide .g-l-4 {
+    flex: 0 0 33.33333%;
+    max-width: 33.33333%;
+  }
+
+  .wide .g-l-5 {
+    flex: 0 0 41.66667%;
+    max-width: 41.66667%;
+  }
+
+  .wide .g-l-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .wide .g-l-7 {
+    flex: 0 0 58.33333%;
+    max-width: 58.33333%;
+  }
+
+  .wide .g-l-8 {
+    flex: 0 0 66.66667%;
+    max-width: 66.66667%;
+  }
+
+  .wide .g-l-9 {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+
+  .wide .g-l-10 {
+    flex: 0 0 83.33333%;
+    max-width: 83.33333%;
+  }
+
+  .wide .g-l-11 {
+    flex: 0 0 91.66667%;
+    max-width: 91.66667%;
+  }
+
+  .wide .g-l-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .wide .g-l-o-1 {
+    margin-left: 8.33333%;
+  }
+
+  .wide .g-l-o-2 {
+    margin-left: 16.66667%;
+  }
+
+  .wide .g-l-o-3 {
+    margin-left: 25%;
+  }
+
+  .wide .g-l-o-4 {
+    margin-left: 33.33333%;
+  }
+
+  .wide .g-l-o-5 {
+    margin-left: 41.66667%;
+  }
+
+  .wide .g-l-o-6 {
+    margin-left: 50%;
+  }
+
+  .wide .g-l-o-7 {
+    margin-left: 58.33333%;
+  }
+
+  .wide .g-l-o-8 {
+    margin-left: 66.66667%;
+  }
+
+  .wide .g-l-o-9 {
+    margin-left: 75%;
+  }
+
+  .wide .g-l-o-10 {
+    margin-left: 83.33333%;
+  }
+
+  .wide .g-l-o-11 {
+    margin-left: 91.66667%;
+  }
+}
+
+.app-container {
+  // padding-left: 15px !important;
+  // padding-right: 15px !important;
+}
+
+.app-content {
+  // padding-top: 15px !important;
+}
+

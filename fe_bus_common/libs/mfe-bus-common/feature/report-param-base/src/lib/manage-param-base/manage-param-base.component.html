@@ -1,0 +1,29 @@
+<lib-title-flex [title]="title" [subtitle]="subTitle">
+  <div title-button>
+    <div class="lib-title-button">
+      <btn customType="add" (onClick)="openModal()"> Thêm mới </btn>
+    </div>
+  </div>
+</lib-title-flex>
+
+<!-- Sửa lại table -->
+<div class="border-top p-4 pb-0 card-table">
+  <div class="table-be-flex">
+    <lib-tb-fe
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [actions]="actions"
+      [isLoading]="isLoading"
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [pageSize]="pageSize"
+      [customHeightTable]="'table-not-search'"
+      (downloadExcel)="downloadExcel($event)"
+      (searchChanged)="onSearchChanged($event)"
+      (rowDoubleClick)="onView($event)"
+    />
+  </div>
+</div>
+
+

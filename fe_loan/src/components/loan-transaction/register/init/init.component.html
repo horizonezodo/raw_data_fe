@@ -1,0 +1,18 @@
+<div class="modal-container">
+  <div class="modal-body">
+    <lib-bpm-tabs
+      [title]="subtitle"
+      [bpmData]="bpmData"
+      [businessTabs]="visibleBusinessTabs"
+      [mode]="'edit'"
+      [showAudit]="false"
+      [showActivityLog]="false"
+      (taskFilesChange)="taskProcessFiles = $event"
+      (tabChange)="handleTabChange($event)"
+    >
+      <ng-template #businessTab0>
+        <app-common-info />
+      </ng-template>
+    </lib-bpm-tabs>
+  </div>
+</div>

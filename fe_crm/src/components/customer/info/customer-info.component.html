@@ -1,0 +1,114 @@
+<lib-layout-sidebar-dynamic class="h-100">
+  <div sidebar-header>
+    <form [formGroup]="sidebarFormGroup">
+      <select
+        class="form-select form-select-sm"
+        formControlName="orgCode"
+        (change)="onOrgCodeChange($event)"
+      >
+        <option value="">Tất cả chi nhánh</option>
+        @for (branch of listBranch; track branch.value) {
+          <option [value]="branch.value">
+            {{ branch.name }}
+          </option>
+        }
+      </select>
+    </form>
+  </div>
+
+  <div sidebar-body class="h-100">
+    <div class="d-flex items-center justify-content-between">
+      <!-- Loại khách hàng -->
+      <mat-checkbox
+        color="primary"
+        [checked]="isAllCustomerTypesChecked()"
+        (change)="toggleAllCustomerTypes($event.checked)"
+        style="display: flex; align-items: center; justify-content: space-between"
+      >
+        <b>Loại khách hàng</b>
+      </mat-checkbox>
+      <button mat-icon-button (click)="toggleCustomerTypesExpand()">
+        <mat-icon>
+          {{ customerTypesExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
+      </button>
+    </div>
+    <div *ngIf="customerTypesExpanded" style="margin-left: 16px">
+      <mat-checkbox
+        *ngFor="let type of listCustomerTypes.slice(1)"
+        color="primary"
+        [checked]="checkedCustomerTypes[type.value]"
+        (change)="onCustomerTypeCheckboxChange(type.value, $event.checked)"
+      >
+        {{ type.name }}
+      </mat-checkbox>
+    </div>
+
+    <div class="d-flex items-center justify-content-between">
+      <!-- Phân khu vực -->
+      <mat-checkbox
+        color="primary"
+        [checked]="isSelectAll"
+        (change)="toggleAllAreas($event.checked)"
+        style="display: flex; align-items: center; justify-content: space-between"
+      >
+        <b>Phân khu vực</b>
+      </mat-checkbox>
+      <button mat-icon-button (click)="toggleAreasExpand()">
+        <mat-icon>
+          {{ areasExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
+      </button>
+    </div>
+
+    <div *ngIf="areasExpanded" style="margin-left: 16px">
+      <div *ngFor="let ward of wards">
+        <!-- Checkbox cấp 1 -->
+        <mat-checkbox
+          color="primary"
+          [checked]="isWardSelected(ward.wardCode)"
+          (change)="initWardTree(ward.wardCode, $event.checked)"
+        >
+          {{ ward.wardName }}
+        </mat-checkbox>
+
+        <!-- Checkbox con cấp 2 -->
+        <div style="margin-left: 16px; margin-top: 4px">
+          <ng-container *ngFor="let area of areas">
+            <mat-checkbox
+              *ngIf="area.wardCode === ward.wardCode"
+              color="primary"
+              class="d-block"
+              [checked]="this.areaListTree.includes(area.areaCode!)"
+              (change)="onSearchTreeByArea(area.areaCode!, $event)"
+            >
+              {{ area.areaName }}
+            </mat-checkbox>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ======= CONTENT BODY (TABLE) ======= -->
+  <div content-body class="h-100 d-flex flex-column">
+    <lib-title-flex [title]="title" [subtitle]="subtitle">
+      <lib-btn title-button customType="add" (clicked)="onRegisterInit()"> Thêm mới </lib-btn>
+      <lib-btn title-button customType="add" icon="edit" (clicked)="onAdjustInit()" [disabled]="selectedRows.length === 0"> Sửa </lib-btn>
+    </lib-title-flex>
+    <!-- TABLE -->
+    <div class="body-content p-2">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="profile"
+        [columns]="columns"
+        [isLoading]="isLoading"
+        [length]="totalItems"
+        [pageIndex]="pageIndex"
+        [pageSize]="pageSize"
+        (selectedChange)="onSelectedChange($event)"
+        (searchChanged)="onSearchChanged($event)"
+        (downloadExcel)="downloadExcel($event)"
+      />
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

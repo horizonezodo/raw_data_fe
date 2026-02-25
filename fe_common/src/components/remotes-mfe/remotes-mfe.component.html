@@ -1,0 +1,17 @@
+<div class="header-content">
+  <lib-title-flex [title]="title" [subtitle]="subtitle">
+    <lib-btn title-button customType="add" (clicked)="addRemote()"
+      >Thêm mới</lib-btn
+    >
+  </lib-title-flex>
+</div>
+<div class="body-content p-2">
+  <lib-tb-fe
+    [dataTable]="remoteData"
+    [columns]="columns"
+    [tbConfig]="tbConfig"
+    [actions]="actions"
+    [isLoading]="isLoading"
+    (rowDoubleClick)="viewRemote($event)"
+  />
+</div>

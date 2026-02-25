@@ -1,0 +1,55 @@
+pipeline {
+    agent any
+    environment {
+        dockerImage = ''
+        containerName = 'epas-zalo-fe'
+        ENV = 'dev'
+        PORT = '4304'
+        COMPOSE_FILE = '/jenkin-docker/docker-compose.yml'
+    }
+
+    stages {
+        stage('Clone source') {
+            steps {
+                script {
+                    echo 'Cloning repository...'
+                    checkout scm
+                }
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    echo 'Creating Docker image...'
+                    dockerImage = docker.build("${containerName}:${ENV}", "-f cicd/dev/Dockerfile .")
+                }
+            }
+        }
+
+        stage('Restart service') {
+            steps {
+                script {
+                    sh """
+                    docker compose -f ${COMPOSE_FILE} -p jenkin-docker stop ${containerName} || true
+                    docker compose -f ${COMPOSE_FILE} -p jenkin-docker rm -f ${containerName} || true
+                    docker compose -f ${COMPOSE_FILE} -p jenkin-docker up -d ${containerName}
+                    """
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline executed successfully!'
+        }
+        failure {
+            echo 'Pipeline execution failed!'
+        }
+        always {
+            cleanWs()
+        }
+    }
+}
+

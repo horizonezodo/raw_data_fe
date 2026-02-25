@@ -1,0 +1,140 @@
+.lib-warp {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: #f0f0f0;
+}
+
+.lib-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 100%;
+  min-height: 0;
+
+  &.open {
+    .lib-sidebar {
+      flex-basis: 260px;
+      border-right: 1px solid #f1f1f2;
+      overflow: auto;
+      height: 100%;
+      min-height: 0;
+    }
+  }
+
+  &:not(.open) {
+    .lib-sidebar {
+      flex-basis: 32px;
+      border: none;
+      padding: 0;
+      border-right: 1px solid #f1f1f2;
+
+      .top-sidebar {
+        padding: 0.75rem 4px;
+        border: none;
+
+        .sub-title {
+          display: none;
+        }
+
+        .back {
+          margin-left: auto;
+        }
+      }
+
+      .body-sidebar {
+        display: none;
+      }
+    }
+  }
+}
+
+.lib-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 260px;
+  background: #fff;
+  transition: flex-basis 0.3s ease;
+
+  .lib-sidebar-section {
+    padding: 1rem;
+  }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: 10px;
+    margin-top: 8px;
+
+    .back {
+      cursor: pointer;
+      user-select: none;
+    }
+  }
+
+  .lib-sidebar-divider {
+    height: 1px;
+    background: #ddd;
+    margin: 0 1rem;
+  }
+
+  .sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+  }
+}
+
+.content-body {
+  flex: 1;
+  background: #fff;
+  transition: margin-left 0.3s ease;
+  height: calc(100vh - 120px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.lib-content-body {
+  flex: 1;
+  overflow-y: hidden;
+
+  .mat-expansion-panel-header {
+    background-color: #e9eef6 !important;
+  }
+
+  .advanced-search-form {
+    padding: 1rem;
+
+    .search-grid {
+      display: grid;
+      gap: 1rem;
+
+      > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3rem;
+
+        > div {
+          flex: 1 1 100%;
+
+          @media (min-width: 768px) {
+            flex: 1 1 48%;
+          }
+        }
+      }
+    }
+  }
+
+  .search-action {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}

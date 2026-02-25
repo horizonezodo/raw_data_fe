@@ -1,0 +1,23 @@
+<div class="modal-container">
+  <div class="modal-header">Thông tin khu vực</div>
+  <div class="modal-body">
+    <div class="card m-2 p-2">
+      <lib-tb-fe
+        [tbConfig]="tbConfig"
+        [dataTable]="listAreas"
+        [columns]="columns"
+        [length]="totalItems"
+        [isLoading]="isLoading"
+        [pageIndex]="currentPage"
+        [pageSize]="pageSize"
+        [preSelectedField]="preselectedField"
+        (selectedChange)="clickSelect($any($event))"
+        [customHeightTable]="'60vh'"
+      />
+    </div>
+  </div>
+  <div class="modal-footer">
+    <lib-btn customType="save" (clicked)="onSave()">Lưu</lib-btn>
+    <lib-btn customType="back" (clicked)="onClose()">Quay lại</lib-btn>
+  </div>
+</div>

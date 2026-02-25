@@ -1,0 +1,69 @@
+<form [formGroup]="formGroup" class="card">
+  <div class="card-header">
+    <span class="card-title">Thông tin chung</span>
+  </div>
+  <div class="p-2 hv-60">
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="User ID"
+          [control]="getControl('username')"
+          [labelWidth]="'140px'"
+          required
+        >
+          <div class="d-flex gap-2 w-100">
+            <input type="text" formControlName="username" />
+          </div>
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Họ và tên đệm"
+          [control]="getControl('firstName')"
+          [labelWidth]="'140px'"
+          required
+        >
+          <input type="text" formControlName="firstName" />
+        </lib-form-field>
+      </div>
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Tên người dùng"
+          [control]="getControl('lastName')"
+          [labelWidth]="'140px'"
+          required
+          labelRight
+        >
+          <input type="text" formControlName="lastName" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Email"
+          [control]="getControl('email')"
+          [labelWidth]="'140px'"
+          required
+        >
+          <input type="text" formControlName="email" />
+        </lib-form-field>
+      </div>
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Trạng thái"
+          [control]="getControl('enabled')"
+          [labelWidth]="'140px'"
+          labelRight
+        >
+          <select formControlName="enabled">
+            <option value="true">Đang hoạt động</option>
+            <option value="false">Dừng hoạt động</option>
+          </select>
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

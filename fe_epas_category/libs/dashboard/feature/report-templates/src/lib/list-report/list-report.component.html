@@ -1,0 +1,23 @@
+<div class="rp-form-container">
+  <div class="rp-form-header">
+    <lib-title-flex [title]="title" [subtitle]="subtitle" />
+    <div class="d-flex align-items-end me-3 mb-1">
+      <btn customType="add" (onClick)="onAdd()">Thêm mới</btn>
+    </div>
+  </div>
+  <div class="rp-table-container">
+    <lib-tb-be
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [actions]="actions"
+      [isLoading]="isLoading"
+      [length]="totalElements"
+      [pageIndex]="pageIndex"
+      [pageSize]="pageSize"
+      [customHeightTable]="'table-not-search '"
+      (downloadExcel)="downloadExcel($event)"
+      (searchChanged)="onSearchChanged($event)"
+    />
+  </div>
+</div>

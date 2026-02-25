@@ -1,0 +1,14 @@
+<!--<lib-card-flex [title]="'Danh sách Role'">-->
+<div class="title-flex">
+    <span class="title">{{title}}</span>
+    <span class="divider"></span>
+    <span class="subtitle" >{{subtitle}}</span>
+</div>
+<table-flex
+        [data]=roleData
+        [columns]=columns
+        [options]="options"
+        (addClick)="onAdd()"
+        [isLoading]=isLoading>
+</table-flex>
+<!--</lib-card-flex>-->

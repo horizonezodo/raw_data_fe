@@ -1,0 +1,171 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle">
+  <div title-button>
+    <div class="lib-title-button">
+      <btn
+        icon="replay"
+        bgColorHex="#007bff"
+        colorTextHex="#ffffff"
+        (onClick)="onResume()"
+        >Resume</btn
+      >
+      <btn
+        icon="hide_source"
+        bgColorHex="#007bff"
+        colorTextHex="#ffffff"
+        (onClick)="onSuspend()"
+        >Suspend</btn
+      >
+      <btn
+        icon="person"
+        bgColorHex="#007bff"
+        colorTextHex="#ffffff"
+        (onClick)="onAssign()"
+        >Assign to</btn
+      >
+    </div>
+  </div>
+</lib-title-flex>
+<div class="border-top p-4 card-table">
+  <div class="table-be-flex">
+    <div class="mat-accordion-header">
+      <mat-accordion multi>
+        <mat-expansion-panel class="custom-panel">
+          <mat-expansion-panel-header>
+            <div>
+              <mat-panel-title>Tìm kiếm nâng cao</mat-panel-title>
+            </div>
+          </mat-expansion-panel-header>
+          <form [formGroup]="formGroup" class="advanced-search-form">
+            <!-- Row 1 -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="item">
+                  <label class="label text-start">Mã tác vụ:</label>
+                  <input
+                    class="form-control form-control-sm"
+                    placeholder="Nhập mã tác vụ"
+                    formControlName="taskId"
+                  />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="item">
+                  <label class="label text-start">Mã phương án:</label>
+                  <input
+                    class="form-control form-control-sm"
+                    placeholder="Nhập mã phương án"
+                    formControlName="processInstanceCode"
+                  />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="item">
+                  <label class="label text-end">ID quy trình:</label>
+                  <input
+                    class="form-control form-control-sm"
+                    placeholder="Nhập ID quy trình"
+                    formControlName="procInstId_"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="item">
+                  <label class="label text-start">Từ ngày tạo:</label>
+                  <input
+                    type="date"
+                    class="form-control form-control-sm"
+                    placeholder="Nhập từ ngày tạo"
+                    formControlName="createdDateStart"
+                  />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="item">
+                  <label class="label text-start">Đến ngày tạo:</label>
+                  <input
+                    type="date"
+                    class="form-control form-control-sm"
+                    placeholder="Nhập đến ngày tạo"
+                    formControlName="createdDateEnd"
+                  />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="item">
+                  <label class="label text-end">Trạng thái:</label>
+                  <input
+                    class="form-control form-control-sm"
+                    placeholder="Nhập trạng thái"
+                    formControlName="businessStatus"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="item">
+                  <label class="label text-start">Từ ngày hoàn thành:</label>
+                  <input
+                    type="date"
+                    class="form-control form-control-sm"
+                    placeholder="Nhập từ ngày hoàn thành"
+                    formControlName="taskUpdateTimeStart"
+                  />
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="item">
+                  <label class="label text-start">Đến ngày hoàn thành:</label>
+                  <input
+                    type="date"
+                    class="form-control form-control-sm"
+                    placeholder="Nhập đến ngày hoàn thành"
+                    formControlName="taskUpdateTimeEnd"
+                  />
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div class="search-action">
+            <btn
+              colorTextHex="#ffffff"
+              icon="search"
+              bgColorHex="#007bff"
+              (onClick)="onSearchAdvance()"
+            >
+              Tìm kiếm
+            </btn>
+            <btn
+              colorTextHex="#ffffff"
+              icon="autorenew"
+              bgColorHex="#dc3545"
+              (onClick)="onRefresh()"
+            >
+              Làm mới
+            </btn>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+
+    <lib-tb-be
+      [tbConfig]="tbConfig"
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [isLoading]="isLoading"
+      [length]="totalItems"
+      [pageIndex]="currentPage"
+      [pageSize]="pageSize"
+      [customHeightTable]="'table-search'"
+      (searchChanged)="onSearchChanged($event)"
+      (selectedChange)="onSelectedChange($event)"
+    />
+  </div>
+</div>

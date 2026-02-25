@@ -1,0 +1,29 @@
+<div class="lib-warp">
+  <div class="lib-container" [class.open]="isSidebarOpen">
+    <div class="lib-sidebar" [class.open]="isSidebarOpen">
+      <div class="lib-sidebar-section sidebar-header">
+        <div class="header-content" [class.hidden]="!isSidebarOpen">
+          <ng-content select="[sidebar-header]"></ng-content>
+        </div>
+        <ng-container *ngIf="isIconBack">
+          <mat-icon class="back" (click)="toggleSidebar()">
+            {{ isSidebarOpen ? 'arrow_back' : 'arrow_forward' }}
+          </mat-icon>
+        </ng-container>
+      </div>
+
+      <div class="lib-sidebar-divider" [class.hidden]="!isSidebarOpen"></div>
+
+      <div
+        class="lib-sidebar-section sidebar-body"
+        [class.hidden]="!isSidebarOpen"
+      >
+        <ng-content select="[sidebar-body]"></ng-content>
+      </div>
+    </div>
+
+    <div class="content-body">
+      <ng-content select="[content-body]"></ng-content>
+    </div>
+  </div>
+</div>

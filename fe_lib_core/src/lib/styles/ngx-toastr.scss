@@ -1,0 +1,27 @@
+// Custom styles for ngx-toastr - giảm font size
+.toast {
+  font-size: 13px;
+}
+
+.toast-title {
+  font-size: 14px;
+}
+
+.toast-message {
+  font-size: 13px;
+}
+
+// Giảm font size cho các toast container
+#toast-container {
+  .toast {
+    font-size: 13px;
+  }
+
+  .toast-title {
+    font-size: 14px;
+  }
+
+  .toast-message {
+    font-size: 13px;
+  }
+}

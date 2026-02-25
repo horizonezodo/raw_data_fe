@@ -1,0 +1,22 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+
+  <div class="modal-body">
+    <lib-tab-flex
+      [tabs]="tabs"
+      [selectedTabId]="selectedTab"
+      [config]="tabConfig"
+      (tabChange)="handleTabChange($event)"
+    >
+      <app-client-detail-setting *ngIf="selectedTab === 0" [id]="id" />
+      <app-client-secret *ngIf="selectedTab === 1" [clientSecret]="secret" />
+      <app-list-role-client
+        *ngIf="selectedTab === 2"
+        [id]="id"
+        [isServiceAccount]="isServiceAccount"
+      />
+    </lib-tab-flex>
+  </div>
+</div>

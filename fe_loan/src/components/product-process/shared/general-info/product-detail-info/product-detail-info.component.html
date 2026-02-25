@@ -1,0 +1,18 @@
+<div class="product-detail-info">
+
+  <lib-tb-be
+    [tbConfig]="tbConfig"
+    [dataTable]="tableData"
+    [headerButtons]="headerButtons"
+    [actions]="actions"
+    [columns]="columns"
+    [isLoading]="false"
+    [length]="totalItems"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    (searchChanged)="onSearchChange($event)"
+    (rowClick)="onRowClick($event)"
+    (downloadExcel)="onExportExcel()"
+    (rowDoubleClick)="onRowDoubleClick($event)"
+  ></lib-tb-be>
+</div>

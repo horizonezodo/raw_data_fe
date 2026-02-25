@@ -1,0 +1,44 @@
+<lib-layout-sidebar-dynamic className="h-100">
+  <div sidebar-header>
+    <select class="form-select form-select-sm" (change)="onSearchOrgCode($event)">
+      <option value="">Tất cả chi nhánh</option>
+      @for (branch of lstOrganization; track branch.orgCode) {
+        <option [value]="branch.orgCode">
+          {{ branch.orgName }}
+        </option>
+      }
+    </select>
+  </div>
+  <div sidebar-body class="sidebar-body-stat-style">
+    <lib-menu-tree-select
+      [treeData]="menuTreeData"
+      [initializeAllChecked]="true"
+      (selectionChange)="onSelectionChange($event)"
+    ></lib-menu-tree-select>
+  </div>
+
+  <div content-body class="h-100 d-flex flex-column">
+    <lib-title-flex [title]="title" [subtitle]="subtitle">
+      <div title-button>
+        <div class="lib-title-button">
+          <lib-btn onKeyDown="" customType="add" (click)="onAdd()">Thêm mới</lib-btn>
+        </div>
+      </div>
+    </lib-title-flex>
+    <div class="p-2 h-100">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="tableData"
+        [columns]="columns"
+        [actions]="actions"
+        [isLoading]="isLoading"
+        [length]="totalElements"
+        [pageIndex]="pageIndex"
+        [pageSize]="pageSize"
+        (downloadExcel)="downloadExcel($event)"
+        (searchChanged)="onSearchChanged($event)"
+        (rowDoubleClick)="onView($event)"
+      />
+    </div>
+  </div>
+</lib-layout-sidebar-dynamic>

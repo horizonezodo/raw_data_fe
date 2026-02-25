@@ -1,0 +1,147 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body card m-2 p-2">
+    <form [formGroup]="securedAssetsForm">
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Mã tài sản"
+            [control]="getControl('assetCode')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="assetCode" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-8">
+          <lib-form-field
+            label="Loại tài sản"
+            [control]="getControl('assetType')"
+            [labelWidth]="'140px'"
+          >
+            <select formControlName="assetType">
+              <option value="">-- Chọn --</option>
+              @for (item of listAssetType; track item.commonCode) {
+                <option [value]="item.commonCode">{{ item.commonName }}</option>
+              }
+            </select>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Tên tài sản"
+            [control]="getControl('assetName')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="assetName" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Mã chủ tài sản"
+            [control]="getControl('ownerCode')"
+            [labelWidth]="'140px'"
+          >
+            <div class="d-flex gap-1">
+              <input type="text" formControlName="ownerCode" />
+              <lib-btn
+                onKeyDown=""
+                colorTextHex="#ffffff"
+                bgColorHex="#17a2b8"
+                (click)="chooseOwner()"
+              >
+                ...
+              </lib-btn>
+            </div>
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-8">
+          <lib-form-field
+            label="Chủ tài sản"
+            [control]="getControl('ownerName')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="ownerName" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Địa chỉ tài sản"
+            [control]="getControl('assetAddress')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" formControlName="assetAddress" />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <lib-form-field
+            label="Mô tả tài sản"
+            [control]="getControl('description')"
+            [labelWidth]="'140px'"
+          >
+            <textarea formControlName="description" id="description" rows="3"> </textarea>
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <lib-form-field
+            label="Số lượng"
+            [control]="getControl('quantity')"
+            [labelWidth]="'140px'"
+          >
+            <input type="number" formControlName="quantity" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <lib-form-field
+            label="Giá trị"
+            [control]="getControl('unitValue')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" libNumberFormatDirective formControlName="unitValue" />
+          </lib-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <lib-form-field
+            label="Tổng giá trị"
+            [control]="getControl('totalValue')"
+            [labelWidth]="'140px'"
+          >
+            <input type="text" libNumberFormatDirective formControlName="totalValue" readonly />
+          </lib-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4" style="padding-left: 150px">
+          <mat-checkbox formControlName="isOffBalance"> Hạch toán ngoại bảng </mat-checkbox>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer p-2 gap-2">
+    @if (!isView) {
+      <lib-btn customType="save" (clicked)="onSubmit()"> Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal()"> Quay lại</lib-btn>
+  </div>
+</div>

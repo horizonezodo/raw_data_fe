@@ -1,0 +1,28 @@
+
+::ng-deep.bjs-container {
+  position: fixed !important;
+  top: 20px;
+  left: 30px;
+}
+
+
+::ng-deep.djs-minimap {
+  right: 400px !important;
+  top: 50px !important;
+}
+::ng-deep.djs-palette.two-column.open {
+  display: none;
+}
+
+::ng-deep.bjs-powered-by {
+  display: none;
+}
+
+
+::ng-deep.djs-visual path[d="m 0, 0 m 10,0 l -10,0 l 0,30 l 10,0"]  {
+  stroke-width: 0 !important;
+}
+
+
+
+

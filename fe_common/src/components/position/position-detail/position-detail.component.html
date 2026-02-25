@@ -1,0 +1,41 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body">
+    <div class="card p-2 m-2">
+      <form [formGroup]="formPosition" [ngClass]="{disabled: isView}" class="p-2">
+        <div class="row mb-2">
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Mã chức vụ " for="positionCode" [control]="getControl('positionCode')" required>
+              <input type="text" id="positionCode" formControlName="positionCode" />
+            </lib-form-field>
+          </div>
+          <div class="col-md-6 d-flex flex-column">
+            <lib-form-field label="Trạng thái " for="isDelete" [control]="getControl('isDelete')" required>
+              <select id="isDelete" formControlName="isDelete">
+                <option value="1">Hiệu lực</option>
+                <option value="0">Hết hiệu lực</option>
+              </select>
+            </lib-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <lib-form-field label="Tên chức vụ " for="positionName" [control]="getControl('positionName')" required>
+            <input type="text" id="positionName" formControlName="positionName" />
+          </lib-form-field>
+        </div>
+        <div class="row">
+          <lib-form-field label="Ghi chú " for="description" [control]="getControl('description')">
+            <input type="text" id="description" formControlName="description" />
+          </lib-form-field>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    @if (!isView) {
+      <lib-btn customType="save" (click)="onSubmit()" [tabIndex]="0" (keydown.enter)="onSubmit()" (keydown.space)="onSubmit()"> Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (click)="closeModal(false)" [tabIndex]="0" (keydown.enter)="closeModal(false)" (keydown.space)="closeModal(false)"> Quay lại</lib-btn>
+  </div>
+</div>

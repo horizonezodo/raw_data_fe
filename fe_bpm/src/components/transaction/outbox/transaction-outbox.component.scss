@@ -1,0 +1,15 @@
+.select-header {
+  width: 210px;
+}
+
+.sidebar-body {
+  height: calc(100vh - 310px);
+}
+
+.task-title {
+  cursor: pointer;
+
+  &:hover {
+    color: rgb(0, 107, 213);
+  }
+}

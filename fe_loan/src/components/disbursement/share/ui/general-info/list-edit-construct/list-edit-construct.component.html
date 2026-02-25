@@ -1,0 +1,102 @@
+<lib-title-flex [title]="title" [subtitle]="subtitle">
+  @if (!isResult) {
+    <div title-button class="d-flex gap-1">
+      <div class="header-content">
+        <lib-btn customType="add" (clicked)="openModal()"> Thêm mới </lib-btn>
+      </div>
+      <div class="header-content">
+        <lib-btn customType="delete" (clicked)="delete()"> Xóa </lib-btn>
+      </div>
+    </div>
+  }
+</lib-title-flex>
+
+<div class="list-container pb-3" style="overflow-y: auto">
+  <ng-container *ngFor="let group of mockData">
+    <mat-expansion-panel
+      [expanded]="group.isExpanded"
+      (opened)="group.isExpanded = true"
+      (closed)="group.isExpanded = false"
+      class="mt-2"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title style="flex: 0 0 60%">
+          <div>
+            Mã phương án: {{ group.projectCode }} - {{ group.projectName }} - {{ group.area }}
+          </div>
+        </mat-panel-title>
+        <mat-panel-description class="d-flex align-items-center justify-content-end gap-2">
+          <span>Số tiền khởi tạo GN:</span>
+          <input
+            type="text"
+            class="form-control form-control-sm text-end"
+            style="width: 150px"
+            [value]="getGroupTotal(group)"
+            (click)="$event.stopPropagation()"
+            [disabled]="isApprove"
+            libNumberFormatDirective
+          />
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table table-hover mb-0 table-custom">
+          <thead style="background-color: #f8f9fa">
+            <tr>
+              @if (!isResult) {
+                <th class="text-center align-middle" style="width: 40px">
+                  <input type="checkbox" />
+                </th>
+              }
+              <th class="text-center align-middle" style="width: 50px">TT</th>
+              <th class="align-middle">Tên khách hàng</th>
+              <th class="align-middle">Số CCCD</th>
+              <th class="align-middle">Số HĐTD</th>
+              <th class="align-middle">Số điện thoại</th>
+              <th class="text-end align-middle">Số tiền đề nghị vay</th>
+              <th class="text-end align-middle">Số tiền đã giải ngân</th>
+              <th class="text-end align-middle" style="width: 200px">Số tiền khởi tạo GN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let item of group.items; let i = index"
+              [class.row-odd]="i % 2 === 0"
+              [class.row-even]="i % 2 === 1"
+              style="color: #555"
+            >
+              @if (!isResult) {
+                <td class="text-center align-middle">
+                  <input type="checkbox" [(ngModel)]="item.checked" />
+                </td>
+              }
+              <td class="text-center align-middle">{{ i + 1 }}</td>
+              <td class="text-start align-middle">{{ item.customerName }}</td>
+              <td class="text-start align-middle">{{ item.cccd }}</td>
+              <td class="text-start align-middle">{{ item.hdtd }}</td>
+              <td class="text-start align-middle">{{ item.phone }}</td>
+              <td class="text-end align-middle">
+                {{ item.proposedAmount }}
+              </td>
+              <td class="text-end align-middle">
+                {{ item.disbursedAmount }}
+              </td>
+              <td class="text-end align-middle">
+                <input
+                  type="text"
+                  style="font-size: 14px; font-weight: 500"
+                  class="form-control form-control-sm text-end"
+                  [(ngModel)]="item.initAmount"
+                  libNumberFormatDirective
+                  (change)="validateAmount(item)"
+                  [disabled]="isApprove"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-expansion-panel>
+  </ng-container>
+</div>

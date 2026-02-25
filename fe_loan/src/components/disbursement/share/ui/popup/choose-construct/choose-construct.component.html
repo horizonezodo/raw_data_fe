@@ -1,0 +1,359 @@
+<div class="modal-container">
+  <div class="modal-header ps-2">
+    {{ componentTitle }}
+  </div>
+  <div class="modal-body card p-2 m-2">
+    <div class="mat-accordion-header border-box m-2">
+      <form [formGroup]="formSearch" class="advanced-search-form">
+        <div>
+          <h6 class="form-header">{{ title }}</h6>
+        </div>
+        <div class="grid wide">
+          <div class="row">
+            <div class="col-md-3">
+              <lib-form-field
+                label="Mã tỉnh"
+                for="consciousCode"
+                [labelWidth]="'120px'"
+                [control]="getControl('consciousCode')"
+              >
+                <select
+                  id="consciousCode"
+                  formControlName="consciousCode"
+                  class="form-select form-select-sm"
+                >
+                  <option value="">---- Chọn ----</option>
+                  @for (x of listConscious; track x.commonCode) {
+                    <option [value]="x.commonCode">
+                      {{ x.commonName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+            <div class="col-md-3">
+              <lib-form-field
+                label="Mã xã"
+                for="communeCode"
+                [labelWidth]="'120px'"
+                [labelRight]="true"
+                [control]="getControl('communeCode')"
+              >
+                <select
+                  id="communeCode"
+                  formControlName="communeCode"
+                  class="form-select form-select-sm"
+                >
+                  <option value="">---- Chọn ----</option>
+                  @for (x of listCommune; track x.commonCode) {
+                    <option [value]="x.commonCode">
+                      {{ x.commonName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+              <lib-form-field
+                label="Mã phương án"
+                for="optionCode"
+                [labelWidth]="'120px'"
+                [control]="getControl('optionCode')"
+              >
+                <input type="text" id="optionCode" formControlName="optionCode" />
+              </lib-form-field>
+            </div>
+            <div class="col-md-3">
+              <lib-form-field
+                label="Số HĐTD"
+                for="creditConstructCode"
+                [labelWidth]="'120px'"
+                [labelRight]="true"
+                [control]="getControl('creditConstructCode')"
+              >
+                <input type="text" id="creditConstructCode" formControlName="creditConstructCode" />
+              </lib-form-field>
+            </div>
+            <div class="col-md-3">
+              <lib-form-field
+                label="Số CCCD"
+                for="identificationNumber"
+                [labelWidth]="'120px'"
+                labelRight
+                [control]="getControl('identificationNumber')"
+              >
+                <input
+                  type="text"
+                  id="identificationNumber"
+                  formControlName="identificationNumber"
+                />
+              </lib-form-field>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="search-action gap-1">
+        <lib-btn
+          colorTextHex="#ffffff"
+          bgColorHex="#007bff"
+          icon="search"
+          (clicked)="searchTable()"
+        >
+          Tìm kiếm
+        </lib-btn>
+        <lib-btn
+          colorTextHex="#ffffff"
+          bgColorHex="#dc3545"
+          icon="autorenew"
+          (clicked)="onRefresh()"
+        >
+          Làm mới
+        </lib-btn>
+      </div>
+    </div>
+
+    <!-- <div sidebar-header>Phân loại phương án</div>
+      <div sidebar-body>
+        <div class="h-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <mat-checkbox
+              color="accent"
+              [checked]="isAllChildChecked(listConstruct)"
+              (change)="onToggleAllChild(listConstruct, 'construct', $event.checked)"
+            >
+              <b>Loại phương án</b>
+            </mat-checkbox>
+            <button
+              type="button"
+              class="btn d-flex align-items-center p-0"
+              style="background: none; border: none; box-shadow: none"
+              (click)="toggleAreasExpand('construct')"
+            >
+              <mat-icon>
+                {{ constructExpanded ? 'keyboard_arrow_right' : 'keyboard_arrow_down' }}
+              </mat-icon>
+            </button>
+          </div>
+          @if (constructExpanded) {
+            <div class="ps-4 d-flex flex-column">
+              @for (c of listConstruct; track c.commonCode) {
+                <ng-container>
+                  <mat-checkbox
+                    color="accent"
+                    [checked]="c.isChecked"
+                    (click)="$event.stopPropagation()"
+                    (keydown.enter)="$event.stopPropagation()"
+                    (keydown.space)="$event.stopPropagation()"
+                    (change)="onChildChecked(c, 'construct', $event.checked)"
+                  >
+                    {{ c.commonName }}
+                  </mat-checkbox>
+                </ng-container>
+              }
+            </div>
+          }
+
+          <div class="d-flex justify-content-between align-items-center">
+            <mat-checkbox
+              color="accent"
+              [checked]="isAllChildChecked(listArea)"
+              (change)="onToggleAllChild(listArea, 'area', $event.checked)"
+            >
+              <b>Khu vực</b>
+            </mat-checkbox>
+            <button
+              type="button"
+              class="btn d-flex align-items-center p-0"
+              style="background: none; border: none; box-shadow: none"
+              (click)="toggleAreasExpand('area')"
+              [attr.aria-expanded]="areaExpanded"
+              aria-label="Toggle group areas"
+            >
+              <mat-icon>
+                {{ areaExpanded ? 'keyboard_arrow_right' : 'keyboard_arrow_down' }}
+              </mat-icon>
+            </button>
+          </div>
+          @if (areaExpanded) {
+            <div class="ps-4 d-flex flex-column">
+              @for (g of listArea; track g.commonCode) {
+                <ng-container>
+                  <mat-checkbox
+                    color="accent"
+                    [checked]="g.isChecked"
+                    (click)="$event.stopPropagation()"
+                    (keydown.enter)="$event.stopPropagation()"
+                    (keydown.space)="$event.stopPropagation()"
+                    (change)="onChildChecked(g, 'area', $event.checked)"
+                  >
+                    {{ g.commonName }}
+                  </mat-checkbox>
+                </ng-container>
+              }
+            </div>
+          }
+        </div>
+      </div> -->
+
+    <!-- NẾU SỐ LƯỢNG HỢP ĐỒNG LỚN HƠN 1K THÌ PHẢI SỬA LẠI ĐỂ LỌC TẠI BE CÒN HIỆN TẠI THÌ ĐANG CHO FILTER TRÊN FE và FE CÓ GỬI DANH SÁCH DẠNG LIST LỒNG NHAU dạng {
+    "filterData": [
+        {
+            "projectCode": "DA2601130100001",
+            "hdtds": [
+                "HDTD01.00001",
+                "HDTD01.00002",
+                "HDTD03.00001"
+            ]
+        },
+        {
+            "projectCode": "DA2601130100002",
+            "hdtds": [
+                "HDTD01.00004",
+                "HDTD01.00005",
+                "HDTD03.00006"
+            ]
+        }
+    ]
+} THÌ CÓ THỂ DÙNG SQL LÀ @Query("""
+SELECT e
+FROM Entity e
+WHERE e.status = 'ACTIVE'
+  AND e.groupId = :targetGroupId
+
+  AND NOT EXISTS (
+      SELECT 1
+      FROM Entity x
+      WHERE x.groupId = :excludeGroupId
+        AND x.name = e.name
+        AND x.value = e.value
+  )
+ORDER BY e.createdDate DESC
+""")
+Page<Entity> findExcludeBySameTable(
+    @Param("targetGroupId") String targetGroupId,
+    @Param("excludeGroupId") String excludeGroupId,
+    Pageable pageable
+); -->
+
+    <div class="h-100 d-flex flex-column">
+      <div class="h-100 d-flex flex-column" style="overflow: hidden">
+        <div class="tbbe-search">
+          <input type="text" placeholder="Tìm kiếm..." [(ngModel)]="keyword" (input)="onSearch()" />
+          <mat-icon>search</mat-icon>
+        </div>
+
+        <!-- List Content -->
+        <div class="flex-grow-1" style="overflow-y: auto">
+          <ng-container *ngFor="let group of mockTableData">
+            <!-- Group Header -->
+            <button
+              type="button"
+              class="d-flex align-items-center justify-content-between p-2 mt-2 border-top border-bottom w-100 text-start"
+              style="background-color: #e3f2fd; border: none"
+              (click)="toggleGroup(group)"
+            >
+              <div class="d-flex align-items-center gap-2">
+                <button
+                  type="button"
+                  class="btn p-0 border-0 bg-transparent d-flex align-items-center"
+                  (click)="onCheckGroup(group, !group.checked); $event.stopPropagation()"
+                  (keydown.enter)="onCheckGroup(group, !group.checked)"
+                  (keydown.space)="onCheckGroup(group, !group.checked)"
+                >
+                  <mat-icon color="primary">
+                    {{
+                      group.checked
+                        ? 'check_box'
+                        : isPartiallyChecked(group)
+                          ? 'indeterminate_check_box'
+                          : 'check_box_outline_blank'
+                    }}
+                  </mat-icon>
+                </button>
+
+                <div style="font-weight: 500">
+                  Mã phương án: {{ group.projectCode }} - {{ group.projectName }} - Khu vực:
+                  {{ group.area }} - Số tiền đề nghị vay:
+                  {{ getGroupProposedTotal(group) | currency: 'VND' : '' }}
+                </div>
+              </div>
+
+              <mat-icon>
+                {{ group.isExpanded ? 'keyboard_arrow_right' : 'keyboard_arrow_down' }}
+              </mat-icon>
+            </button>
+
+            <!-- Nested Table -->
+            <div *ngIf="group.isExpanded" class="table-responsive">
+              <table class="table table-hover mb-0 table-custom">
+                <thead class="bg-light">
+                  <tr>
+                    <th class="text-center" style="width: 40px">
+                      <mat-checkbox
+                        color="primary"
+                        [checked]="isAllGroupItemsChecked(group)"
+                        [indeterminate]="isPartiallyChecked(group)"
+                        (change)="onCheckGroup(group, $event.checked)"
+                      ></mat-checkbox>
+                    </th>
+                    <th class="text-center" style="width: 50px">TT</th>
+                    <th>Số HĐTD</th>
+                    <th>Tên KH</th>
+                    <th>Số CCCD</th>
+                    <th>Số di động</th>
+                    <th class="text-end">Số tiền đề nghị vay</th>
+                    <th class="text-end">Số tiền đã giải ngân</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let item of group.items; let i = index"
+                    [class.row-odd]="i % 2 === 0"
+                    [class.row-even]="i % 2 === 1"
+                  >
+                    <td class="text-center">
+                      <mat-checkbox
+                        color="primary"
+                        [checked]="item.checked"
+                        (change)="onCheckItem(item, group, $event.checked)"
+                      ></mat-checkbox>
+                    </td>
+                    <td class="text-center">{{ i + 1 }}</td>
+                    <td>{{ item.hdtd }}</td>
+                    <td>{{ item.customerName }}</td>
+                    <td>{{ item.cccd }}</td>
+                    <td>{{ item.phone }}</td>
+                    <td class="text-end">
+                      {{ item.proposedAmount | currency: 'VND' : '' }}
+                    </td>
+                    <td class="text-end">
+                      {{ item.disbursedAmount | currency: 'VND' : '' }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <div class="d-flex gap-2">
+      <lib-btn icon="save" size="sm" (clicked)="save()"> Lưu </lib-btn>
+      <lib-btn
+        icon="arrow_back"
+        bgColorHex="#ffc107"
+        colorTextHex="black"
+        size="sm"
+        (clicked)="closeModal()"
+      >
+        Quay lại
+      </lib-btn>
+    </div>
+  </div>
+</div>

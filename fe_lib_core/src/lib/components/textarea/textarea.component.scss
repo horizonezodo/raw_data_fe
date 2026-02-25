@@ -1,0 +1,25 @@
+.textarea-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.char-counter {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.75rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+  pointer-events: none;
+  user-select: none;
+
+  span {
+    &.near-limit {
+      color: #f59e0b;
+    }
+
+    &.over-limit {
+      color: #ef4444;
+      font-weight: 600;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<div class="form-body p-2">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Danh sách tham số</span>
+    </div>
+    <div class="table-container px-2">
+      <lib-tb-be
+        [tbConfig]="tbConfig"
+        [dataTable]="dataTable"
+        [columns]="columns"
+        [headerButtons]="headerButtons"
+        [actions]="actions"
+        [isLoading]="isLoading"
+        [length]="totalElements"
+        [pageIndex]="pageIndex"
+        [pageSize]="pageSize"
+        (searchChanged)="onSearchChanged($event)"
+        (rowDoubleClick)="onView($event)"
+        [customHeightTable]="'input-param-table'"
+      />
+    </div>
+  </div>
+</div>
+
+<div class="form-footer">
+  <btn customType="back" (onClick)="closeModal(false)">Quay lại</btn>
+</div>

@@ -1,0 +1,24 @@
+<div class="d-flex gap-2">
+  <div class="w-50">
+    <app-resource-type
+      [dataTable]="resourceTypes()"
+      [totalItems]="totalItems()"
+      [pageSize]="pageSizes[0]"
+      [currentPage]="0"
+      [isLoading]="resourceTypesLoading()"
+      (searchChanged)="onSearchResourceType($event)"
+      (rowClick)="onRowClick($event)"
+    />
+  </div>
+  <div class="w-50">
+    <app-resource-list
+      [resourceType]="selectedResourceType()"
+      [isLoading]="isResourcesLoading()"
+      (lstResource)="onChangeResources($event)"
+      [lstInputResource]="resourcesForSelectedType()"
+      [isView]="isView"
+      [id]="id"
+      [resourceArray]="resourceArray"
+    />
+  </div>
+</div>

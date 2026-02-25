@@ -1,0 +1,112 @@
+@if (showModalWrapper) {
+  <div class="modal-container h-100 d-flex flex-column">
+    <div class="title-content modal-header">
+      <span class="title">{{ title }}</span>
+      @if (title && subTitle) {
+        <span class="title-divider"></span>
+      }
+      @if (subTitle) {
+        <span class="subtitle">{{ subTitle }}</span>
+      }
+    </div>
+    <div class="modal-body flex-grow-1 overflow-auto">
+      <ng-container *ngTemplateOutlet="tabsContent"></ng-container>
+    </div>
+    <div class="modal-footer">
+      <!-- Content projection for custom actions (always at the beginning) -->
+      <ng-content select="[modal-footer-custom]"></ng-content>
+
+      <!-- Standard buttons -->
+      @if (shouldShowComplete) {
+        <lib-btn color="success" icon="check" (clicked)="handleComplete()">
+          Hoàn thành
+        </lib-btn>
+      }
+
+      @if (shouldShowCancel) {
+        <lib-btn customType="cancel" (clicked)="handleCancel()"> Hủy </lib-btn>
+      }
+
+      @if (shouldShowSaveDraft) {
+        <lib-btn customType="save" (clicked)="handleSaveDraft()">
+          Lưu tạm
+        </lib-btn>
+      }
+
+      @if (shouldShowApprove) {
+        <lib-btn color="success" icon="check" (clicked)="handleApprove()">
+          Phê duyệt
+        </lib-btn>
+      }
+
+      @if (shouldShowReject) {
+        <lib-btn customType="cancel" (clicked)="handleReject()">
+          Từ chối phê duyệt
+        </lib-btn>
+      }
+
+      @if (shouldShowBack) {
+        <lib-btn customType="back" (clicked)="handleBack()"> Quay lại </lib-btn>
+      }
+    </div>
+  </div>
+} @else {
+  <ng-container *ngTemplateOutlet="tabsContent"></ng-container>
+}
+
+<ng-template #tabsContent>
+  <!-- Existing tab content -->
+  <lib-tab-flex
+    class="h-100"
+    [tabs]="allTabs"
+    [selectedTabId]="selectedTab"
+    (tabChange)="handleTabChange($event)"
+  >
+    <div class="p-2 h-100">
+      @for (tab of allTabs; track tab.id) {
+        <!-- Business Tab Content -->
+        @if (isBusinessTab(tab)) {
+          <div class="h-100" [hidden]="selectedTab !== tab.id">
+            <ng-container *ngTemplateOutlet="getTemplate(tab)"></ng-container>
+          </div>
+        }
+
+        <!-- Audit Tab -->
+        @if (isAuditTab(tab)) {
+          <div class="h-100" [hidden]="selectedTab !== tab.id">
+            <lib-task-audit
+              [taskAudits]="bpmData?.taskAudits || []"
+              [fieldNameMap]="fieldNameMap"
+              [valueResolverMap]="valueResolverMap"
+              [isLoading]="false"
+            />
+          </div>
+        }
+
+        <!-- Process File Tab -->
+        @if (isProcessFileTab(tab)) {
+          <div class="h-100" [hidden]="selectedTab !== tab.id">
+            <lib-task-process-file
+              [taskProcessFiles]="bpmData?.taskProcessFiles || []"
+              [processFilesTemplate]="processFilesTemplate"
+              [disable]="!isEditMode"
+              [downloadFileFn]="downloadFileFn"
+              (taskFilesChange)="onTaskFilesChange($event)"
+              (deletedFileIdsChange)="onDeletedFileIdsChange($event)"
+            />
+          </div>
+        }
+
+        <!-- Activity Log Tab -->
+        @if (isActivityLogTab(tab)) {
+          <div class="h-100" [hidden]="selectedTab !== tab.id">
+            <lib-task-activity-log
+              [taskComments]="bpmData?.taskComments"
+              [taskTrackings]="bpmData?.taskTrackings"
+            />
+          </div>
+        }
+      }
+    </div>
+  </lib-tab-flex>
+</ng-template>

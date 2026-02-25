@@ -1,0 +1,140 @@
+
+.customer-type {
+
+  display: inline-block;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+
+}
+
+.space-custom {
+  margin-top: 20px;
+}
+
+
+@media (min-width: 1024px) {
+  .form-label {
+    //font-family: Roboto, Arial, sans-serif;
+    white-space: nowrap;
+    margin-right: 8px;
+    margin-bottom: 10px;
+    width: 180px;
+  }
+  .label-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 90%;
+  }
+  .form-control-sm {
+    width: 100%;
+  }
+  .form-select-sm {
+    width: 100%;
+  }
+
+
+
+  .info-personal {
+    width: 65%;
+  }
+
+  .form-field {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .grid-col {
+    padding-left: 50px;
+  }
+
+
+
+}
+
+::ng-deep.mat-icon {
+  margin-left: 4px !important;
+}
+
+::ng-deep.mdc-button {
+  height: 30px !important;
+}
+
+.required {
+  &:after {
+    content: '(*)';
+    position: relative;
+    font-size: inherit;
+    color: red;
+    padding-left: 0.25rem;
+  }
+}
+
+.search-action {
+  margin-right: 20px;
+}
+
+
+
+.form-label {
+  font-size: 11.4px;
+  font-weight: 500;
+}
+
+.grid-row {
+  padding-top: 20px;
+}
+.grid-row:first-child {
+  padding-top: 5px;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 10px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.card{
+  background: #f8f8f8;
+
+  .card-header {
+    font-size: 13px;
+    font-weight: bold;
+    color: #1200b8;
+  }
+
+  .form-check-input {
+    transform: scale(0.7);
+  }
+
+  .col-form-label-sm {
+    font-weight: 600;
+  }
+}
+
+.tab-content {
+  margin: 12px;
+  overflow-y: scroll;
+  //height: 70vh;
+}
+
+.label-flex {
+  width: 200px !important;
+}
+
+::ng-deep.ng-select .ng-select-container {
+  min-height: 34px;
+  font-size: 0.95rem;
+}
+
+::ng-deep.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  font-size: 0.95rem;
+}

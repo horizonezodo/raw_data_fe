@@ -1,0 +1,167 @@
+pipeline {
+    agent any
+
+    environment {
+        // Application Info
+        NAME_SERVICE = 'fe-hrm'
+        NAME_SPACE = 'cfs-uat'
+
+        // Docker & Registry
+        REGISTRY = 'localhost:32000'
+        DOCKER_BUILDKIT = '1'
+
+        // Ingress Configuration
+        INGRESS_HOST = 'cfs.uat.ngvgroup.vn'
+        INGRESS_PATH = '/mfe-hrm'
+
+        // Shared files for hrm
+        SHARED_DOCKERFILE = 'cicd/Dockerfile'
+        DEPLOYMENT_TEMPLATE = 'cicd/deployment.yaml'
+    }
+
+    stages {
+        stage('Prepare Environment') {
+            steps {
+                script {
+                    env.IMAGE_NAME = "${REGISTRY}/${NAME_SERVICE}:${NAME_SPACE}"
+                    env.APP_LABEL = "${NAME_SPACE}-${NAME_SERVICE}"
+                    env.DEPLOYMENT_NAME = "${NAME_SPACE}-${NAME_SERVICE}-deployment"
+                    env.DEPLOYMENT_FILE = "cicd/${NAME_SPACE}-${NAME_SERVICE}-deployment.yaml"
+
+                    echo "Namespace: ${NAME_SPACE}"
+                    echo "Service Name: ${NAME_SERVICE}"
+                    echo "Deployment Name: ${env.DEPLOYMENT_NAME}"
+                    echo "Image Name: ${env.IMAGE_NAME}"
+                    echo "Deployment File: ${env.DEPLOYMENT_FILE}"
+                }
+            }
+        }
+
+        stage('Generate Deployment') {
+            steps {
+                script {
+                    def template = readFile(DEPLOYMENT_TEMPLATE)
+                    def deployment = template
+                        .replace('${DEPLOYMENT_NAME}', env.DEPLOYMENT_NAME)
+                        .replace('${NAME_SPACE}', NAME_SPACE)
+                        .replace('${NAME_SERVICE}', NAME_SERVICE)
+                        .replace('${IMAGE_NAME}', env.IMAGE_NAME)
+                        .replace('${APP_LABEL}', env.APP_LABEL)
+                        .replace('${INGRESS_HOST}', INGRESS_HOST)
+                        .replace('${INGRESS_PATH}', INGRESS_PATH)
+
+                    writeFile file: env.DEPLOYMENT_FILE, text: deployment
+                    echo "✅ Generated deployment file: ${env.DEPLOYMENT_FILE}"
+                }
+            }
+        }
+
+        stage('Clone Source') {
+            steps {
+                echo 'Cloning repository...'
+                checkout scm
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    dockerImage = docker.build(
+                        "${env.IMAGE_NAME}",
+                        "--progress=plain --build-arg ENV_NAME=${NAME_SPACE} -f ${SHARED_DOCKERFILE} ."
+                    )
+                }
+            }
+        }
+
+        stage('Push to MicroK8s Registry') {
+            steps {
+                script {
+                    echo 'Pushing image to MicroK8s registry...'
+                    docker.withRegistry("http://${REGISTRY}") {
+                        dockerImage.push()
+                    }
+                }
+            }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                script {
+                    echo "Deploying image ${env.IMAGE_NAME} to Kubernetes..."
+
+                    // 1️⃣ Tạo namespace nếu chưa có
+                    sh """
+                        microk8s kubectl get ns ${NAME_SPACE} || \
+                        microk8s kubectl create ns ${NAME_SPACE}
+                    """
+
+                    // 2️⃣ Apply deployment
+                    sh """
+                        microk8s kubectl apply -f ${env.DEPLOYMENT_FILE} -n ${NAME_SPACE}
+                    """
+
+                    // 3️⃣ Cập nhật image
+                    sh """
+                        microk8s kubectl set image deployment/${env.DEPLOYMENT_NAME} \
+                        ${NAME_SERVICE}=${env.IMAGE_NAME} \
+                        -n ${NAME_SPACE}
+                    """
+
+                    // 4️⃣ Ép rollout để tạo pod mới dù tag không đổi
+                    sh """
+                        microk8s kubectl rollout restart deployment/${env.DEPLOYMENT_NAME} -n ${NAME_SPACE}
+                    """
+
+                    // 5️⃣ Đợi rollout
+                    sh "microk8s kubectl rollout status deployment/${env.DEPLOYMENT_NAME} -n ${NAME_SPACE} --timeout=300s"
+                }
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                script {
+                    echo 'Verifying deployment...'
+                    sh "microk8s kubectl get pods -n ${NAME_SPACE} -l app=${env.APP_LABEL}"
+                    sh "microk8s kubectl get svc -n ${NAME_SPACE} -l app=${env.APP_LABEL}"
+                    sh "microk8s kubectl get ingress -n ${NAME_SPACE}"
+                }
+            }
+        }
+
+        stage('Cleanup') {
+            steps {
+                script {
+                    sh "rm -f ${env.DEPLOYMENT_FILE} || true"
+
+                    echo 'Cleaning up old images in MicroK8s registry...'
+                    sh """
+                        microk8s ctr images ls | grep ${NAME_SERVICE} | sort -rk2 | tail -n +2 | awk '{print \$1}' | \
+                        xargs -r microk8s ctr images rm || true
+                    """
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            script {
+                echo 'Pipeline executed successfully!'
+                echo "✅ Application is accessible via Ingress:"
+                echo "   https://${INGRESS_HOST}${INGRESS_PATH}"
+            }
+        }
+        failure {
+            echo 'Pipeline execution failed!'
+            script {
+                sh "microk8s kubectl logs -n ${NAME_SPACE} -l app=${env.APP_LABEL} --tail=50"
+            }
+        }
+        always {
+            sh "rm -f cicd/*-deployment.yaml || true"
+            cleanWs()
+        }
+    }
+}

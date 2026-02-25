@@ -1,0 +1,35 @@
+<mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+  <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+    <mat-checkbox class="checklist-leaf-node mar-left-0"
+                  [checked]="node?.isChecked"
+                  (change)="onChangeCheckBox(node)">
+    </mat-checkbox>
+    <span>{{ node.title }}</span>
+  </mat-tree-node>
+
+  <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+    <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'Toggle ' + node.title">
+      <mat-icon>
+        {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+      </mat-icon>
+    </button>
+    <mat-checkbox class="checklist-leaf-node mar-left-0"
+                  [checked]="node?.isChecked"
+                  (change)="onChangeCheckBox(node)">
+    </mat-checkbox>
+    <span>{{ node.title }}</span>
+  </mat-tree-node>
+</mat-tree>
+<div *ngIf="!this.isView" mat-dialog-actions class="dialog-actions action">
+  <button-flex
+    [type]="'mat-raised'"
+    [text]="'Lưu'"
+    [tooltip]="'Lưu'"
+    [icon]="'save'"
+    [size]="'medium'"
+    [color]="'primary'"
+    (onClick)="grantMenu()"
+  ></button-flex>
+  <button-flex [type]="'mat-raised'" [text]="'Quay lại'" [tooltip]="'Quay lại'" [icon]="'keyboard_return'"
+      [size]="'medium'" [color]="'accent'" (onClick)="onBack()"></button-flex>
+</div>

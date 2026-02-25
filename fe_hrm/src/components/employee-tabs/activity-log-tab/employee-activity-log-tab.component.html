@@ -1,0 +1,71 @@
+<mat-accordion multi="true">
+  @if (viewMode === 'approve-register') {
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>Thông tin chức vụ</mat-expansion-panel-header>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Thông tin lịch sử chức vụ</div>
+        </div>
+        <div class="card-body">
+          <lib-tb-fe
+            [tbConfig]="tbConfig"
+            [dataTable]="positionLog"
+            [columns]="columnsPositionLog"
+            [isLoading]="isLoading"
+          />
+        </div>
+      </div>
+    </mat-expansion-panel>
+    <mat-expansion-panel class="mt-2">
+      <mat-expansion-panel-header>Trình độ học vấn</mat-expansion-panel-header>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Thông tin trình độ học vấn</div>
+        </div>
+        <div class="card-body">
+          <lib-tb-fe
+            [tbConfig]="tbConfig"
+            [dataTable]="educationLog"
+            [columns]="columnsEducationLog"
+            [isLoading]="isLoading"
+          />
+        </div>
+      </div>
+    </mat-expansion-panel>
+  }
+
+  @if (viewMode === 'register') {
+    <mat-expansion-panel [expanded]="true">
+      <mat-expansion-panel-header>Danh sách comments</mat-expansion-panel-header>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Danh sách comments</div>
+        </div>
+        <div class="card-body">
+          <lib-tb-fe
+            [tbConfig]="tbConfig"
+            [dataTable]="commentLog"
+            [columns]="columnsCommentLog"
+            [isLoading]="isLoading"
+          />
+        </div>
+      </div>
+    </mat-expansion-panel>
+    <mat-expansion-panel class="mt-2">
+      <mat-expansion-panel-header>Danh sách lưu vết</mat-expansion-panel-header>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Danh sách lưu vết</div>
+        </div>
+        <div class="card-body">
+          <lib-tb-fe
+            [tbConfig]="tbConfig"
+            [dataTable]="taskLog"
+            [columns]="columnsTaskLog"
+            [isLoading]="isLoading"
+          />
+        </div>
+      </div>
+    </mat-expansion-panel>
+  }
+</mat-accordion>

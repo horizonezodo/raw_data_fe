@@ -1,0 +1,92 @@
+.customer-type {
+  display: inline-block;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.space-custom {
+  margin-top: 20px;
+}
+
+@media (min-width: 1024px) {
+  .form-label {
+    //font-family: Roboto, Arial, sans-serif;
+    white-space: nowrap;
+    margin-right: 8px;
+    margin-bottom: 10px;
+    width: 140px;
+  }
+  .label-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 90%;
+  }
+  .form-control-sm {
+    width: 250px;
+  }
+  .form-select-sm {
+    width: 250px;
+  }
+
+  .info-personal {
+    width: 65%;
+  }
+
+  .form-field {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .grid-col {
+    padding-left: 50px;
+  }
+}
+
+::ng-deep.mat-icon {
+  margin-left: 4px !important;
+}
+
+::ng-deep.mdc-button {
+  height: 30px !important;
+}
+
+.required {
+  &:after {
+    content: '(*)';
+    position: relative;
+    font-size: inherit;
+    color: red;
+    padding-left: 0.25rem;
+  }
+}
+
+.search-action {
+  margin-right: 20px;
+}
+
+.g-l-6 .g-md-6 {
+  width: 50%;
+}
+
+.form-label {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  ::ng-deep .custom-modal {
+    width: 90vw !important;
+    height: 100vh !important;
+    max-width: 95vw !important;
+    max-height: 100vh !important;
+    position: fixed !important;
+    margin: 0;
+  }
+}

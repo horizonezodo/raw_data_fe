@@ -1,0 +1,33 @@
+<form [formGroup]="formGroup" class="card">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-12 mb-2">
+        <lib-form-field label="Email to" [control]="getControl('toEmails')" [labelWidth]="'140px'">
+          <input type="text" formControlName="toEmails" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 mb-2">
+        <lib-form-field
+          label="Danh sách CC"
+          [control]="getControl('ccEmails')"
+          [labelWidth]="'140px'"
+        >
+          <input type="text" formControlName="ccEmails" />
+        </lib-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <lib-form-field
+          label="Danh sách BCC"
+          [control]="getControl('bccEmails')"
+          [labelWidth]="'140px'"
+        >
+          <input type="text" formControlName="bccEmails" />
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

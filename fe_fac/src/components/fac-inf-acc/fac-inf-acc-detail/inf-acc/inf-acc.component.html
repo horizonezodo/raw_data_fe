@@ -1,0 +1,316 @@
+<div class="modal-container">
+  <div class="modal-body">
+    <div class="card-body p-2">
+      <form [formGroup]="formGroup" class="card">
+        <div>
+          <div class="cus-card-title">
+            <p>Thông tin hình thành tài khoản</p>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Mã chi nhánh"
+                [labelWidth]="'140px'"
+                [control]="getControl('orgCode')"
+                required
+                [errorMap]="{ required: 'Mã chi nhánh là bắt buộc.' }"
+              >
+                <select formControlName="orgCode">
+                  @for (item of organizations(); track item.orgCode) {
+                    <option [value]="item.orgCode">
+                      {{ item.orgName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Cấu trúc tài khoản"
+                [labelWidth]="'140px'"
+                [control]="getControl('accStructureCode')"
+                [labelRight]="true"
+                required
+                [errorMap]="{ required: 'Cấu trúc tài khoản là bắt buộc.' }"
+              >
+                <input type="text" formControlName="accStructureCode" />
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Loại tài khoản"
+                [labelWidth]="'140px'"
+                [control]="getControl('accType')"
+                [labelRight]="true"
+                required
+                [errorMap]="{ required: 'Loại tài khoản là bắt buộc.' }"
+              >
+                <select formControlName="accType">
+                  <option value="INTERNAL">Nội bộ</option>
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Chủ đề"
+                [labelWidth]="'140px'"
+                [required]="isDomainRequired()"
+                [control]="getControl('domainCode')"
+                [errorMap]="{ required: 'Chủ đề là bắt buộc.' }"
+              >
+                <select formControlName="domainCode">
+                  @for (item of mapValues(); track item.businessCode) {
+                    <option [value]="item.businessCode">
+                      {{ item.businessCode }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Phạm vi tài khoản"
+                [labelWidth]="'140px'"
+                [control]="getControl('accScope')"
+                [labelRight]="true"
+                required
+                [errorMap]="{ required: 'Phạm vi tài khoản là bắt buộc.' }"
+              >
+                <select formControlName="accScope">
+                  @for (item of listCommon(); track item.commonCode) {
+                    <option [value]="item.commonValue">
+                      {{ item.commonName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Loại tiền tệ"
+                [labelWidth]="'140px'"
+                [control]="getControl('currencyCode')"
+                [labelRight]="true"
+                required
+                [errorMap]="{ required: 'Loại tiền tệ là bắt buộc.' }"
+              >
+                <select formControlName="currencyCode">
+                  @for (item of currencyTypes(); track item.currencyCode) {
+                    <option [value]="item.currencyCode">
+                      {{ item.currencyCode }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="cus-card-title">
+            <p>Thông tin tài khoản</p>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Số tài khoản"
+                [labelWidth]="'140px'"
+                [control]="getControl('accNo')"
+                required
+                [errorMap]="{ required: 'Số tài khoản là bắt buộc.' }"
+              >
+                <input type="text" formControlName="accNo" />
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Phân hệ nghiệp vụ"
+                [labelWidth]="'140px'"
+                [control]="getControl('objectTypeCode')"
+                [labelRight]="true"
+                required
+                [errorMap]="{ required: 'Phân hệ nghiệp vụ là bắt buộc.' }"
+              >
+                <select type="text" formControlName="objectTypeCode">
+                  @for (item of busModules(); track item.moduleCode) {
+                    <option [value]="item.moduleName">
+                      {{ item.moduleName }}
+                    </option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Trạng thái"
+                [labelWidth]="'140px'"
+                [control]="getControl('accStatus')"
+                [labelRight]="true"
+                required
+                [errorMap]="{ required: 'Trạng thái là bắt buộc.' }"
+              >
+                <select formControlName="accStatus">
+                  @for (item of accStatus(); track item.commonCode) {
+                    <option [value]="item.commonValue">{{ item.commonName }}</option>
+                  }
+                </select>
+              </lib-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-8 mb-2">
+              <lib-form-field
+                label="Tên tài khoản"
+                [labelWidth]="'140px'"
+                [control]="getControl('accName')"
+                required
+                [errorMap]="{ required: 'Tên tài khoản là bắt buộc.' }"
+              >
+                <input type="text" formControlName="accName" />
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Ngày mở"
+                [labelWidth]="'140px'"
+                [control]="getControl('openDate')"
+                [labelRight]="true"
+                required
+                [errorMap]="{ required: 'Ngày mở là bắt buộc.' }"
+              >
+                <input type="date" formControlName="openDate" />
+              </lib-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Mục đích tài khoản"
+                [labelWidth]="'140px'"
+                [control]="getControl('accPurposeCode')"
+                required
+                [errorMap]="{
+                  required: 'Mục đích tài khoản là bắt buộc.',
+                  invalidCode: 'Mã mục đích không tồn tại.',
+                }"
+              >
+                <div class="d-flex gap-1">
+                  <input type="text" formControlName="accPurposeCode" />
+                  <lib-btn
+                    onKeyDown=""
+                    [disabled]="isView"
+                    colorTextHex="#ffffff"
+                    bgColorHex="#17a2b8"
+                    size="sm"
+                    (clicked)="openAccPurpose()"
+                  >
+                    ...
+                  </lib-btn>
+                </div>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2 d-flex align-items-center">
+              <p class="mb-0">{{ labelAccPurposeName() }}</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Mã phân loại nội bộ"
+                [labelWidth]="'140px'"
+                [control]="getControl('accClassCode')"
+                required
+                [errorMap]="{
+                  required: 'Mã phân loại nội bộ là bắt buộc.',
+                  invalidCode: 'Mã phân loại không tồn tại.',
+                }"
+              >
+                <div class="d-flex gap-1">
+                  <input type="text" formControlName="accClassCode" />
+                  <lib-btn
+                    onKeyDown=""
+                    [disabled]="isView"
+                    colorTextHex="#ffffff"
+                    bgColorHex="#17a2b8"
+                    size="sm"
+                    (clicked)="openAccClass()"
+                  >
+                    ...
+                  </lib-btn>
+                </div>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2 d-flex align-items-center">
+              <p class="mb-0">{{ labelAccClassName() }}</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Tính chất"
+                [labelWidth]="'140px'"
+                [control]="getControl('accNature')"
+              >
+                <div class="d-flex gap-1">
+                  <input type="text" [value]="labelAccNatureName()" disabled />
+                </div>
+              </lib-form-field>
+            </div>
+
+            <div class="col-md-4 mb-2 d-flex align-items-center gap-2">
+              <input
+                type="checkbox"
+                id="isPrimaryAccount"
+                formControlName="isPrimaryAccount"
+                [checked]="getControl('isPrimaryAccount').value === 1"
+                (change)="onIsPrimaryAccountChange($event)"
+                [attr.disabled]="isView ? true : null"
+              />
+              <label for="isPrimaryAccount" class="form-check-label mb-0">Là tài khoản chính</label>
+            </div>
+
+            <div class="col-md-4 mb-2">
+              <lib-form-field
+                label="Số dư hiện tại"
+                [labelWidth]="'140px'"
+                [control]="getControl('bal')"
+                [labelRight]="true"
+                required
+                [errorMap]="{
+                  required: 'Số dư hiện tại là bắt buộc.',
+                  min: 'Số dư không được nhỏ hơn 0.',
+                }"
+              >
+                <div class="d-flex gap-1">
+                  <input
+                    type="text"
+                    [value]="formatBal(getControl('bal').value)"
+                    (input)="onBalInput($event)"
+                    [disabled]="getControl('bal').disabled"
+                  />
+                </div>
+              </lib-form-field>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

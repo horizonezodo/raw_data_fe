@@ -1,0 +1,23 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body p-0 overflow-hidden" style="height: 47vh; min-height: 500px">
+    <lib-tab-flex [tabs]="tabs" [selectedTabId]="selectedTab" (tabChange)="handleTabChange($event)">
+      <div class="p-2 h-100">
+        <div [style.display]="selectedTab === 0 ? 'block' : 'none'">
+          <app-inf-acc [action]="action"></app-inf-acc>
+        </div>
+        @if (selectedTab === 1) {
+          <app-history-acc [accNo]="data.accNo"></app-history-acc>
+        }
+      </div>
+    </lib-tab-flex>
+  </div>
+  <div class="modal-footer">
+    @if (isAdd || isEdit) {
+      <lib-btn customType="save" (clicked)="onSave()">Lưu</lib-btn>
+    }
+    <lib-btn customType="back" (clicked)="closeModal(false)"> Quay lại </lib-btn>
+  </div>
+</div>

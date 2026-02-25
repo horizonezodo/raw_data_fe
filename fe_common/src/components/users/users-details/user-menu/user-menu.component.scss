@@ -1,0 +1,11 @@
+.ul-tree {
+  padding-left: 0;
+  margin: 0 6px 0 0;
+  list-style-type: none;
+}
+.ul-tree > li {
+  font-weight: bold;
+}
+.card-body {
+  height: calc(100vh - 182px);
+}

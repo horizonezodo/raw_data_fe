@@ -1,0 +1,126 @@
+<div class="form-header">{{ title }}</div>
+<form [formGroup]="formPosition" class="form-body">
+  <div class="m-3">
+    <div class="card-body">
+      <div class="row mt-4">
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Mã chức vụ (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+                formControlName="positionCode"
+                class="form-control form-control-sm"
+                [ngClass]="{
+                  'is-invalid':
+                    formPosition.get('positionCode')?.invalid &&
+                    formPosition.get('positionCode')?.touched
+                }"
+              />
+              <div
+                *ngIf="
+    formPosition.get('positionCode')?.errors?.['required'] &&
+    formPosition.get('positionCode')?.touched
+  "
+                class="error-message"
+              >
+                Mã chức vụ là bắt buộc.
+              </div>
+
+              <div
+                *ngIf="
+    !formPosition.get('positionCode')?.errors?.['required'] &&
+    formPosition.get('positionCode')?.errors?.['isExist'] &&
+    formPosition.get('positionCode')?.touched
+  "
+                class="error-message"
+              >
+                Mã chức vụ đã tồn tại.
+              </div>
+              <!-- <div
+                  class="error-message"
+                  *ngIf="
+                    formPosition.get('positionCode')?.invalid &&
+                    formPosition.get('positionCode')?.touched
+                  "
+                >
+                  Mã chức vụ là bắt buộc.
+                </div> -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column">
+          <div class="item">
+            <label class="label text-end">Trạng thái (*):</label>
+            <div class="control-container">
+              <select
+                [ngClass]="{ disabled: isView }"
+                class="form-select form-select-sm"
+                formControlName="isDelete"
+              >
+                <option value="1">Hiệu lực</option>
+                <option value="0">Hết hiệu lực</option>
+              </select>
+              <div
+                class="error-message"
+                *ngIf="
+                  formPosition.get('isDelete')?.invalid &&
+                  formPosition.get('isDelete')?.touched
+                "
+              >
+                Trạng thái là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Tên chức vụ (*):</label>
+            <div class="control-container">
+              <input
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                formControlName="positionName"
+                class="form-control form-control-sm"
+              />
+              <div
+                class="error-message"
+                *ngIf="
+                  formPosition.get('positionName')?.invalid &&
+                  formPosition.get('positionName')?.touched
+                "
+              >
+                Tên chức vụ là bắt buộc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 d-flex flex-column">
+          <div class="item">
+            <label class="label text-start">Ghi chú:</label>
+            <div class="control-container">
+              <textarea
+                type="text"
+                [ngClass]="{ disabled: isView }"
+                class="form-control form-control-sm"
+                formControlName="description"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div class="form-footer d-flex gap-1">
+  <btn *ngIf="!isView" customType="save" (onClick)="onSubmit()"> Lưu</btn>
+  <btn customType="back" (onClick)="closeModal(false)"> Quay lại</btn>
+</div>

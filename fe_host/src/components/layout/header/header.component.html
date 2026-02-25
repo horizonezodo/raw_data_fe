@@ -1,0 +1,32 @@
+<header
+  class="header"
+  [class.sidebar-collapsed]="(isSidebarOpen$ | async) === false"
+>
+  <div class="header-left">
+    <div class="org-name">
+      <span>{{ header }}</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-actions">
+      <!-- Notify Icon -->
+      <button class="notify-btn" type="button" aria-label="Notifications">
+        <mat-icon>notifications</mat-icon>
+        <span class="notify-badge" *ngIf="hasNotifications">1</span>
+      </button>
+
+      <!-- User Menu Component -->
+      <app-user-menu
+        [userName]="userName"
+        [username]="username"
+        [userEmail]="userEmail"
+        [userAvatarUrl]="userAvatarUrl"
+        (settingsClick)="openSettings()"
+        (logoutClick)="logout()"
+      >
+        <!-- Placeholder cho ảnh bên trái - user sẽ tự thêm -->
+        <img src="/images/avatar.jpg" alt="Logo" height="36px" style="scale: 0.75"  />
+      </app-user-menu>
+    </div>
+  </div>
+</header>

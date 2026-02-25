@@ -1,0 +1,37 @@
+<div class="sidebar-menu">
+  <nav class="menu">
+    <ng-container *ngFor="let node of nodes">
+      <ng-container *ngTemplateOutlet="renderMenu; context: { $implicit: node, level: 0 }"></ng-container>
+    </ng-container>
+  </nav>
+</div>
+
+<ng-template #renderMenu let-node let-level="level">
+  <div class="menu-item" [class.has-children]="node.children?.length" [class.expanded]="isExpanded(node.menuId)">
+    <button type="button" class="menu-link" (click)="onMenuClick(node, $event)"
+      (keyup.enter)="onMenuClick(node, $event)" (keyup.space)="onMenuClick(node, $event)"
+      [class.active]="isNodeActive(node)"
+      [class.has-active-descendant]="hasActiveDescendant(node) && !isNodeActive(node)"
+      [attr.aria-expanded]="node.children?.length ? isExpanded(node.menuId) : null"
+      [matTooltip]="!isSidebarOpen ? node.menuName : ''" [matTooltipPosition]="'right'"
+      [matTooltipDisabled]="isSidebarOpen">
+<!--      <mat-icon class="menu-icon">{{ node.icon || 'dns' }}</mat-icon>-->
+      <span class="material-symbols-outlined menu-icon">{{ node.icon || 'dns' }}</span>
+      <span class="menu-title" [class.fw-bold]="level === 0" *ngIf="isSidebarOpen">
+        {{ node.menuName }}
+      </span>
+      <mat-icon *ngIf="node.children?.length && isSidebarOpen" class="menu-arrow">
+        chevron_right
+      </mat-icon>
+    </button>
+
+    <div *ngIf="node.children?.length && isSidebarOpen" class="menu-sub" [class.expanded]="isExpanded(node.menuId)">
+      <ng-container *ngFor="let child of node.children">
+        <ng-container *ngTemplateOutlet="
+            renderMenu;
+            context: { $implicit: child, level: level + 1 }
+          "></ng-container>
+      </ng-container>
+    </div>
+  </div>
+</ng-template>

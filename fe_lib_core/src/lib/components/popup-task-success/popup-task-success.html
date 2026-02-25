@@ -1,0 +1,16 @@
+<div class="modal-container">
+  <div class="modal-header">{{ title }}</div>
+  <div class="modal-body p-3">
+    <p>{{ message }}</p>
+  </div>
+  <div class="modal-footer">
+    <lib-btn
+      icon="arrow_circle_right"
+      customType="add"
+      (clicked)="goToTransactionInbox()"
+    >
+      Hồ sơ đến
+    </lib-btn>
+    <lib-btn customType="add" (clicked)="onAdd()"> Tạo mới </lib-btn>
+  </div>
+</div>

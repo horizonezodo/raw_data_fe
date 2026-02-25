@@ -1,0 +1,118 @@
+<!--<div class="report-extraction-header">-->
+<!--  <div class="report-extraction-header-title">{{ titleHeader }}</div>-->
+
+<!--  <div class="button-flex-wrapper">-->
+<!--    <button-flex-->
+<!--      [type]="'mat-raised'"-->
+<!--      [text]="'Xem báo cáo'"-->
+<!--      [tooltip]="'Xem báo cáo'"-->
+<!--      [icon]="'check'"-->
+<!--      [size]="'medium'"-->
+<!--      [color]="'primary'"-->
+<!--      (onClick)="onViewReport()"-->
+<!--    />-->
+<!--    <button-flex-->
+<!--      [type]="'mat-raised'"-->
+<!--      [text]="'Yêu thích'"-->
+<!--      [tooltip]="'Yêu thích'"-->
+<!--      [icon]="'star'"-->
+<!--      [size]="'medium'"-->
+<!--      [color]="'accent'"-->
+<!--    />-->
+<!--  </div>-->
+<!--</div>-->
+
+<!--<div class="card-flex-row">-->
+<!--  <lib-card-flex title="Danh sách báo cáo">-->
+<!--    <mat-divider />-->
+
+<!--    <div class="tree-wrapper">-->
+<!--      <lib-tree-flex-->
+<!--        [isCheckbox]="false"-->
+<!--        [data]="treeReportGroup"-->
+<!--        (nodeClick)="onTreeNodeClick($event)"-->
+<!--      />-->
+<!--    </div>-->
+<!--  </lib-card-flex>-->
+
+<!-- <lib-card-flex-->
+<!--    [title]="selectedReportTitle || 'Chọn báo cáo để xem chi tiết'"-->
+<!--  > -->
+<!--    <mat-divider />-->
+<!--    <div class="block"></div>-->
+
+<!--    &lt;!&ndash; Hiển thị khi đang tải &ndash;&gt;-->
+<!--    <div *ngIf="isLoading" class="loading-container">-->
+<!--      <mat-spinner diameter="30" />-->
+<!--      <span>Đang tải...</span>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Hiển thị chỉ khi đã chọn báo cáo và có dữ liệu form &ndash;&gt;-->
+<!--    <ng-container *ngIf="selectedReportTitle && forms && !isLoading">-->
+<!--      <lib-card-flex-->
+<!--        *ngIf="forms.extractCond"-->
+<!--        title="Lựa chọn điều kiện trích xuất"-->
+<!--      >-->
+<!--        <lib-dynamic-form [frame]="forms.extractCond" />-->
+<!--      </lib-card-flex>-->
+
+<!--      <div class="block"></div>-->
+
+<!--      <lib-card-flex-->
+<!--        *ngIf="forms.detailScope"-->
+<!--        title="Lựa chọn phạm vi dữ liệu chi tiết"-->
+<!--      >-->
+<!--        <lib-dynamic-form [frame]="forms.detailScope" />-->
+<!--      </lib-card-flex>-->
+<!--    </ng-container>-->
+
+<!--    &lt;!&ndash; Hiển thị khi chưa chọn báo cáo &ndash;&gt;-->
+<!--    <div *ngIf="!selectedReportTitle && !isLoading" class="placeholder-message">-->
+<!--      Vui lòng chọn một báo cáo từ danh sách bên trái.-->
+<!--    </div>-->
+<!--  </lib-card-flex>-->
+<!--</div>-->
+
+<lib-layout-sidebar-dynamic [isSidebarOpen]="false">
+  <div sidebar-header>
+    <span class="sub-title">Danh sách báo cáo</span>
+  </div>
+
+  <div sidebar-body>
+
+    <lib-tree-dynamic [menuTreeData]="treeReportGroup" (childClicked)="onTreeNodeClick($event)">
+    </lib-tree-dynamic>
+  </div>
+
+  <div content-body>
+    <lib-title-flex [title]="titleHeader" [subtitle]="'báo cáo chi tiết'">
+      <div title-button>
+        <div class="lib-button-group">
+          <button-flex [type]="'mat-raised'" [text]="'Xem báo cáo'" [tooltip]="'Xem báo cáo'" [icon]="'check'"
+            [size]="'medium'" [color]="'primary'" (onClick)="onViewReport()" />
+          <button-flex [type]="'mat-raised'" [text]="'Yêu thích'" [tooltip]="'Yêu thích'" [icon]="'star'"
+            [size]="'medium'" [color]="'accent'" />
+        </div>
+
+      </div>
+    </lib-title-flex>
+
+    <ng-container *ngIf="selectedReportTitle && forms && !isLoading">
+      <lib-card-flex *ngIf="forms.extractCond" title="Lựa chọn điều kiện trích xuất">
+        <lib-dynamic-form [frame]="forms.extractCond" />
+      </lib-card-flex>
+
+      <div class="block"></div>
+
+      <lib-card-flex *ngIf="forms.detailScope" title="Lựa chọn phạm vi dữ liệu chi tiết">
+        <lib-dynamic-form [frame]="forms.detailScope" />
+      </lib-card-flex>
+    </ng-container>
+
+    <!-- Hiển thị khi chưa chọn báo cáo -->
+    <div *ngIf="!selectedReportTitle && !isLoading" class="placeholder-message">
+      Vui lòng chọn một báo cáo từ danh sách bên trái.
+    </div>
+  </div>
+
+</lib-layout-sidebar-dynamic>

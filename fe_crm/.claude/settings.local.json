@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx ng build --configuration development)",
+      "Bash(find . -name \"*.ts\" -exec grep -l \"TaskFileDto\\\\|TaskAdjustData\\\\|from.*task-adjust-info\" {} ;)",
+      "Bash(grep -h \"from.*customer-register.interface\" src/components/customer/**/*.ts src/services/*.ts src/directives/*.ts)",
+      "Bash(grep -oh \"TaskFileDto\\\\|TaskCommentDto\\\\|TaskInboxDto\\\\|TaskAuditDto\\\\|TaskInfoDto\\\\|CustomerRelationResponseDto\\\\|CustomerProfileDto\" src/components/customer/**/*.ts src/services/*.ts src/directives/*.ts)"
+    ]
+  }
+}

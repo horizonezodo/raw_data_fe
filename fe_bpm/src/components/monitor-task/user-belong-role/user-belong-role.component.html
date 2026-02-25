@@ -1,0 +1,26 @@
+<div class="border-top p-4">
+  <div class="border border-secondary p-2">
+    <p class="mb-0" style="color: #0dcaf0; font-size: 14px">{{ title }}</p>
+  </div>
+  <div class="input-group input-group-sm border border-2 border-secondary">
+    <span class="input-group-text bg-white border-0">
+      <mat-icon>search</mat-icon>
+    </span>
+    <input
+      class="form-control form-control-sm fs-6 border-0"
+      type="text"
+      placeholder="Tìm kiếm..."
+      (keyup)="search($event)"
+    />
+  </div>
+  <div class="border border-secondary border-2">
+    <lib-tb-fe
+      [dataTable]="dataTable"
+      [columns]="columns"
+      [tbConfig]="tbConfig"
+      [isLoading]="isLoading"
+      (selectedChange)="selectedChange($event)"
+      [clearSelected]="isClearSelected"
+    ></lib-tb-fe>
+  </div>
+</div>

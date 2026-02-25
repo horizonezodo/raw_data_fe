@@ -1,0 +1,40 @@
+<lib-layout-sidebar-dynamic [isSidebarOpen]="false">
+  <div sidebar-header>
+    <span class="sub-title">Danh sách báo cáo</span>
+  </div>
+
+  <div sidebar-body>
+    <lib-tree-dynamic [menuTreeData]="treeReportGroup" (childClicked)="onTreeNodeClick($event)">
+    </lib-tree-dynamic>
+  </div>
+
+  <div content-body>
+    <lib-title-flex [title]="titleHeader" [subtitle]="'báo cáo chi tiết'">
+      <div title-button>
+        <div class="lib-button-group">
+          <button-flex [type]="'mat-raised'" [text]="'Xem báo cáo'" [tooltip]="'Xem báo cáo'" [icon]="'check'"
+            [size]="'medium'" [color]="'primary'" (onClick)="onViewReport()" />
+          <button-flex [type]="'mat-raised'" [text]="'Yêu thích'" [tooltip]="'Yêu thích'" [icon]="'star'"
+            [size]="'medium'" [color]="'accent'" />
+        </div>
+      </div>
+    </lib-title-flex>
+
+    <ng-container *ngIf="selectedReportTitle && forms && !isLoading">
+      <lib-card-flex *ngIf="forms.extractCond" title="Lựa chọn điều kiện trích xuất">
+        <lib-dynamic-form [frame]="forms.extractCond" />
+      </lib-card-flex>
+
+      <div class="block"></div>
+
+      <lib-card-flex *ngIf="forms.detailScope" title="Lựa chọn phạm vi dữ liệu chi tiết">
+        <lib-dynamic-form [frame]="forms.detailScope" />
+      </lib-card-flex>
+    </ng-container>
+
+    <div *ngIf="!selectedReportTitle && !isLoading" class="placeholder-message">
+      Vui lòng chọn một báo cáo từ danh sách bên trái.
+    </div>
+  </div>
+
+</lib-layout-sidebar-dynamic>

@@ -1,0 +1,119 @@
+<div class="modal-container">
+  <div class="modal-header">
+    {{ title }}
+  </div>
+  <div class="modal-body p-2">
+    <div class="box-wrapper">
+      <div>
+        <h6 class="form-header">Thông tin loại sử dụng vốn</h6>
+      </div>
+      <form [formGroup]="formData" class="p-2 border-botom">
+        <div class="row" style="margin-bottom: -4px">
+          <div class="col-md-3 d-flex flex-column">
+            <lib-form-field
+              label="Mã loại sử dụng vốn"
+              for="capitalUseCode"
+              [control]="getControl('capitalUseCode')"
+              labelWidth="150px"
+              required
+              [errorMap]="{ required: 'Mã loại sử dụng vốn là bắt buộc.' }"
+            >
+              <select formControlName="capitalUseCode">
+                @for (l of listCapitalCode; track l.commonCode) {
+                  <option [value]="l.commonValue">
+                    {{ l.commonValue }}
+                  </option>
+                }
+              </select>
+            </lib-form-field>
+          </div>
+          <div class="col-md-9 d-flex flex-column">
+            <lib-form-field
+              label="Chi nhánh"
+              for="orgCode"
+              labelWidth="150px"
+              labelRight
+              [control]="getControl('orgCode')"
+              required
+            >
+              <div class="d-flex align-items-center gap-2 flex-nowrap">
+                <select class="form-select form-select-sm" formControlName="orgCode">
+                  @if (isDefaultOrgCode) {
+                    <option value="%">Tất cả chi nhánh</option>
+                  }
+                  @for (l of listOrg; track l.orgCode) {
+                    <option [value]="l.orgCode">
+                      {{ l.orgName }}
+                    </option>
+                  }
+                </select>
+                <mat-checkbox
+                  (change)="onSetDefaultOrg($event.checked)"
+                  [disabled]="disable || isEdit"
+                  class="flex-shrink-0 text-nowrap"
+                >
+                  Áp dụng tất cả chi nhánh
+                </mat-checkbox>
+              </div>
+            </lib-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <lib-form-field
+            label="Tên loại sử dụng vốn"
+            for="capitalUseName"
+            labelWidth="150px"
+            [control]="getControl('capitalUseName')"
+            required
+            [errorMap]="{ required: 'Tên loại sử dụng vốn là bắt buộc.' }"
+          >
+            <input type="text" id="capitalUseName" formControlName="capitalUseName" />
+          </lib-form-field>
+        </div>
+
+        <div class="row">
+          <lib-form-field
+            label="Mô tả"
+            labelWidth="150px"
+            for="description"
+            [control]="getControl('description')"
+          >
+            <textarea id="description" formControlName="description" rows="3"></textarea>
+          </lib-form-field>
+        </div>
+      </form>
+      <div>
+        <h6 class="form-header">Tỉ lệ phân bố trích trả ủy quyền</h6>
+      </div>
+      <div class="ps-2 pb-2 pe-2">
+        <input-table-config
+          [columns]="columns"
+          [config]="config"
+          [actions]="actions"
+          [data]="dataTable"
+          [pageSize]="10"
+          [isView]="disable"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    @if (!disable) {
+      <lib-btn
+        icon="check"
+        colorTextHex="#ffffff"
+        bgColorHex="#17a2b8"
+        size="sm"
+        (clicked)="save()"
+      >
+        Lưu
+      </lib-btn>
+    }
+    <div>
+      <lib-btn icon="arrow_back" bgColorHex="#ffc107" size="sm" (clicked)="closeModal()">
+        Quay lại
+      </lib-btn>
+    </div>
+  </div>
+</div>

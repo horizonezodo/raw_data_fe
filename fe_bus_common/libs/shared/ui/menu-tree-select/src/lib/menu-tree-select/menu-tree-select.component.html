@@ -1,0 +1,9 @@
+<ul>
+  <li *ngFor="let node of treeData">
+    <lib-menu-tree-node
+      [node]="node"
+      [checkedMap]="checkedMap"
+      (checkChange)="onCheckChanged()"
+    ></lib-menu-tree-node>
+  </li>
+</ul>

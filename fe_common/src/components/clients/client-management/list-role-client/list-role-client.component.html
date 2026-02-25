@@ -1,0 +1,11 @@
+<div class="h-100 p-2">
+  <lib-tb-fe
+    [dataTable]="roleData"
+    [headerButtons]="headerButtons"
+    [columns]="columns"
+    [tbConfig]="options"
+    [actions]="action"
+    [isLoading]="isLoading"
+    (selectedChange)="selectedChange($event)"
+  />
+</div>

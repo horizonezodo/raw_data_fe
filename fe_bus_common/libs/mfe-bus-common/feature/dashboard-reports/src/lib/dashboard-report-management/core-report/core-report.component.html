@@ -1,0 +1,7 @@
+<ng-container *ngIf="report.reportSource === 'HDVH'">
+  <lib-dashboard-activity />
+</ng-container>
+
+<ng-container *ngIf="report.reportSource !== 'HDVH'">
+  <div>Đây là báo cáo: {{ report.reportSource }}</div>
+</ng-container>

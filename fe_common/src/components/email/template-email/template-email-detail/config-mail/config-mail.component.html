@@ -1,0 +1,54 @@
+<form [formGroup]="formGroup" class="card">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Mã code mail"
+          [control]="getControl('mailTemplateCode')"
+          [labelWidth]="'140px'"
+          required
+        >
+          <input type="text" formControlName="mailTemplateCode" />
+        </lib-form-field>
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <lib-form-field
+          label="Tên cấu hình mail"
+          [control]="getControl('mailTemplateName')"
+          [labelWidth]="'140px'"
+          required
+          labelRight
+        >
+          <input type="text" formControlName="mailTemplateName" />
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12 mb-2">
+        <lib-form-field
+          label="Tiêu đề mail"
+          [control]="getControl('mailSubject')"
+          [labelWidth]="'140px'"
+          required
+        >
+          <input type="text" formControlName="mailSubject" />
+        </lib-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <lib-form-field
+          label="Nội dung mail"
+          [control]="getControl('mailBody')"
+          [labelWidth]="'140px'"
+          required
+        >
+          <lib-textarea id="valueDescription" formControlName="mailBody" [rows]="4"></lib-textarea>
+        </lib-form-field>
+      </div>
+    </div>
+  </div>
+</form>

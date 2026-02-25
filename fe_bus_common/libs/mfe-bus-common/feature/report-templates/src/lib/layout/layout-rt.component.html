@@ -1,0 +1,25 @@
+<lib-layout-sidebar-dynamic [isSidebarOpen]="isSidebarOpen">
+  <div sidebar-header>
+    <span class="sub-title">Loại báo cáo</span>
+  </div>
+
+  <div sidebar-body>
+    <ul class="ul-tree">
+      <li *ngFor="let node of menuTreeData">
+        <lib-menu-tree-node
+          [isRoot]="true"
+          [node]="node"
+          [checkedMap]="checkedMap"
+          (checkChange)="onSelectionChange()"
+        ></lib-menu-tree-node>
+      </li>
+    </ul>
+  </div>
+
+  <div content-body>
+    <lib-list-report
+      [menuTreeSelectionData]="menuTreeSelectionData"
+      (reloadMenu)="onReloadMenu()"
+    />
+  </div>
+</lib-layout-sidebar-dynamic>

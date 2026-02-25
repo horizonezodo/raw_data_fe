@@ -1,0 +1,92 @@
+<div mat-dialog-title class="dialog-title">
+  <span class="text-tile">Chọn thông tin đồng bộ</span>
+</div>
+<form [formGroup]="formGroup">
+  <div class="form-content">
+    <div class="card tab-content">
+      <div class="card-body p-3">
+        <div class="row mb-3">
+          <label class="col-12 col-md-3 col-form-label-sm">Mã đơn vị:</label>
+          <div class="col-md-9">
+            <ng-select
+              [items]="listTenDvi"
+              bindLabel="name"
+              bindValue="value"
+              [searchable]="true"
+              [clearable]="false"
+              formControlName="maDvi"
+              (change)="onMaDviChange($event)"
+            >
+            </ng-select>
+            <errors-flex [control]="getControl('maDvi')" [label]="'Đơn vị'">
+            </errors-flex>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label class="col-12 col-md-3 col-form-label-sm">ZOA ID:</label>
+          <div class="col-md-9">
+            <select class="form-select form-select-sm" formControlName="zoaId">
+              <option *ngFor="let zoa of listZoaID" [value]="zoa.value">
+                {{ zoa.name }}
+              </option>
+            </select>
+            <errors-flex [control]="getControl('zoaId')" [label]="'ZOA ID'">
+            </errors-flex>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <!-- RadioButon UI -->
+          <label class="col-12 col-md-3 col-form-label-sm"></label>
+          <div class="col-md-9">
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                id="approvedOnly"
+                value="approvedOnly"
+                formControlName="templateFilter"
+                checked
+              />
+              <label class="form-check-label" for="approvedOnly">
+                Chỉ lấy các mẫu đã được duyệt
+              </label>
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                id="allTemplates"
+                value="allTemplates"
+                formControlName="templateFilter"
+              />
+              <label class="form-check-label" for="allTemplates">
+                Lấy tất cả các mẫu
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <btn
+      class="w-100px"
+      icon="save"
+      color="primary"
+      (onClick)="syncData()"
+      [disabled]="formGroup.invalid || isLoading"
+      [isLoading]="isLoading"
+    >
+      Đồng bộ
+    </btn>
+    <btn
+      class="w-80px"
+      icon="cancel"
+      color="secondary"
+      (onClick)="closeModal()"
+    >
+      Đóng
+    </btn>
+  </div>
+</form>

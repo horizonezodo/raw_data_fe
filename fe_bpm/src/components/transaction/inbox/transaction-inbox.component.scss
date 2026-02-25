@@ -1,0 +1,73 @@
+.select-header {
+  width: 210px;
+}
+
+.sidebar-body {
+  height: calc(100vh - 310px);
+}
+
+.task-title {
+  cursor: pointer;
+
+  &:hover {
+    color: rgb(0, 107, 213);
+  }
+}
+
+.progress-sla {
+  height: 10px;
+}
+
+.bg-progress-success {
+  background-color: #28a745;
+}
+
+.bg-progress-warning {
+  background-color: #ffd147;
+}
+
+.bg-progress-danger {
+  background-color: #dc3545;
+}
+
+.process-time {
+  min-width: 80px;
+}
+
+.staff-transfer {
+  .staff-item {
+    width: 90px;
+    text-align: center;
+    flex: 0 0 auto;
+
+    .chip {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-block;
+    }
+  }
+}
+
+[sidebar-body] {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.action-menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+::ng-deep .custom-action-menu {
+  border-radius: 8px !important;
+  box-shadow:
+    0 4px 12px rgba(60, 64, 67, 0.15),
+    0 1px 3px rgba(60, 64, 67, 0.3) !important;
+
+  .mat-mdc-menu-content {
+    padding: 0 !important;
+  }
+}
