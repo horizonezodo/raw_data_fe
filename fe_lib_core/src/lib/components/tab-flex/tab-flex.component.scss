@@ -16,13 +16,16 @@
     .tab {
       padding: 6px 12px;
       cursor: pointer;
-      background-color: #e6e6e6;
+      background-color: var(--epas-tab-text-color, #e6e6e6) !important;
       transition: all 0.3s ease;
       border: 0.5px solid #ccc;
-      font-size: small;
+      font-size: var(--epas-tab-text-font-size, 12px) !important;
+      font-family: var(--epas-tab-font-family, Roboto, "Helvetica Neue", sans-serif);
+      font-weight: var(--epas-tab-font-weight, 400);
 
       &:hover {
-        background-color: #dcefff;
+        background-color: var(--epas-tab-active-color, #00579e);
+        opacity: 0.5;
 
         &.disabled {
           opacity: 0.5;
@@ -32,9 +35,9 @@
       }
 
       &.active {
-        background-color: #00579e;
-        color: white;
-        border-color: #00579e;
+        background-color: var(--epas-tab-active-color, #00579e)!important;
+        color: var(--epas-tab-text-color, #fff)!important;
+        border-color: var(--epas-tab-active-color, #00579e)!important;
       }
 
       &.disabled {

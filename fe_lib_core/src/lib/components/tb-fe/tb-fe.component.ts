@@ -21,7 +21,13 @@ import { MatTableDataSource, MatTableModule } from "@angular/material/table";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { Subject } from "rxjs";
 import { debounceTime } from "rxjs/operators";
+import { NgSelectModule } from "@ng-select/ng-select";
 import { SelectionModel } from "@angular/cdk/collections";
+import {
+  CdkDragDrop,
+  DragDropModule,
+  moveItemInArray,
+} from "@angular/cdk/drag-drop";
 import { BtnComponent } from "../btn/btn.component";
 import {
   ActionTbfeConfig,
@@ -148,6 +154,8 @@ class PaginatedTableDataSource<T> extends MatTableDataSource<T> {
     ReactiveFormsModule,
     FormsModule,
     FormatNumberDirective,
+    NgSelectModule,
+    DragDropModule,
   ],
   templateUrl: "./tb-fe.component.html",
   styleUrls: ["./tb-fe.component.scss"],
@@ -210,7 +218,9 @@ export class TbFeComponent implements OnInit, OnChanges, AfterViewInit {
     index: number;
     value: any;
     row: any;
+    key?: string;
   }>();
+  @Output() rowDrop = new EventEmitter<unknown[]>();
 
   @ViewChild(MatSort) matSort!: MatSort;
 
@@ -427,6 +437,7 @@ export class TbFeComponent implements OnInit, OnChanges, AfterViewInit {
 
   updateDisplayedColumns(): void {
     const columns = [];
+    if (this.tbConfig.dragDrop) columns.push("drag");
     if (this.tbConfig.select) columns.push("select");
     if (this.tbConfig.stt !== false) columns.push("stt");
     // Chỉ thêm các cột đang được chọn hoặc tất cả nếu chưa chọn
@@ -442,10 +453,10 @@ export class TbFeComponent implements OnInit, OnChanges, AfterViewInit {
 
   toggleColumn(columnKey: string): void {
     const fixedColumns = ["select", "stt", "action"].filter((col) =>
-      this.getColumnNames().includes(col)
+      this.getColumnNames().includes(col),
     );
     let dynamicColumns = this.displayedColumns.filter(
-      (key) => !fixedColumns.includes(key)
+      (key) => !fixedColumns.includes(key),
     );
 
     if (this.isColumnDisplayed(columnKey)) {
@@ -528,7 +539,7 @@ export class TbFeComponent implements OnInit, OnChanges, AfterViewInit {
   handleCellClick(
     rowData: unknown,
     column: ColumnsTbfeConfig,
-    event: Event
+    event: Event,
   ): void {
     if (column.onClick) {
       event.stopPropagation();
@@ -613,6 +624,22 @@ export class TbFeComponent implements OnInit, OnChanges, AfterViewInit {
   clearInput(): void {
     this.value = "";
     this.searchSubject.next("");
+  }
+
+  onRowDrop(event: CdkDragDrop<unknown[]>): void {
+    // Tính offset theo trang hiện tại
+    const offset = this.pageIndex * this.pageSize;
+    const prevIndex = offset + event.previousIndex;
+    const currIndex = offset + event.currentIndex;
+
+    moveItemInArray(this.allData, prevIndex, currIndex);
+
+    // Cập nhật lại data source
+    this.dataSource.allData = this.allData;
+    this.dataSource.pageIndex = this.pageIndex;
+    this.dataSource.pageSize = this.pageSize;
+
+    this.rowDrop.emit([...this.allData]);
   }
 
   emitDataChange(): void {
@@ -767,6 +794,13 @@ export class TbFeComponent implements OnInit, OnChanges, AfterViewInit {
     }
   }
 
+  getCellDisplayValue(value: unknown, column: ColumnsTbfeConfig, row?: unknown): string {
+    if (column.displayFn && typeof column.displayFn === "function") {
+      return column.displayFn(value, row ?? {}) ?? "";
+    }
+    return value === null || value === undefined ? "" : String(value);
+  }
+
   getHighlightClass(value: unknown, column: ColumnsTbfeConfig): string {
     if (!column.highlight || !column.highlightMap) return "";
     const valueKey =
@@ -830,7 +864,7 @@ export class TbFeComponent implements OnInit, OnChanges, AfterViewInit {
   handleLinkClick(
     rowData: unknown,
     column: ColumnsTbfeConfig,
-    event: Event
+    event: Event,
   ): void {
     this.handleCellClick(rowData, column, event);
   }
@@ -876,6 +910,28 @@ export class TbFeComponent implements OnInit, OnChanges, AfterViewInit {
       index,
       value: row[nameCode],
       row,
+    });
+  }
+
+  onSelectSearch(selectedOption: any, row: any, key: string, index: number) {
+    const value = selectedOption ? selectedOption.value : null;
+    row[key] = value;
+
+    this.changeSelect.emit({
+      index,
+      value,
+      row,
+      key,
+    });
+  }
+
+  onSelectChange(value: any, row: any, key: string, index: number): void {
+    row[key] = value;
+    this.changeSelect.emit({
+      index,
+      value,
+      row,
+      key,
     });
   }
 

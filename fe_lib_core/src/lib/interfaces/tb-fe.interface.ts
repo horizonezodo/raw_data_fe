@@ -10,6 +10,7 @@ export interface ColumnsTbfeConfig {
     | "date-time-iso"
     | "input"
     | "select"
+    | "select-search"
     | "combobox"
     | "date-input"
     | "textarea"
@@ -25,6 +26,7 @@ export interface ColumnsTbfeConfig {
   isFormatDateTime?: boolean;
   highlightMap?: { [key: string]: string };
   typeInput?: "text" | "number" | "date" | "link" | "popup";
+  inputWidth?: string;
   disabled?: boolean;
   nameCode?: string;
   /**
@@ -36,6 +38,12 @@ export interface ColumnsTbfeConfig {
     value: any;
     label: string;
   }[];
+
+  /**
+   * Hàm tùy biến hiển thị. Nhận value và row, trả về chuỗi hiển thị.
+   */
+  displayFn?: (value: any, row: any) => string;
+
   /**
    * Số dòng mặc định cho textarea (type = 'textarea')
    * Mặc định: 3
@@ -73,4 +81,5 @@ export interface TbfeConfig {
   showTotalRecord?: boolean;
   rowActive?: boolean;
   actionDropdown?: boolean;
+  dragDrop?: boolean;
 }

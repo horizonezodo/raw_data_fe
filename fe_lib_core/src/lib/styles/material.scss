@@ -45,14 +45,15 @@
   border-radius: 6px !important;
 
   .mat-expansion-panel-header {
-    background-color: $color-layout !important;
+    background-color: var(--epas-expansion-panel-header-color, $color-layout) !important;
     height: 40px !important;
     padding: 0 16px !important;
 
     .mat-content {
-      font-size: 14px !important;
-      color: $primary !important;
-      font-weight: 600 !important;
+      font-size: var(--epas-expansion-panel-header-text-font-size, 14px) !important;
+      color: var(--epas-expansion-panel-header-text-color, $primary) !important;
+      font-weight: var(--epas-expansion-panel-header-font-weight, 600) !important;
+      font-family: var(--epas-expansion-panel-header-font-family, Roboto, "Helvetica Neue", sans-serif) !important;
     }
   }
 

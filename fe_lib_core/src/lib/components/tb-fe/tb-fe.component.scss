@@ -399,3 +399,71 @@
 
   padding: 0;
 }
+
+// ===== Drag & Drop =====
+.drag-cell {
+  width: 36px;
+  padding: 0 4px !important;
+  cursor: default;
+}
+
+.drag-handle-icon {
+  cursor: grab;
+  color: #aaa;
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    color: #555;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+// Placeholder (vị trí trống khi đang kéo)
+.cdk-drag-placeholder {
+  opacity: 0;
+}
+
+// Preview (dòng đang được kéo)
+.cdk-drag-preview {
+  display: table;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: white;
+  opacity: 0.95;
+  border-radius: 4px;
+
+  td {
+    padding: 0 8px;
+    font-size: 13px;
+    line-height: 35px;
+  }
+}
+
+// Animation khi thả
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+// Animation danh sách khi sắp xếp lại
+.drag-drop-table.cdk-drop-list-dragging
+  .mat-mdc-row:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+::ng-deep .ng-select {
+  width: 100%;
+
+  &.ng-select-single {
+    .ng-select-container {
+      height: 31.6px;
+      min-height: 31.6px;
+    }
+  }
+}

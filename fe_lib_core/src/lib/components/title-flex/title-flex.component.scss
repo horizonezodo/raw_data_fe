@@ -22,9 +22,10 @@
 }
 
 .title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: $color-text-primary;
+  font-family: var(--epas-title-font-family, Roboto, "Helvetica Neue", sans-serif);
+  font-size: var(--epas-title-text-font-size, 1rem);
+  font-weight: var(--epas-title-font-weight, 600);
+  color: var(--epas-title-text-color, $color-text-primary);
   margin-left: 8px;
   max-width: 100%;
   overflow: hidden;
@@ -40,8 +41,10 @@
 }
 
 .subtitle {
-  font-size: 1rem;
-  color: $color-text-secondary;
+  font-family: var(--epas-subtitle-font-family, Roboto, "Helvetica Neue", sans-serif);
+  font-size: var(--epas-subtitle-text-font-size, 1rem);
+  font-weight: var(--epas-subtitle-font-weight, 400);
+  color: var(--epas-subtitle-text-color, $color-text-secondary);
   max-width: 50vw;
   overflow: hidden;
   text-overflow: ellipsis;
